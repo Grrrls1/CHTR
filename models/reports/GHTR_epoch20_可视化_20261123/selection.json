@@ -1,0 +1,42 @@
+{
+  "selection": "first/middle/last records in existing result order, no metric-based selection",
+  "samples": {
+    "BOOK": [
+      {
+        "index": 0,
+        "sample_id": "ccd_u04E03_19330"
+      },
+      {
+        "index": 241,
+        "sample_id": "ccd_u0692D_28463"
+      },
+      {
+        "index": 482,
+        "sample_id": "ccd_u09F19_38876"
+      }
+    ],
+    "CASIA": [
+      {
+        "index": 0,
+        "sample_id": "test/1241/000353"
+      },
+      {
+        "index": 250,
+        "sample_id": "test/1269/002130"
+      },
+      {
+        "index": 499,
+        "sample_id": "test/1300/002336"
+      }
+    ]
+  },
+  "graph_sample": "ccd_u04E03_19330",
+  "node_counts": [
+    162,
+    90,
+    53,
+    30
+  ],
+  "weights": "epoch20 terminal checkpoint; cached983-test predictions",
+  "new_inference": false
+}

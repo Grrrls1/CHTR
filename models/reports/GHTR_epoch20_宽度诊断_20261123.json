@@ -1,0 +1,68 @@
+{
+  "stats": {
+    "BOOK": {
+      "characters": 483,
+      "predicted_points": 324212,
+      "point_weighted_width_median": 10.625020027160645,
+      "point_weighted_width_p99": 606.7841845703126,
+      "max_width": 702.8616333007812,
+      "characters_w_over64": 86,
+      "characters_w_over128": 82,
+      "characters_w_over256": 82,
+      "points_w_over128": 18954,
+      "points_w_over256": 18552,
+      "fraction_over128_at_penup": 0.009391157539305688,
+      "first_over128_relative_position_median": 0.8379140392839023,
+      "gt_width_median": 15.981399536132812,
+      "gt_width_p99": 36.393798828125,
+      "gt_width_max": 68.78759765625
+    },
+    "CASIA": {
+      "characters": 500,
+      "predicted_points": 397324,
+      "point_weighted_width_median": 7.9112162590026855,
+      "point_weighted_width_p99": 565.2321459960939,
+      "max_width": 686.8366088867188,
+      "characters_w_over64": 185,
+      "characters_w_over128": 183,
+      "characters_w_over256": 183,
+      "points_w_over128": 21964,
+      "points_w_over256": 21169,
+      "fraction_over128_at_penup": 0.015753050446184667,
+      "first_over128_relative_position_median": 0.9121693121693122,
+      "gt_width_fixed": 8,
+      "original_image_iou_mean": 0.15099181146510832,
+      "original_image_iou_sd": 0.004059972942883922,
+      "fixed_w8_image_iou_mean": 0.13305327660364302,
+      "fixed_w8_image_iou_sd": 0.0016841854277004362
+    }
+  },
+  "repeat": [
+    {
+      "seed": 20261120,
+      "original_image_char_iou": 0.15205193011057136,
+      "fixed_w8_image_char_iou": 0.13409600307615657
+    },
+    {
+      "seed": 20261121,
+      "original_image_char_iou": 0.15116554349369987,
+      "fixed_w8_image_char_iou": 0.13329318884197958
+    },
+    {
+      "seed": 20261122,
+      "original_image_char_iou": 0.15677589894970986,
+      "fixed_w8_image_char_iou": 0.13493958164046638
+    },
+    {
+      "seed": 20261123,
+      "original_image_char_iou": 0.14565280265961364,
+      "fixed_w8_image_char_iou": 0.1305682946213052
+    },
+    {
+      "seed": 20261124,
+      "original_image_char_iou": 0.14931288211194682,
+      "fixed_w8_image_char_iou": 0.13236931483830738
+    }
+  ],
+  "protocol": "Existing epoch20 predictions only; no inference/training; width8 intervention for CASIA synthetic fixed-width input only; XY, pointcounts, stroke boundaries and states unchanged; canonical metrics unmodified"
+}
