@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "combinations": 2,
+  "unique_predictions": 983,
+  "test_used_for_model_selection": false,
+  "full_split": false,
+  "rl_used": false
+}

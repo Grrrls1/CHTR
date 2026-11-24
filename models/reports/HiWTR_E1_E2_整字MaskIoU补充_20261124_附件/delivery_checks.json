@@ -1,0 +1,18 @@
+{
+  "report": "/home/lkh/workspace/CHTR/models/reports/HiWTR_E1_E2_现有结果分析报告_20261121.md",
+  "report_sha256": "29390b373ece3a643bddc9b729a9958b240ff2d342cc5f633e0a365105a08192",
+  "artifacts": {
+    "acceptance.json": "bc18a97076aea1e2d1c74069f975e744d4ebd97df6e40e291f7fabbff43b52e4",
+    "characters.csv": "dea0e7304c853bbdb39b6b36c3d813cf85086a1eb70a2a3bcb012481dd60d78d",
+    "mean_std.csv": "2da6fa4cfaf3fb1511e2e6ae211d7673aa69eb77a45791120c9a3a6783fb1b28",
+    "paired_mean_std.csv": "94a2bf824dbd3cb699dc59d1324e57c5c38e6dbf0bde8cc256f9036facd2e4ed",
+    "paired_repeats.csv": "4992ba98411126473388b5f4e52ac46b9d1ba73d97724650c53a6b04116a053b",
+    "per_repeat.csv": "683b52afc2a8e88f824759de7e37b2584697923b55230c86539ec6d3b21faec5",
+    "protocol.json": "1f0670c1a4481505d1d89a58f93b10a69a8035ac138540048d2e02beaf4e5214",
+    "score_cached_mask_union.py": "0e0d80b34c69bf5aae8cf8d7502f1d17c4a4a66f60e841e0971cc899f51c8133"
+  },
+  "independent_character_to_repeat_and_summary_recalculation": "passed",
+  "relative_report_links": "all exist",
+  "probability_metric_range": "all [0,1]",
+  "source_copy_hash": "matched"
+}

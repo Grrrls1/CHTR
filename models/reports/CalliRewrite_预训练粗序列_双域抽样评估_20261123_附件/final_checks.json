@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checked_at": "2026-11-23T19:31:28.122294+08:00",
+  "expected": 983,
+  "actual": 983,
+  "coverage_exact": true,
+  "source_hashes_verified": true,
+  "plan_sha256": "a7df196ddd551df6ec5252d8b2879a09d4080d27f8c0ea6bcb6a30c7370608f4",
+  "independent_mean_sd_verification": true,
+  "empty_predictions": 0,
+  "max_native_objective_replay_error": 0.01123046875
+}

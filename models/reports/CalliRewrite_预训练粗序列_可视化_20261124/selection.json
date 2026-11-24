@@ -1,0 +1,43 @@
+{
+  "selection": "Reuse first/middle/last IDs of the existing G-HTR gallery; no metric selection",
+  "samples": [
+    {
+      "domain": "BOOK",
+      "sample_id": "ccd_u04E03_19330",
+      "index": 0,
+      "token": "32ea4aa35b31e624c7e2184225e9285da0b8fcbbaac6c8c36fdc82f1eff5d8ec"
+    },
+    {
+      "domain": "BOOK",
+      "sample_id": "ccd_u0692D_28463",
+      "index": 241,
+      "token": "24fa8c8b529361bc4abbb21d734e66236a92432c7833813e773ac0e6b8df813c"
+    },
+    {
+      "domain": "BOOK",
+      "sample_id": "ccd_u09F19_38876",
+      "index": 482,
+      "token": "0a21f0ca9ed7c8efb9c25a2b7af867464f1a72e2ac19e9e7ade2c6456d834cc4"
+    },
+    {
+      "domain": "CASIA",
+      "sample_id": "test/1241/000353",
+      "index": 0,
+      "token": "aa2b2a1e2b2d746e78be01f0730c8c4cc2d1ea5c03ada0711a1f4115de0ccebf"
+    },
+    {
+      "domain": "CASIA",
+      "sample_id": "test/1269/002130",
+      "index": 250,
+      "token": "a0388920f30449a588578b0234e3bf81c7c0deb104511a8f89daf9b83e937baf"
+    },
+    {
+      "domain": "CASIA",
+      "sample_id": "test/1300/002336",
+      "index": 499,
+      "token": "4fd38b3866c58fe31ce289b58c0edd51289b4963916c333dcf8fd3284fa16e7f"
+    }
+  ],
+  "new_inference": false,
+  "source_run": "/home/lkh/workspace/CalliRewrite/runs/pretrained_sampled_20261123"
+}

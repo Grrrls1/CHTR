@@ -1,0 +1,169 @@
+{
+  "method": "CalliRewrite official pretrained coarse sequence module; no RL/no fine-tuning",
+  "source_commit": "261b1cbc0c8c9756d15c84843c19e6cbf6c45e06",
+  "weights": [
+    {
+      "path": "new_train_phase_2/checkpoint",
+      "bytes": 310,
+      "sha256": "4d17af6853e61198a6dbf667ad5a4efc45d5d0a6fb2bc903f5974f9063175c10"
+    },
+    {
+      "path": "new_train_phase_2/model_config.json",
+      "bytes": 1760,
+      "sha256": "5e08589687ea03daa86197fece39855f93349a283107758fa26ce0feb8d03745"
+    },
+    {
+      "path": "new_train_phase_2/p2s-30000.data-00000-of-00001",
+      "bytes": 121553772,
+      "sha256": "f766776c78508339d0646db57ba47c1f2e0a87f1439b2b6ec72fbb333d23b671"
+    },
+    {
+      "path": "new_train_phase_2/p2s-30000.index",
+      "bytes": 13169,
+      "sha256": "113fb5f954d21b2224f64d87b7f579fb21eaf3360491662f9badaaf1980d0f98"
+    },
+    {
+      "path": "pretrain_perceptual_model/checkpoint",
+      "bytes": 497,
+      "sha256": "570a34fa323b99a0ef6039b8fc19a87c75c7dc40b719e479983e9265ab18d615"
+    },
+    {
+      "path": "pretrain_perceptual_model/iter_18.tfmodel.data-00000-of-00001",
+      "bytes": 797602104,
+      "sha256": "b75f36315932c244841ece1caf4527170a1085c1c772057731307870e486bae8"
+    },
+    {
+      "path": "pretrain_perceptual_model/iter_18.tfmodel.index",
+      "bytes": 3766,
+      "sha256": "805eaa95e5b13a8470ac3e1d76f0d2736a323465baeb36505a0561e64fa240d2"
+    }
+  ],
+  "repeats": [
+    20261120,
+    20261121,
+    20261122,
+    20261123,
+    20261124
+  ],
+  "samples_per_repeat": 100,
+  "inference": {
+    "model": "new_train_phase_2/p2s-30000",
+    "round_lengths": [
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500
+    ],
+    "state_reset_steps": 48,
+    "consecutive_pen_up_stop": 12,
+    "coverage_threshold": 0.95,
+    "candidates_per_image": 1,
+    "selection": "Official minimum (input pixel L1 + input ink mass * drawn curves / 120) prefix; never GT",
+    "rng": "SHA256(CalliRewrite-v1:domain:sample_id) first4 little-endian; Python+NumPy",
+    "precision": "FP32 checkpoint; native TensorFlow math settings"
+  },
+  "conversion": {
+    "name": "native_bezier_xyw_v1",
+    "sampling": "1px arc length per Bezier; native t=0..0.99",
+    "width": "native quantized circle diameter mapped through native patch affine",
+    "stroke_boundary": "predicted pen-up or native round reposition; no GT reordering",
+    "image_metrics": "shared XYW renderer primary, native selected-prefix renderer additionally reported"
+  },
+  "test_used_for_model_selection": false,
+  "reference_run": "/home/lkh/workspace/CHTR/models/runs/sampled_cross_domain_test/run_20261120_n100",
+  "domains": {
+    "BOOK": {
+      "fingerprint": "124790ac1671c8892db829c7d611c35d80171142e81b46fe469a48f6535f3563",
+      "split_sha256": "337d969a0a44da80e3aca8c52f0fa6b1fc0f6f5fbdc0a005e2877e1fe02925f8",
+      "unique_test": 483,
+      "test_manifest_sha256": {
+        "20261120": "f59a1d300741500aca3265dec683efb0015bea284e7f50eda7cdd286b61a1832",
+        "20261121": "a8c633d236a70c7a00766458afa7893bc7614180ae8ed0a7fb6feb837fb3c25f",
+        "20261122": "8642ab9ea71b13335592e3e5f82bdca97798edcabcb7c7e9549c0f2bdecedf15",
+        "20261123": "16179fd966e32b3420f0e5e98628650e0f1703a322669069fb425bd21681cef0",
+        "20261124": "1dec0fd763f14a037776a839865fb72604a21123de48ab98678ad99a42b34123"
+      },
+      "val_ids": [
+        "ccd_u04E00_102635",
+        "ccd_u04E00_129727"
+      ],
+      "config": {
+        "dataset": "data/chtr_mmah_lmdb",
+        "split_file": "models/data_splits/full_character_v1.json",
+        "dataset_backend": "calligraphy_lmdb"
+      },
+      "render": {
+        "size": 256,
+        "source": "stored grayscale and original XYW",
+        "synthetic_width": false
+      }
+    },
+    "CASIA": {
+      "fingerprint": "3b4a8687c3a250559d03f690ce91f91cb7727be91f7dadc0748f99695bdd7701",
+      "split_sha256": "efd52a789fad7a550cca752d535c46e5be1b638ab72929c9bd5753821d339b1a",
+      "unique_test": 500,
+      "test_manifest_sha256": {
+        "20261120": "c5a4d7c95c9ee3b407e2a3f51b3c526e4c09adcc55a59d96cbbfeee101bf853d",
+        "20261121": "ddf3d400a7f7fcde6be4cc3b4b8d64279451fc0034239513292dfc1a9affd1cf",
+        "20261122": "020e01140a3f0ea6d1fdfab4cb36dc832aa5108d91216f6db705b1a0b2c697ab",
+        "20261123": "c42ad83068072a17e2320afea242e053101f9c2775720dab3ecab84ecec14028",
+        "20261124": "ae849aec7e5abc943119afc5446b678152eb0f0305367c4e6ee7292675dd68b1"
+      },
+      "val_ids": [
+        "train/1020/000171",
+        "train/1020/000172"
+      ],
+      "config": {
+        "dataset": "data/CASIA-OLHWDB",
+        "split_file": "data/CASIA-OLHWDB/training_v1/split.json",
+        "dataset_backend": "casia_pot"
+      },
+      "render": {
+        "size": 256,
+        "margin": 8,
+        "supersample": 4,
+        "train_width_min": 2,
+        "train_width_max": 12,
+        "eval_width": 8,
+        "seed": 42,
+        "width_distribution": "discrete_uniform_per_character_per_epoch",
+        "mask_threshold": 0.5,
+        "width_units": "diameter_in_256_canvas_pixels"
+      }
+    }
+  },
+  "source_sha256": {
+    "scripts/bezier_adapter.py": "900b025414289180c1289fd3a94a3ae730566b42258dc27d6d60dc849a0fff64",
+    "scripts/infer_sampled.py": "19b647562850716a83bc0c0e0f1eab9512d1fca70054f5f381e3c966ff57601b",
+    "scripts/sampled_workflow.py": "b3547e5497dbe3c6641db247ec7c538cf9d8240cbefaa2954f6758cb055a5ff0",
+    "seq_extract/dataset_utils.py": "1b5125ac3e64a364718d005c1b78600399308d1cceb71a3fbd0c6b8feccaac15",
+    "seq_extract/gif_making.py": "ae72c9f5d09d2354b2c738e18e2f316cf9c4e98c7bb6b22b99ce93a291d41e05",
+    "seq_extract/hyper_parameters.py": "b2c78d52ba0621904f39934c54e47fccc60c33d27df9352fd084f21ed60958f7",
+    "seq_extract/model_common_test.py": "2ac77c35d2433a5e9bfc8a86a3d8974f403ba4aed623c77a7324d5a51f7af555",
+    "seq_extract/model_common_train.py": "f3a08ded08ac717d8f9081dac06a205696748f3df547a111f0d4e75fd2b2ff0f",
+    "seq_extract/rasterization_utils/NeuralRenderer.py": "a6b9e4bf5f2d7c1903e05d50af35b6f2bf38daae495dff26b4e4fadb1178ec46",
+    "seq_extract/rasterization_utils/RealRenderer.py": "df21f37602b44795027f7d7b5035a78f5c6e975a56004095f1060183be21c7fc",
+    "seq_extract/rnn.py": "99ee3bdbbc89f69fe96a239d907a0f05d44f23141bb0e14b30e87875c6593271",
+    "seq_extract/subnet_tf_utils.py": "b1e41524abbc170f8d0c3c2f06af233ead2eba5a955d8eadb8313bb0943c0ef6",
+    "seq_extract/test.py": "987750c5aa1c6a47e72342bb914144f95ad8b41cd1141fed7b59b4b19b33bea1",
+    "seq_extract/test_vectorization.py": "8ab2e53415fcbfcdfb8702fcd106d979366a4a730a079c618ddd06bf35fcfdca",
+    "seq_extract/tools/gif_making.py": "ae72c9f5d09d2354b2c738e18e2f316cf9c4e98c7bb6b22b99ce93a291d41e05",
+    "seq_extract/tools/svg_conversion.py": "21aef437d47ea498a7f0fe67b3fc7f99c4f5d50db4f06dd094803b43396278b3",
+    "seq_extract/tools/visualize_drawing.py": "ae2491e33465f0d258c084c11571716c7f2428419dbb3abfc35b10dda610f851",
+    "seq_extract/train_phase_1.py": "fca97f1884a6674ab3c55974b694faeada325db09cb9718f03436d7330ddeb5a",
+    "seq_extract/train_phase_2.py": "da4b0aeff326083a5bfbf24357aae0eec6d37ddc4631197b131cd9b3fafdc405",
+    "seq_extract/utils.py": "221e59c28b6d10e61126b9c271c7d0c60cb85f196b77c6f964babab110b854c9",
+    "seq_extract/vgg_utils/VGG16.py": "6fb6cc3d80816da8581979ef8b56e9ed5ed07ec11eea9f0bc4de7fdc66690098",
+    "../G-HTR/baselines/ghtr/metrics.py": "e13ab8dd8aed8409d270c572e14f04a533a63021f94f4a9de8feb030884fc0ac",
+    "../CHTR/models/training/single_stroke_evaluation.py": "8c11a5f855dc48d17b9596753d1e904498b8d2c9983c7ca0d39189f6bc69d65b",
+    "../CHTR/models/training/two_stage_metrics.py": "595b040ae83fd9e4565655b9c9a253bc3ff3fa2c538283a84ed2ef68341fa9bf",
+    "../CHTR/models/training/casia_metrics.py": "fa68b14fa732453f03dcaa0d34ac257d4f596cc8f06f8232fd937521d8fc466c",
+    "../CHTR/models/training/casia_benchmark_metrics.py": "67a11f0a012de8cb8a7548782cf575985660f30272ace3dd5117524ce307c7d4"
+  }
+}
