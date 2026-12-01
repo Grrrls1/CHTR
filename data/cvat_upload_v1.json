@@ -1,0 +1,2712 @@
+{
+  "schema": "chtr-cvat-upload-v1",
+  "context": {
+    "host": "http://localhost:8080",
+    "organization": null,
+    "root": "/home/lkh/vscode/CHTR/data/cvat_ranked_v1",
+    "prefix": "CHTR-"
+  },
+  "batches": {
+    "batch001": {
+      "signature": {
+        "images_sha256": "405dd268602ec7abf408fb2a13a9d576f3210e79c6a9e582fc92d0844fdc79fe",
+        "annotations_sha256": "7988cb35fed6084170a2b9bc8e6d1e867124e8926b2279d90f111c6e0d20d8b4"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch001",
+      "task_id": 2,
+      "rq_id": "action=create&target=task&target_id=2",
+      "images": 68,
+      "shapes": 566
+    },
+    "batch002": {
+      "signature": {
+        "images_sha256": "0ca4b2357d4f520ba6e328f9be8aba3b677e5ebce3a93b56edd0de6c5bf9c736",
+        "annotations_sha256": "f83d736a27f3a19fe6eacefbd76fb6864435a47c787e14da2e6925346ed3a431"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch002",
+      "task_id": 3,
+      "rq_id": "action=create&target=task&target_id=3",
+      "images": 71,
+      "shapes": 620
+    },
+    "batch003": {
+      "signature": {
+        "images_sha256": "da52c3c85f8d1659196947296676f4a7f7e88804d988ec981cfd948a4aece470",
+        "annotations_sha256": "44654fa3618d2a01b0161f05143eb32828eac407137098ee844fa44350338d9c"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch003",
+      "task_id": 4,
+      "rq_id": "action=create&target=task&target_id=4",
+      "images": 69,
+      "shapes": 720
+    },
+    "batch004": {
+      "signature": {
+        "images_sha256": "a8a901f8cfd4bbe9e1d59cde115bc41098f8e46454ebf9181a7f40d2a3adf783",
+        "annotations_sha256": "a0643d8b010fc9c5f8616cebc8e19f2198dd50665ee7c57eb51ec75bcbe33deb"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch004",
+      "task_id": 5,
+      "rq_id": "action=create&target=task&target_id=5",
+      "images": 71,
+      "shapes": 946
+    },
+    "batch005": {
+      "signature": {
+        "images_sha256": "9c830f25bcafd03125613b2ce1af8f442d9025d830b14de3e2dcce5afbc0501c",
+        "annotations_sha256": "b2902f9f9a4570b8a4096f5b72ad4f6dbbfea80e8a6f834cc5df1dd58596a3a7"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch005",
+      "task_id": 6,
+      "rq_id": "action=create&target=task&target_id=6",
+      "images": 74,
+      "shapes": 812
+    },
+    "batch006": {
+      "signature": {
+        "images_sha256": "2809997b97392ed3dec5dd89580b24c2bf0965cbeb40a4abfc026a3b55d727ab",
+        "annotations_sha256": "a2a288fd089589e7e46f1f3757d9a77a6701d00cb716a378aeb3344a473899d7"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch006",
+      "task_id": 7,
+      "rq_id": "action=create&target=task&target_id=7",
+      "images": 58,
+      "shapes": 738
+    },
+    "batch007": {
+      "signature": {
+        "images_sha256": "0c88241b7df845ea0e6557713788fc6ad2f59d33e5bc58c05f49213943a36757",
+        "annotations_sha256": "85c87f1d416f99a3f85c250db41ffe43d840aa349a9b5c1924ac53d45e038bbb"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch007",
+      "task_id": 8,
+      "rq_id": "action=create&target=task&target_id=8",
+      "images": 70,
+      "shapes": 992
+    },
+    "batch008": {
+      "signature": {
+        "images_sha256": "abbc33944fa0fff5d7ca98b11b308d4a8524cc8dcb235b3f8366fc5264c822e2",
+        "annotations_sha256": "bf30bc9970029dfbc13d24264cf5a65769be57c3a702af250dc5557e817f94a4"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch008",
+      "task_id": 9,
+      "rq_id": "action=create&target=task&target_id=9",
+      "images": 69,
+      "shapes": 1104
+    },
+    "batch009": {
+      "signature": {
+        "images_sha256": "d9feac2e7bd25480b044b95678752219f8458d77519a95febd22c578a15c58f4",
+        "annotations_sha256": "e4fa660dea55c192fdd798603c13f94db39189352057d97189703e1a6f6fc7e1"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch009",
+      "task_id": 10,
+      "rq_id": "action=create&target=task&target_id=10",
+      "images": 68,
+      "shapes": 1206
+    },
+    "batch010": {
+      "signature": {
+        "images_sha256": "fc38d08ee5e10e99beb115ff41900588dd440ffe1fc9878bdc99f88bf73d7f2c",
+        "annotations_sha256": "fd6a10b99d428aa9679b92ed0c36562c526e4c81cbbaa2c05885a30d5f5f94b7"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch010",
+      "task_id": 11,
+      "rq_id": "action=create&target=task&target_id=11",
+      "images": 63,
+      "shapes": 1232
+    },
+    "batch011": {
+      "signature": {
+        "images_sha256": "dc7ba1e8f3caa8bf2702dc95b994e222f6de057758e6606217c062509d7fffe3",
+        "annotations_sha256": "2c78aedb104f4ad8d31c64c13d22fbcd12e9392fe2eec6e4daf7ecf2124679a7"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch011",
+      "task_id": 12,
+      "rq_id": "action=create&target=task&target_id=12",
+      "images": 70,
+      "shapes": 1450
+    },
+    "batch012": {
+      "signature": {
+        "images_sha256": "eee1b2e7215e21af3c30861d5d0d62b95cb62c997f9e662dd656b496394779b5",
+        "annotations_sha256": "bf21310fc9769a09839ccfb2def4167e1797c4813201fb749b3881a4b9236cee"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch012",
+      "task_id": 13,
+      "rq_id": "action=create&target=task&target_id=13",
+      "images": 48,
+      "shapes": 1132
+    },
+    "batch013": {
+      "signature": {
+        "images_sha256": "14424d1b34dd83b1cb4e866be6dee53ed0c538f2040627917c15326aa47faab9",
+        "annotations_sha256": "7cd46d5612736415b256e652d0732e2af79f4201461c739506121a13710154d9"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch013",
+      "task_id": 14,
+      "rq_id": "action=create&target=task&target_id=14",
+      "images": 51,
+      "shapes": 1432
+    },
+    "batch014": {
+      "signature": {
+        "images_sha256": "f48125de04a2bac7aa816744d4e65f29fa405b72041732c43f5b03aa8aab1573",
+        "annotations_sha256": "8b8271555bb99da429a76b408673bf2287e70de2f7ff6958f71b17d004b64ac7"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch014",
+      "task_id": 15,
+      "rq_id": "action=create&target=task&target_id=15",
+      "images": 63,
+      "shapes": 1072
+    },
+    "batch015": {
+      "signature": {
+        "images_sha256": "fc5085cb22a8513349d3cd95b7d91eac2473ebf6282ce9c196800cd9d9af60e3",
+        "annotations_sha256": "520100f14fb744bf407e6deb3310c69cfa43fdc692ea98a3038a1905726a4dc4"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch015",
+      "task_id": 16,
+      "rq_id": "action=create&target=task&target_id=16",
+      "images": 65,
+      "shapes": 900
+    },
+    "batch016": {
+      "signature": {
+        "images_sha256": "874712ad009dc82aad43fe9c636973a6abd94b16f3df74a3a8dc7ad4105c54c3",
+        "annotations_sha256": "a493b23cbf4a2be562ceba176ed70e75c1443d939e7ba6b2cbc7cbb7ea58e1dc"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch016",
+      "task_id": 17,
+      "rq_id": "action=create&target=task&target_id=17",
+      "images": 70,
+      "shapes": 1140
+    },
+    "batch017": {
+      "signature": {
+        "images_sha256": "b7148f57915adbed45a5c9e03eaadec43a30012934397795ed6fde7059fe17cb",
+        "annotations_sha256": "9d7a4c9d2a83cae6e07f6bd5ddebb79b18fbee703a15101c74bd757152a39c04"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch017",
+      "task_id": 18,
+      "rq_id": "action=create&target=task&target_id=18",
+      "images": 67,
+      "shapes": 900
+    },
+    "batch018": {
+      "signature": {
+        "images_sha256": "277ef59f85c636687065f6d46515ac15d6e217c8fbb1d3610b4c0579a3291e85",
+        "annotations_sha256": "dd180bee548fb06ce951a4619cbe598be8c16b48f155527c847e2574bc98dd19"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch018",
+      "task_id": 19,
+      "rq_id": "action=create&target=task&target_id=19",
+      "images": 64,
+      "shapes": 906
+    },
+    "batch019": {
+      "signature": {
+        "images_sha256": "e867005c3c70e5f373bdd897d438de71f75e3a3ead9753744c8eabc18a02e9d5",
+        "annotations_sha256": "34b4f3629bede405f3a5f605a02e595f16cd7a6d659fab38187da45328c1163f"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch019",
+      "task_id": 20,
+      "rq_id": "action=create&target=task&target_id=20",
+      "images": 66,
+      "shapes": 1334
+    },
+    "batch020": {
+      "signature": {
+        "images_sha256": "6cfb901e95f5d8601dc6c07d2419476065ef3f33d97e659ea4f4569cd8e5de66",
+        "annotations_sha256": "8e9f82e8efcd665bf7b10c71835061fa2f74ebc296ec572d49a09249af954eb9"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch020",
+      "task_id": 21,
+      "rq_id": "action=create&target=task&target_id=21",
+      "images": 63,
+      "shapes": 1064
+    },
+    "batch021": {
+      "signature": {
+        "images_sha256": "095b147068ee853c6b2320014013ae84c6e7606828081be67bc03dac0b995af6",
+        "annotations_sha256": "41e4bc2743bf42e3d12d515bca2ad26a92550867142ecb478c48856e4125de98"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch021",
+      "task_id": 22,
+      "rq_id": "action=create&target=task&target_id=22",
+      "images": 62,
+      "shapes": 1134
+    },
+    "batch022": {
+      "signature": {
+        "images_sha256": "a9980848b91b8cc661e9452797fe441dbe66a77b51183b06304d98e1278fa1e8",
+        "annotations_sha256": "564866e8508e2652a49e900952f198c44ab764db214ee5d1efd67d229490c8cc"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch022",
+      "task_id": 23,
+      "rq_id": "action=create&target=task&target_id=23",
+      "images": 71,
+      "shapes": 922
+    },
+    "batch023": {
+      "signature": {
+        "images_sha256": "423282081c1a29a607da6e3b7812f9a351106ae04884f4a15b12f9c2c2937060",
+        "annotations_sha256": "69182ef9a5e9dadc745b7b1e18abb2b7e3001d48aba2f1b66475d7c07685f6a3"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch023",
+      "task_id": 24,
+      "rq_id": "action=create&target=task&target_id=24",
+      "images": 74,
+      "shapes": 1000
+    },
+    "batch024": {
+      "signature": {
+        "images_sha256": "6b2231d60f768172d248143f408931665ebe40f1d4055359d47f39b13df846fc",
+        "annotations_sha256": "9e89526664dfbd010c9ea860af2e1f1dc46c4c684a1ee82dc19712af908ff2ef"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch024",
+      "task_id": 25,
+      "rq_id": "action=create&target=task&target_id=25",
+      "images": 69,
+      "shapes": 1094
+    },
+    "batch025": {
+      "signature": {
+        "images_sha256": "208f2f0b54b96ed00bb44176907951d30065248551173f04ddc427fd80927e6c",
+        "annotations_sha256": "3933561e36d932901f0ff7a183da27018553fb7f1c0acf88e73a78f2cd87d619"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch025",
+      "task_id": 26,
+      "rq_id": "action=create&target=task&target_id=26",
+      "images": 73,
+      "shapes": 790
+    },
+    "batch026": {
+      "signature": {
+        "images_sha256": "46a41eca30eb98fcafe6b7066886dfed02f70596e2dc57cef089756ed4eedbfb",
+        "annotations_sha256": "0b3582043de9f1b11de7af87617e57d203735d59e569ccae004580a281205442"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch026",
+      "task_id": 27,
+      "rq_id": "action=create&target=task&target_id=27",
+      "images": 72,
+      "shapes": 938
+    },
+    "batch027": {
+      "signature": {
+        "images_sha256": "894a5d0730f63e2aaa1347a14024dcc44f407320657af510bd06185076151f1d",
+        "annotations_sha256": "6534bc20b0026182d34537d1981464b312e613202ce4a1b2f3db1fc5664df8b9"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch027",
+      "task_id": 28,
+      "rq_id": "action=create&target=task&target_id=28",
+      "images": 68,
+      "shapes": 978
+    },
+    "batch028": {
+      "signature": {
+        "images_sha256": "a794df74020f1a99ed7528d53d710c7836e801ca103640a6323db9a507fd82b7",
+        "annotations_sha256": "6124e703a501e73dbe4fe6cbf4e96eddc2d9fa91feb697313383863a2d9f16e6"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch028",
+      "task_id": 29,
+      "rq_id": "action=create&target=task&target_id=29",
+      "images": 67,
+      "shapes": 1102
+    },
+    "batch029": {
+      "signature": {
+        "images_sha256": "362487d11c2222a9324217b49c7cf703e5fb1151ede4c422e6556566e420fee2",
+        "annotations_sha256": "81260281b0db2f9f5d6c784c5900fb98a61e12f0063dbf39b6bb99e587f7f5b9"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch029",
+      "task_id": 30,
+      "rq_id": "action=create&target=task&target_id=30",
+      "images": 69,
+      "shapes": 1242
+    },
+    "batch030": {
+      "signature": {
+        "images_sha256": "7e89306345c2591fe6f0aa4717f6b42720e9bedfaa05aee142bea74bd35e684d",
+        "annotations_sha256": "8064a1cfc349fc5da4adbc2d5ffe6883c615b8db4683be3fc460ee4135e7f9c7"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch030",
+      "task_id": 31,
+      "rq_id": "action=create&target=task&target_id=31",
+      "images": 75,
+      "shapes": 1506
+    },
+    "batch031": {
+      "signature": {
+        "images_sha256": "943de7926f850929aed262f035bb7d4d7d1d9a53fc824a415dd02d913235ccf9",
+        "annotations_sha256": "8d45fb2db2f3a7772cdd190915b586c7a55d71ff8ee09a105456d77eff8df6a5"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch031",
+      "task_id": 32,
+      "rq_id": "action=create&target=task&target_id=32",
+      "images": 73,
+      "shapes": 1600
+    },
+    "batch032": {
+      "signature": {
+        "images_sha256": "68d6e83315b8d10a90dbe770b87090f21597f15ba46f8edb6cd0a244c2dffd36",
+        "annotations_sha256": "d1bd1e9820f79ac5fa362dff929ade4b115272d30275e75fc2b39758daec0861"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch032",
+      "task_id": 33,
+      "rq_id": "action=create&target=task&target_id=33",
+      "images": 73,
+      "shapes": 1734
+    },
+    "batch033": {
+      "signature": {
+        "images_sha256": "f592392969e4d4ed6089c5534989cd131c5ce88c8bcd2264651e5b48be226d8a",
+        "annotations_sha256": "fee230a0d194d050e005e38af3b40c4c83fbddf1c5d6dcde7a09fee5e6a49f6a"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch033",
+      "task_id": 34,
+      "rq_id": "action=create&target=task&target_id=34",
+      "images": 70,
+      "shapes": 1782
+    },
+    "batch034": {
+      "signature": {
+        "images_sha256": "d7436d9f46716ffb8b0f65e8424ae2fb548b46e73c37b28354ecf73414b2a201",
+        "annotations_sha256": "8eff39e26ccf53771b51ad49d9040fab9c62700bd5ba6a7f586f5df644f7171f"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch034",
+      "task_id": 35,
+      "rq_id": "action=create&target=task&target_id=35",
+      "images": 73,
+      "shapes": 2106
+    },
+    "batch035": {
+      "signature": {
+        "images_sha256": "58ddbc4236b4ac47cf4e2538245d8be2601d98a6568e6168bf1395d2c25717d7",
+        "annotations_sha256": "9547581731be6ee6b01178ba6561a1a229aa087c771d9acb4a9ff8af368ab958"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch035",
+      "task_id": 36,
+      "rq_id": "action=create&target=task&target_id=36",
+      "images": 73,
+      "shapes": 2332
+    },
+    "batch036": {
+      "signature": {
+        "images_sha256": "8bd8e140029a79a1cdde60d519972f1e5324fde280f4419a21fdf33540e283d9",
+        "annotations_sha256": "dc866b74049c580095717fadf22f9c369b9399bc35e3159f6d5bb53e54149e8f"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch036",
+      "task_id": 37,
+      "rq_id": "action=create&target=task&target_id=37",
+      "images": 69,
+      "shapes": 1138
+    },
+    "batch037": {
+      "signature": {
+        "images_sha256": "8d9eb31aa22ca80b8a545f37f70b42e7218a8ea2a5a7e2acb739dd3b893b16f5",
+        "annotations_sha256": "426c993ef94a49ee4d79a4567c7b1b898b5b49e199fc384197c452008bbc2e72"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch037",
+      "task_id": 38,
+      "rq_id": "action=create&target=task&target_id=38",
+      "images": 73,
+      "shapes": 956
+    },
+    "batch038": {
+      "signature": {
+        "images_sha256": "81e76b4e816bedf3893ffc233366b797aec9b1c0e353edf6640844f315463ed3",
+        "annotations_sha256": "65b2b4db48c0dd4cb349ce5e901c61fb3c5e14cbbcb6159b8c37e0d7808a32d7"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch038",
+      "task_id": 39,
+      "rq_id": "action=create&target=task&target_id=39",
+      "images": 70,
+      "shapes": 1206
+    },
+    "batch039": {
+      "signature": {
+        "images_sha256": "4a187b3e65f2d9564018ad183a2f644a3d8d1899926f96f23d769e53c5dedcf5",
+        "annotations_sha256": "dade411f19c1e4bb7688afb5f35f0a4debf26e133ac215ffdee83efd3efcd8eb"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch039",
+      "task_id": 40,
+      "rq_id": "action=create&target=task&target_id=40",
+      "images": 62,
+      "shapes": 1334
+    },
+    "batch040": {
+      "signature": {
+        "images_sha256": "dcdedbedf0131490517341f928e2f778250f80b11f05a88cd9828b72810e86c5",
+        "annotations_sha256": "efdde57f56cbd11a762c131b5bfb8cb4d9734c24cf2e2e70e902a4c6f85d5b1f"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch040",
+      "task_id": 41,
+      "rq_id": "action=create&target=task&target_id=41",
+      "images": 68,
+      "shapes": 1846
+    },
+    "batch041": {
+      "signature": {
+        "images_sha256": "ce17d3b54a1f404203a111cc9f06174ec8931ed96dadad33ae03fa30d4eb25da",
+        "annotations_sha256": "88beb2e9ecd7895593e330df59a614d382aa373470ab8050df095d763dcb3889"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch041",
+      "task_id": 42,
+      "rq_id": "action=create&target=task&target_id=42",
+      "images": 70,
+      "shapes": 1280
+    },
+    "batch042": {
+      "signature": {
+        "images_sha256": "9dde77b2afe116b19cf58c730e4eab0a10392d8c7e33d4f0f481f7c902090f3b",
+        "annotations_sha256": "98514d92710442509236d6b33330b149d230098a19b97858660c6a52797dcaa4"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch042",
+      "task_id": 43,
+      "rq_id": "action=create&target=task&target_id=43",
+      "images": 70,
+      "shapes": 1150
+    },
+    "batch043": {
+      "signature": {
+        "images_sha256": "aa2796233f21ee832ba5c87450fb82ad9788a0611919985de4a2af4afbb850b7",
+        "annotations_sha256": "43e884d5401f90a8b1f4be454d5f94efab79f27dddbb61e9d7d277053ed8b728"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch043",
+      "task_id": 44,
+      "rq_id": "action=create&target=task&target_id=44",
+      "images": 71,
+      "shapes": 914
+    },
+    "batch044": {
+      "signature": {
+        "images_sha256": "a5838416b4b13f031a666f32a121ae77c3646f3cef3feaa309ed496673b18445",
+        "annotations_sha256": "3f97f1b7aa16cc771af80813bcdb8278dc4673f2e00dc5b1e7eec3bc5bb67f23"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch044",
+      "task_id": 45,
+      "rq_id": "action=create&target=task&target_id=45",
+      "images": 75,
+      "shapes": 1242
+    },
+    "batch045": {
+      "signature": {
+        "images_sha256": "4fa078bef6611d5877b9e565e93d7d36c9c1e98a744d0448f2c06c5f160932c1",
+        "annotations_sha256": "2275b37d2130fd10f7979e10fdb3d6570cedbb9c4fba35e5a1a0b40864552dd0"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch045",
+      "task_id": 46,
+      "rq_id": "action=create&target=task&target_id=46",
+      "images": 70,
+      "shapes": 1370
+    },
+    "batch046": {
+      "signature": {
+        "images_sha256": "94f674111c2d0a461b1707dd8469ea3ded33ab3d4b6536a49b514c5e11d66b18",
+        "annotations_sha256": "c372d612750ea9c5df0ec0572b43029409ac5a213003a59ed1382bb09747309c"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch046",
+      "task_id": 47,
+      "rq_id": "action=create&target=task&target_id=47",
+      "images": 69,
+      "shapes": 1650
+    },
+    "batch047": {
+      "signature": {
+        "images_sha256": "0feb20309196693b74b3b3e0d138993a948f21c42424d6e976c116ce7c41e8a8",
+        "annotations_sha256": "dbb457580ad11e6f9ddec7a3b2175be8a1d4f4d8dc7679bd7124eb06441a5531"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch047",
+      "task_id": 48,
+      "rq_id": "action=create&target=task&target_id=48",
+      "images": 74,
+      "shapes": 1708
+    },
+    "batch048": {
+      "signature": {
+        "images_sha256": "1609c15bfa600c238ecd9f03081c06af8364a18d0d4047d64d05064290ca703b",
+        "annotations_sha256": "cd7805665a2b3e4ff1e0944aa86ed77861c59d626a206612da6d011c4a9bed4f"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch048",
+      "task_id": 49,
+      "rq_id": "action=create&target=task&target_id=49",
+      "images": 74,
+      "shapes": 1286
+    },
+    "batch049": {
+      "signature": {
+        "images_sha256": "7e58ec47193fd4b72c18ca1d7cc374d2a6ee091287079c66f852eaee92ebe144",
+        "annotations_sha256": "1657ae0ce36375de2afe23b5a50be75985612eced79ff36d50f08fb88cd02992"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch049",
+      "task_id": 50,
+      "rq_id": "action=create&target=task&target_id=50",
+      "images": 72,
+      "shapes": 1322
+    },
+    "batch050": {
+      "signature": {
+        "images_sha256": "7ae9f3f059e2f31bbd2e79ab5651fdd420103906fb9bc3b73aea1e254053c338",
+        "annotations_sha256": "f3aeb9d488288269b380905629976360690f757ebaf355415afdf7fb8c9e2bf1"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch050",
+      "task_id": 51,
+      "rq_id": "action=create&target=task&target_id=51",
+      "images": 72,
+      "shapes": 1654
+    },
+    "batch051": {
+      "signature": {
+        "images_sha256": "896dbc974a496abb406ec0d97283e5a26c37d0056f48e1dd46422c431714ffb9",
+        "annotations_sha256": "623b26abf1434267a60f80d9f20105ba946b2feab6aa23feb95213245cb570ac"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch051",
+      "task_id": 52,
+      "rq_id": "action=create&target=task&target_id=52",
+      "images": 71,
+      "shapes": 966
+    },
+    "batch052": {
+      "signature": {
+        "images_sha256": "359185a68c81a4f514c067358734a9bf640a7b152c360a43a236f37041106b13",
+        "annotations_sha256": "002c2bc643a21fa3e2e86a1b3489c445c9d00f31b55b0b578ba305d71820dbf7"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch052",
+      "task_id": 53,
+      "rq_id": "action=create&target=task&target_id=53",
+      "images": 68,
+      "shapes": 1214
+    },
+    "batch053": {
+      "signature": {
+        "images_sha256": "da3cc2cba1a0b8e239bf5f9a086e4e4e8c2472b4f688218673f2a5cb8ab7df4a",
+        "annotations_sha256": "b65a5f662b33140f084f3ce4f0f6bd69e8585ef55ba56852960775f510d51246"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch053",
+      "task_id": 54,
+      "rq_id": "action=create&target=task&target_id=54",
+      "images": 69,
+      "shapes": 1226
+    },
+    "batch054": {
+      "signature": {
+        "images_sha256": "7ecd42e108f641bd35f6162231ff8502d8b4bc1af9260463cbc9b69de21f82d7",
+        "annotations_sha256": "2b629997ee4bb3ff0a09cc5f719c04e31d970ae148ae053cf4a6c7b57a3b3b29"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch054",
+      "task_id": 55,
+      "rq_id": "action=create&target=task&target_id=55",
+      "images": 67,
+      "shapes": 1590
+    },
+    "batch055": {
+      "signature": {
+        "images_sha256": "70c51f09f4dd057b6d5c49eb70a2282430c6b009be49e41cf4219a1204a16efa",
+        "annotations_sha256": "dd20c4a342a1beae2eb9aaa8c2af3815aa70fa209e356dca17017288deabfe92"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch055",
+      "task_id": 56,
+      "rq_id": "action=create&target=task&target_id=56",
+      "images": 70,
+      "shapes": 1164
+    },
+    "batch056": {
+      "signature": {
+        "images_sha256": "aac7cfc66a4bdba0dc3bcce94863f2d90e51a06a32a8b7050b5db4d9187435d0",
+        "annotations_sha256": "207b8d68bbfd317cc0047aaa8d754bccd713d7081992a1a537f670e718964220"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch056",
+      "task_id": 57,
+      "rq_id": "action=create&target=task&target_id=57",
+      "images": 65,
+      "shapes": 1116
+    },
+    "batch057": {
+      "signature": {
+        "images_sha256": "e8f0bc0c953d686e879d90eda5bb0174e8716e5d4b96bfe4c6ea34acd0c02ef1",
+        "annotations_sha256": "911901be79392fdae863bc7656157aa0eb3ce3d8afe04b723d38a32f3982e46e"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch057",
+      "task_id": 58,
+      "rq_id": "action=create&target=task&target_id=58",
+      "images": 69,
+      "shapes": 1220
+    },
+    "batch058": {
+      "signature": {
+        "images_sha256": "f4b46c9618aebbd3f7fb73723df904eec41ac4a3cda97c7f749a33a6a67adc80",
+        "annotations_sha256": "12bac3518c18afce59155d1733b7fd0e3301ea8e838bf4f46cc674f385c1bad4"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch058",
+      "task_id": 59,
+      "rq_id": "action=create&target=task&target_id=59",
+      "images": 69,
+      "shapes": 1472
+    },
+    "batch059": {
+      "signature": {
+        "images_sha256": "98aa924c117e7131f145cb02085303a078241e050403fec225404c0597045c65",
+        "annotations_sha256": "82b70b9a05c9b3e35c866e617e7e38dd52c59df6de9e6e68d83e50d83de11baf"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch059",
+      "task_id": 60,
+      "rq_id": "action=create&target=task&target_id=60",
+      "images": 70,
+      "shapes": 948
+    },
+    "batch060": {
+      "signature": {
+        "images_sha256": "afd52da434df4c45dbf28b8422ddbf599237a450617cf77d87a38acfdbcfa036",
+        "annotations_sha256": "4e5729bed6fc92c0308c5c952b869e339dc09e426c9758e41eedec186beca163"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch060",
+      "task_id": 61,
+      "rq_id": "action=create&target=task&target_id=61",
+      "images": 75,
+      "shapes": 1590
+    },
+    "batch061": {
+      "signature": {
+        "images_sha256": "c45128e1e93aa955d98db64e07a770e169037997eae3ce7a15818dd98beb16f1",
+        "annotations_sha256": "c83833d95a85a8afa5ff0b81a76f7697671e318d9c9080bbba9f5467e927e387"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch061",
+      "task_id": 62,
+      "rq_id": "action=create&target=task&target_id=62",
+      "images": 73,
+      "shapes": 1610
+    },
+    "batch062": {
+      "signature": {
+        "images_sha256": "ac29d75b7ce1e83ef6f18154176353411448c1442e302dac10f68819f39ebb73",
+        "annotations_sha256": "80e59e34c109daaaaf2b4d75e9894dc8807d86590bd435db621986c2482f41cd"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch062",
+      "task_id": 63,
+      "rq_id": "action=create&target=task&target_id=63",
+      "images": 71,
+      "shapes": 1030
+    },
+    "batch063": {
+      "signature": {
+        "images_sha256": "d971925ec8a197f1f283c7407d4de3d82d896223c845ea3b934f4340f9533e0b",
+        "annotations_sha256": "d4777241009953e9bdba3d492eda6e3f7c56b86c044ebd9baa955a3eeb05b27e"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch063",
+      "task_id": 64,
+      "rq_id": "action=create&target=task&target_id=64",
+      "images": 66,
+      "shapes": 1092
+    },
+    "batch064": {
+      "signature": {
+        "images_sha256": "acbe118322216e3a3df5198027c610a58ebca0377df8ea3c73ddbaef4f8ef56d",
+        "annotations_sha256": "2c27e35abd39dc0a78e2d3f5f9c0808c40dc64d5a9cd863b6ef2a5cec68d5385"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch064",
+      "task_id": 65,
+      "rq_id": "action=create&target=task&target_id=65",
+      "images": 70,
+      "shapes": 1324
+    },
+    "batch065": {
+      "signature": {
+        "images_sha256": "bd5e55dda7833cacdd9185797b4daca60fab72aca180f90ffdc18ff8eb6f6e11",
+        "annotations_sha256": "98bf57c28903b7072ce06d66887de5dcf020998dfa50435aabb2c66a1c495b19"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch065",
+      "task_id": 66,
+      "rq_id": "action=create&target=task&target_id=66",
+      "images": 74,
+      "shapes": 1540
+    },
+    "batch066": {
+      "signature": {
+        "images_sha256": "a7b1438537563036008d8c874b2c45a31aa9db878c1b85b766f44383b64eae95",
+        "annotations_sha256": "1dbdf42769510511f2f4204fabc88fe95f76cc6d91bef072d9e5244c8984060f"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch066",
+      "task_id": 67,
+      "rq_id": "action=create&target=task&target_id=67",
+      "images": 69,
+      "shapes": 1540
+    },
+    "batch067": {
+      "signature": {
+        "images_sha256": "376146232e0e03e9f983c54c23e3be15ffdbbe57ad93dc239c9ae4e87334c9e8",
+        "annotations_sha256": "5d23b322563348eb0dd98ed90e96adbb3d59244be73079adbccc07690cd9c01a"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch067",
+      "task_id": 68,
+      "rq_id": "action=create&target=task&target_id=68",
+      "images": 74,
+      "shapes": 1852
+    },
+    "batch068": {
+      "signature": {
+        "images_sha256": "074bc79f0006cf41493610365caa2365aa22ecbe4c0d923a336ea5cd8ecd7513",
+        "annotations_sha256": "e3a471bcff67b5e4f5ed3e9d46ba7b1bcd8ef001f12c342706b5296eff06b9ba"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch068",
+      "task_id": 69,
+      "rq_id": "action=create&target=task&target_id=69",
+      "images": 73,
+      "shapes": 2114
+    },
+    "batch069": {
+      "signature": {
+        "images_sha256": "808ffb97537c1588ee57ba8903619df26cb567e39f18b7061ce21264e3d380d2",
+        "annotations_sha256": "2a371479003ff06b20727eed0dfd596979a4182a8b6ca4a2dd00dedae425c317"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch069",
+      "task_id": 70,
+      "rq_id": "action=create&target=task&target_id=70",
+      "images": 73,
+      "shapes": 1740
+    },
+    "batch070": {
+      "signature": {
+        "images_sha256": "1211299d02eaafd9d91b9e0ffdb143ac88b822dde1238dc70ce84ed9cd9ac7a7",
+        "annotations_sha256": "5b019a544c9ad771d3e545a63acd7a0cbf3012f75d7429c90ac09bf383022d8c"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch070",
+      "task_id": 71,
+      "rq_id": "action=create&target=task&target_id=71",
+      "images": 75,
+      "shapes": 1350
+    },
+    "batch071": {
+      "signature": {
+        "images_sha256": "b8356f45893cdf7827244ee4805b692f683faf28db1866c40c773a7a77309af2",
+        "annotations_sha256": "6bb8fc8bc5946b4d69b247afe92622ff788c7ac47c03ece41ca667ad05bdeb57"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch071",
+      "task_id": 72,
+      "rq_id": "action=create&target=task&target_id=72",
+      "images": 70,
+      "shapes": 964
+    },
+    "batch072": {
+      "signature": {
+        "images_sha256": "ef78823ee761f116f415689facab28a515c27dfa09bb07f87a0a8107ec683a24",
+        "annotations_sha256": "5cfff6444098e4fa4f9bf2e8f46a0612f5fb70811c90c6a11ca88372669d9167"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch072",
+      "task_id": 73,
+      "rq_id": "action=create&target=task&target_id=73",
+      "images": 71,
+      "shapes": 1116
+    },
+    "batch073": {
+      "signature": {
+        "images_sha256": "a719000a21f1e804f295e4a4cf2c4635419f972d5ad5effb3d9765e0f16c09e6",
+        "annotations_sha256": "9f8c4411c4a895eb36b1e122040153a24dc201fe7e4eff0b400e10536e3b0156"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch073",
+      "task_id": 74,
+      "rq_id": "action=create&target=task&target_id=74",
+      "images": 65,
+      "shapes": 1106
+    },
+    "batch074": {
+      "signature": {
+        "images_sha256": "d3d29902444152d0ce491c96840ddc85467282f1fcdc4478f0d45800ab2ce7a3",
+        "annotations_sha256": "c35777f5c6f7460de578d0e9c1db20756c4910507474d0aa398b0440c1c48cec"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch074",
+      "task_id": 75,
+      "rq_id": "action=create&target=task&target_id=75",
+      "images": 70,
+      "shapes": 1330
+    },
+    "batch075": {
+      "signature": {
+        "images_sha256": "675ff053873219f889c94f3d4d8db875a4ebbd6f0b90eed3d15b69c1033be395",
+        "annotations_sha256": "53d1dc8a8d1c88d6e0dcf6e4a846565c6cc58ec339758b7ceb69a33dfa0234c3"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch075",
+      "task_id": 76,
+      "rq_id": "action=create&target=task&target_id=76",
+      "images": 72,
+      "shapes": 1500
+    },
+    "batch076": {
+      "signature": {
+        "images_sha256": "06b5d8cdb4e47cd159fa9cbd78f6e8a037c767ace4660bd4a12f19915527da0a",
+        "annotations_sha256": "d7fea9553a4bca3772e38f31c5b3f09a245ad40a30911471d8ed890a29c1054a"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch076",
+      "task_id": 77,
+      "rq_id": "action=create&target=task&target_id=77",
+      "images": 73,
+      "shapes": 1618
+    },
+    "batch077": {
+      "signature": {
+        "images_sha256": "907d19f55eb49e0f0dd3d42af1bb93937f9a34034604a5250e3339712f5c22b5",
+        "annotations_sha256": "73b28d6f7194b354c66f83abd5ae78ee39725318c73cc9ac894c365db4c30120"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch077",
+      "task_id": 78,
+      "rq_id": "action=create&target=task&target_id=78",
+      "images": 70,
+      "shapes": 1642
+    },
+    "batch078": {
+      "signature": {
+        "images_sha256": "3998c0801ae3aa4cc98f731c8f7555fc50c6e59d60f381026954e1fc1eadd296",
+        "annotations_sha256": "15685e99e17c3fe7c0cb4f15796bc80409c30d5ef10192c40e46e93888f54594"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch078",
+      "task_id": 79,
+      "rq_id": "action=create&target=task&target_id=79",
+      "images": 71,
+      "shapes": 1840
+    },
+    "batch079": {
+      "signature": {
+        "images_sha256": "5a8c5d9d7f88a7aabb04da38623c473957f97ebe8f357b2a79b3c75167f41d21",
+        "annotations_sha256": "c46b3d6e4d8000ba4f13b41b3a84f8fd15bcf7187da1495fd2c8f8e5774a4fbe"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch079",
+      "task_id": 80,
+      "rq_id": "action=create&target=task&target_id=80",
+      "images": 75,
+      "shapes": 2220
+    },
+    "batch080": {
+      "signature": {
+        "images_sha256": "d854f112badc675d2d823a6e57a9c683fb14b6568119860238061ecf0a1b9a6d",
+        "annotations_sha256": "2acd46279c212b939fe203f4b5a97138788e2165ef6268e27f1a5004fabb251c"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch080",
+      "task_id": 81,
+      "rq_id": "action=create&target=task&target_id=81",
+      "images": 71,
+      "shapes": 1806
+    },
+    "batch081": {
+      "signature": {
+        "images_sha256": "62fb95d809d400c06dd49a2c636a7aae6d891f0e6d25291414818a00bee7a0df",
+        "annotations_sha256": "8e95e3fd658bd6e545f4ab76112965bad4e8ae7bd3f3edd59d1650e63cc58d84"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch081",
+      "task_id": 82,
+      "rq_id": "action=create&target=task&target_id=82",
+      "images": 72,
+      "shapes": 1670
+    },
+    "batch082": {
+      "signature": {
+        "images_sha256": "6c37823f0aa3bd66c234da179ac585e0d1fa09560754acfa976d6d5e6c147331",
+        "annotations_sha256": "6f357a70d5136d0fb36a09bfd13370d1014d202789b140f502904c52ec0419f9"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch082",
+      "task_id": 83,
+      "rq_id": "action=create&target=task&target_id=83",
+      "images": 68,
+      "shapes": 1356
+    },
+    "batch083": {
+      "signature": {
+        "images_sha256": "5f8889e91bc0ddb5bc337679dce79a6645051e6735903e96e665c5a9acd28e72",
+        "annotations_sha256": "929e4c0f8b8ce1263ce3907ff585dfe27786a78dabac1929f1847e2bed56f36d"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch083",
+      "task_id": 84,
+      "rq_id": "action=create&target=task&target_id=84",
+      "images": 73,
+      "shapes": 1070
+    },
+    "batch084": {
+      "signature": {
+        "images_sha256": "b261f36229ff0a4ef70c3de3c74265e019f85dd3b38d3c442c291e3e6527f229",
+        "annotations_sha256": "275a66fdf827ecff3ddc40606c1532b9727dd56959c2fef5f879928860cd7888"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch084",
+      "task_id": 85,
+      "rq_id": "action=create&target=task&target_id=85",
+      "images": 65,
+      "shapes": 1254
+    },
+    "batch085": {
+      "signature": {
+        "images_sha256": "1a4df37e3fa138a02bedf6d5a8f30ff58a35fc1cd64bdc3ad9d5f40027bad87a",
+        "annotations_sha256": "6c4633cdd57c459665db833f3b0fa557e2c87302409c1abf726d1bc8e86196a9"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch085",
+      "task_id": 86,
+      "rq_id": "action=create&target=task&target_id=86",
+      "images": 74,
+      "shapes": 1922
+    },
+    "batch086": {
+      "signature": {
+        "images_sha256": "7c0ddb6e1b35f0a58ff59a4974e6e707c3acc922fbe27810033e57aa97c24dba",
+        "annotations_sha256": "9ae7ac44d44bb3720bdd302bb038a9672ffeae70c02312f20348b5315644c3cd"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch086",
+      "task_id": 87,
+      "rq_id": "action=create&target=task&target_id=87",
+      "images": 70,
+      "shapes": 1524
+    },
+    "batch087": {
+      "signature": {
+        "images_sha256": "df5df13e2e6a7281549aac53b86135cc69721541e4bad33ab2360486ff1d2fc4",
+        "annotations_sha256": "86fdb86da3a076c137239c3fa4159b4815cc6b28262c4036f7d6f051b8422d25"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch087",
+      "task_id": 88,
+      "rq_id": "action=create&target=task&target_id=88",
+      "images": 71,
+      "shapes": 978
+    },
+    "batch088": {
+      "signature": {
+        "images_sha256": "247ffc0fa164af70bb965cc86b03b37db6ffc4abac723e1f536004683eab9e6e",
+        "annotations_sha256": "6958522f8fdb7a2cff2310a1b32761b1a6d30c592b31d64358922150f01f168e"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch088",
+      "task_id": 89,
+      "rq_id": "action=create&target=task&target_id=89",
+      "images": 73,
+      "shapes": 1148
+    },
+    "batch089": {
+      "signature": {
+        "images_sha256": "e0fbea94f32092e6a898dd0be191f5471d915f30efd4682b9fc89caa8156b545",
+        "annotations_sha256": "fee1eefb227ac0fc2322add5aafc66552b1dc051013b857dd7209a5603d35a78"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch089",
+      "task_id": 90,
+      "rq_id": "action=create&target=task&target_id=90",
+      "images": 70,
+      "shapes": 1242
+    },
+    "batch090": {
+      "signature": {
+        "images_sha256": "eeedcdeeacbd83259b91746cd02703ffbe07d23d88064e8cd2ac92e45e695e49",
+        "annotations_sha256": "7a8ce319f7b154a91ac19423a5e9ff8df0809fa2afd097e8830b9685faa6f156"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch090",
+      "task_id": 91,
+      "rq_id": "action=create&target=task&target_id=91",
+      "images": 67,
+      "shapes": 1274
+    },
+    "batch091": {
+      "signature": {
+        "images_sha256": "01f1f57e88157e4105a61880491e91e5dc4d621f2714ac9e7e30e8cb03d85fce",
+        "annotations_sha256": "ad82a195e94a215b4679b4ef2a0776b9955e89d15953dca77ebdeed0cbdfc8f9"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch091",
+      "task_id": 92,
+      "rq_id": "action=create&target=task&target_id=92",
+      "images": 62,
+      "shapes": 1260
+    },
+    "batch092": {
+      "signature": {
+        "images_sha256": "64aa00f05318ceb68ffd590d1d338c96fd95ffea6d46f181778666abfcd6b127",
+        "annotations_sha256": "519b3aa1dc0bb95aa992cfd2b531657303b24116fbcffaa03aea82491f5bc1d1"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch092",
+      "task_id": 93,
+      "rq_id": "action=create&target=task&target_id=93",
+      "images": 71,
+      "shapes": 1598
+    },
+    "batch093": {
+      "signature": {
+        "images_sha256": "ad07646a09c6a07dd63b277d05f147476b7d998011c01e4f6c4bf2a5d6176c9f",
+        "annotations_sha256": "d00d482d4d661f64565111827061f4a21698c0f2bc1308adea5ba46589e83378"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch093",
+      "task_id": 94,
+      "rq_id": "action=create&target=task&target_id=94",
+      "images": 66,
+      "shapes": 1634
+    },
+    "batch094": {
+      "signature": {
+        "images_sha256": "5fb0b2a56f58f47ddfa4bae5ddedb95060dd5f23af33bcba2a78c8ad53fa7b8f",
+        "annotations_sha256": "f0484fb2ac8a2f2c0257e71f90661a217db70064faa05d9b63be7a1bad80b4fe"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch094",
+      "task_id": 95,
+      "rq_id": "action=create&target=task&target_id=95",
+      "images": 69,
+      "shapes": 1848
+    },
+    "batch095": {
+      "signature": {
+        "images_sha256": "300fa6c709d088fa1dda894ab802d55fbbf745c645b649c0bd636cc84fe0a5f5",
+        "annotations_sha256": "426a718f09e71f68ff90b9d55022d6779fbc69ae26ab256f0246cfd606a6eac9"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch095",
+      "task_id": 96,
+      "rq_id": "action=create&target=task&target_id=96",
+      "images": 69,
+      "shapes": 2058
+    },
+    "batch096": {
+      "signature": {
+        "images_sha256": "ea6189b5243ea84f6dd1ca548f6a734c3fa9b76c6bea6e8761c8fc12d16bcb02",
+        "annotations_sha256": "7c8b96b9c376bd47a0620a67da35109efb9abff2a76d9927ef43052dd9acb336"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch096",
+      "task_id": 97,
+      "rq_id": "action=create&target=task&target_id=97",
+      "images": 72,
+      "shapes": 1924
+    },
+    "batch097": {
+      "signature": {
+        "images_sha256": "3d433ade1599054f84f4f7e06575bf6420bf82f34154ae036a89e60fa271cb07",
+        "annotations_sha256": "412c1aec53131163a97bcd1027f93017cf920692513937d4a4f20e496199e9e4"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch097",
+      "task_id": 98,
+      "rq_id": "action=create&target=task&target_id=98",
+      "images": 71,
+      "shapes": 1378
+    },
+    "batch098": {
+      "signature": {
+        "images_sha256": "884640368879f64a9a1cf7d3375c61f34684c1aa440cf4bad55f6a49d337f84b",
+        "annotations_sha256": "5ef187b491820303b5dd8bae8f3b912b2c22fbd612639084787243f0cabec21b"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch098",
+      "task_id": 99,
+      "rq_id": "action=create&target=task&target_id=99",
+      "images": 67,
+      "shapes": 1352
+    },
+    "batch099": {
+      "signature": {
+        "images_sha256": "e031bba8af12837a6a57cbcf1df934d3210e0554271145f4400572b37e1ee97f",
+        "annotations_sha256": "1fce90f8999dbfd50dc4f99811b5bad81502b76e4590a28705eca1f2588f6da8"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch099",
+      "task_id": 100,
+      "rq_id": "action=create&target=task&target_id=100",
+      "images": 72,
+      "shapes": 1318
+    },
+    "batch100": {
+      "signature": {
+        "images_sha256": "f6d5c02d5f61f36cb56f9ea69814685fbb9217349c17b7fe1a5cac6d00ccf13a",
+        "annotations_sha256": "72011f0ccae6d4963fb3668bf33f10474a9117efb0b29108c033a904c88b50e3"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch100",
+      "task_id": 101,
+      "rq_id": "action=create&target=task&target_id=101",
+      "images": 71,
+      "shapes": 896
+    },
+    "batch101": {
+      "signature": {
+        "images_sha256": "9985b5b77620b6aec1194b8d75d7b953ba6951d568753e96c635127b8678d7cb",
+        "annotations_sha256": "6ef72cc7bfedc633ab87a2d89934b52e9a43375c26ca222f6469b8ea75ebd1e8"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch101",
+      "task_id": 102,
+      "rq_id": "action=create&target=task&target_id=102",
+      "images": 67,
+      "shapes": 950
+    },
+    "batch102": {
+      "signature": {
+        "images_sha256": "c521af20326d3c6ab44e53db260f90432b9f4a37466c9783edb45ed3a34aa708",
+        "annotations_sha256": "b41227c0e7d8dd01b4a2f3f75b84b4401f9d40be5085b38bce950dbb1e1582b6"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch102",
+      "task_id": 103,
+      "rq_id": "action=create&target=task&target_id=103",
+      "images": 72,
+      "shapes": 1148
+    },
+    "batch103": {
+      "signature": {
+        "images_sha256": "1231fd9037e3227e394f5df5e3a3cde665c27fcbe44dc7e16114b565a5f08057",
+        "annotations_sha256": "eeb4e767b3fc087d5bcd0bf2817c1a7c3d1b202d929f36fd8deab6e142e96f69"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch103",
+      "task_id": 104,
+      "rq_id": "action=create&target=task&target_id=104",
+      "images": 70,
+      "shapes": 1202
+    },
+    "batch104": {
+      "signature": {
+        "images_sha256": "72762e6646d3cbc09f8f57bf396eb47ae109a7bf189a02438a276375db3821de",
+        "annotations_sha256": "5c24e601a5577c942ed60a913f0e21dc81e48c2730ed899f6f72dbac6a73d4df"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch104",
+      "task_id": 105,
+      "rq_id": "action=create&target=task&target_id=105",
+      "images": 63,
+      "shapes": 1150
+    },
+    "batch105": {
+      "signature": {
+        "images_sha256": "fd034cccec62bd86456c74ee73221f8eb19b7cd27f0e667d63c97e5fb51102d6",
+        "annotations_sha256": "417a23d9159d74347f9092052ccfdd62ae42c534ebe02a05f3b5c746b65b4d04"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch105",
+      "task_id": 106,
+      "rq_id": "action=create&target=task&target_id=106",
+      "images": 64,
+      "shapes": 1274
+    },
+    "batch106": {
+      "signature": {
+        "images_sha256": "085ab604b4730fb95c7feb00473ebafbd3c63e8b64c3446deb85c1a269d45046",
+        "annotations_sha256": "9f2e2bafdb84aca670f8db04c505540fac305a5dac152d75278eb9b21fc61976"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch106",
+      "task_id": 107,
+      "rq_id": "action=create&target=task&target_id=107",
+      "images": 75,
+      "shapes": 1620
+    },
+    "batch107": {
+      "signature": {
+        "images_sha256": "e8d79e856102d75799c7369d5b0cb1582c34adb28b07cce422a75d14c9445359",
+        "annotations_sha256": "d82baff3f9ead8e54273405e79139599eb4d250166c8ea1d6ca6f70f06837a63"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch107",
+      "task_id": 108,
+      "rq_id": "action=create&target=task&target_id=108",
+      "images": 71,
+      "shapes": 1586
+    },
+    "batch108": {
+      "signature": {
+        "images_sha256": "9f2279476068da8a4dd329b257881b608bbe34e1683ec05df334f0fc0d384961",
+        "annotations_sha256": "6e907525f0883dc23ad20977607f0dfa902a23ad030c58e582766f1565072d11"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch108",
+      "task_id": 109,
+      "rq_id": "action=create&target=task&target_id=109",
+      "images": 69,
+      "shapes": 1656
+    },
+    "batch109": {
+      "signature": {
+        "images_sha256": "665792849d4930fa798beb79783fdb0d23621144d6928683c541abf3861e9e40",
+        "annotations_sha256": "429ff53bfce933954853e67f7758db0bb6863d3c34098c25e19359768ec883ae"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch109",
+      "task_id": 110,
+      "rq_id": "action=create&target=task&target_id=110",
+      "images": 74,
+      "shapes": 1912
+    },
+    "batch110": {
+      "signature": {
+        "images_sha256": "ac48b14aa81867970b67e0fdbc535af9871f1bc05563d84be61a5891eadd255d",
+        "annotations_sha256": "f0e2c52a708868d958f2fc4f44a6be3e526ef69f57b00a9aee642c4e97d510d7"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch110",
+      "task_id": 111,
+      "rq_id": "action=create&target=task&target_id=111",
+      "images": 67,
+      "shapes": 1878
+    },
+    "batch111": {
+      "signature": {
+        "images_sha256": "e9b6b23c261a5eb12211894f6f926b78a693dfb10978a3c6427539d9dab6639a",
+        "annotations_sha256": "cb7f952e1ead53e8f61ee325e3cd09108eef132daff061ee5bfc050e9086b763"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch111",
+      "task_id": 112,
+      "rq_id": "action=create&target=task&target_id=112",
+      "images": 71,
+      "shapes": 2166
+    },
+    "batch112": {
+      "signature": {
+        "images_sha256": "e900cfa907c9277ad5a31139aad31a64a1d1f5861f1b11628a50240fece576ff",
+        "annotations_sha256": "940b053b625ee913e6f18a805f7496f15d4c75b7d58253888f8b46233574ba06"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch112",
+      "task_id": 113,
+      "rq_id": "action=create&target=task&target_id=113",
+      "images": 68,
+      "shapes": 1946
+    },
+    "batch113": {
+      "signature": {
+        "images_sha256": "d6f9b3973dcf008f9d4a8d41b120c822c48ad5e40e405d16da3da8958924788f",
+        "annotations_sha256": "25949d085d1b9247a050adfbc6f07060d99e47f88b86a101cfbc8d849fd15c66"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch113",
+      "task_id": 114,
+      "rq_id": "action=create&target=task&target_id=114",
+      "images": 68,
+      "shapes": 1258
+    },
+    "batch114": {
+      "signature": {
+        "images_sha256": "75b9d78815dc5b81f5928b70932b5158dd38466068804423f2d2cccb8346b0a3",
+        "annotations_sha256": "1b81f0b492e2c0b5e59cb68ee89d8ca4ed2624beaa3acdaee00301969edb1e32"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch114",
+      "task_id": 115,
+      "rq_id": "action=create&target=task&target_id=115",
+      "images": 74,
+      "shapes": 1756
+    },
+    "batch115": {
+      "signature": {
+        "images_sha256": "12acd604385bbafb0f47b0644d8a08e0aead36fc17a145f6d18b2ce524cb85c7",
+        "annotations_sha256": "0e579bd475fbef02a68c3863a44f8e4233727ffe09c826e032bc55024fd9d93a"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch115",
+      "task_id": 116,
+      "rq_id": "action=create&target=task&target_id=116",
+      "images": 75,
+      "shapes": 2250
+    },
+    "batch116": {
+      "signature": {
+        "images_sha256": "f86c85d5b53a7d65a5faee5c5a7432b01bb19567389aa63b8ad793b6e72132a7",
+        "annotations_sha256": "4083f9bd4b97985fef0fe2a7d7ad0df3b67a2e7b5be447fe6b19bcd5b0842e6f"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch116",
+      "task_id": 117,
+      "rq_id": "action=create&target=task&target_id=117",
+      "images": 69,
+      "shapes": 1304
+    },
+    "batch117": {
+      "signature": {
+        "images_sha256": "2c5d636abeb6e22535f8728d62866fd486ec5a541b099424433903545a88898a",
+        "annotations_sha256": "6f77e6f916dfc25124a389b0304957b2973203c98ad50c974cae4e158dd685dd"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch117",
+      "task_id": 118,
+      "rq_id": "action=create&target=task&target_id=118",
+      "images": 68,
+      "shapes": 1220
+    },
+    "batch118": {
+      "signature": {
+        "images_sha256": "7ee2c35c68864a4c509449dab93d73457623fd3c6dd0889f9d4677c1c74f371f",
+        "annotations_sha256": "f56785fac5919f991007d2997f70897d58fd7c9995dc86d36639bf8588e62465"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch118",
+      "task_id": 119,
+      "rq_id": "action=create&target=task&target_id=119",
+      "images": 74,
+      "shapes": 1374
+    },
+    "batch119": {
+      "signature": {
+        "images_sha256": "ab1abc57a654ba83e646faa1298bc244c3e64b4853b59570846ba8fdb3b59c90",
+        "annotations_sha256": "d3a373b23fc02dbd94bd9dfbb526d370d3df205cf07cf60858163847f63f0d63"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch119",
+      "task_id": 120,
+      "rq_id": "action=create&target=task&target_id=120",
+      "images": 70,
+      "shapes": 1616
+    },
+    "batch120": {
+      "signature": {
+        "images_sha256": "a474dcfcea3977e785bc05e8fc11474b3461a778b8a6680a2fd3ace7081a4a97",
+        "annotations_sha256": "c14a012ac959311533f10c52f305d14e95fb4b498847fb5d0e8d56362f034e4f"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch120",
+      "task_id": 121,
+      "rq_id": "action=create&target=task&target_id=121",
+      "images": 70,
+      "shapes": 1276
+    },
+    "batch121": {
+      "signature": {
+        "images_sha256": "27c7a20072f94fa60269cb861ba9a526c050df7bc22977a6a3611343c5c995e2",
+        "annotations_sha256": "a7be3e8cc7705029f2113d66994d2bcc8ec6e65f55a6b15851774aa138840566"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch121",
+      "task_id": 122,
+      "rq_id": "action=create&target=task&target_id=122",
+      "images": 71,
+      "shapes": 1690
+    },
+    "batch122": {
+      "signature": {
+        "images_sha256": "229297e1750ff180a288406e7ede7268a7d8fa56dfe2e6190190e59c55395089",
+        "annotations_sha256": "ea6ef92f29df4ec3e559ddae7878dfe0d63f057b1d54e3311f5340010da0ef7b"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch122",
+      "task_id": 123,
+      "rq_id": "action=create&target=task&target_id=123",
+      "images": 72,
+      "shapes": 2078
+    },
+    "batch123": {
+      "signature": {
+        "images_sha256": "57f19ad2fc584300869d87e998401456fa15549ae7b8c9ca8dc1418da4ff7237",
+        "annotations_sha256": "11664ce4ba95520086d35b3b6c75992b89eb8bbe5ff6d56814dddfce63ca6138"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch123",
+      "task_id": 124,
+      "rq_id": "action=create&target=task&target_id=124",
+      "images": 74,
+      "shapes": 1598
+    },
+    "batch124": {
+      "signature": {
+        "images_sha256": "04ce94d1289c36f1835d2277b16bdf73b785793c53522bf75e4ecd4dc389b194",
+        "annotations_sha256": "2531919c615ed123be0b91e92cfcf613deae4d621eda93d4ae1a3795353c6867"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch124",
+      "task_id": 125,
+      "rq_id": "action=create&target=task&target_id=125",
+      "images": 70,
+      "shapes": 1236
+    },
+    "batch125": {
+      "signature": {
+        "images_sha256": "0552ed90cc23795ed8c9797e90aea6fabb481a79a046cd3ec5f88966a50b6ab6",
+        "annotations_sha256": "b4b40bb8ecdb7366b098a16dff34ba5c06c12d724ad74123fa2045a1490121f1"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch125",
+      "task_id": 126,
+      "rq_id": "action=create&target=task&target_id=126",
+      "images": 68,
+      "shapes": 1366
+    },
+    "batch126": {
+      "signature": {
+        "images_sha256": "e80bdc7e0835e1f265af7de03399e4fa6b3bf260a4938f4982ab1f25c79f8506",
+        "annotations_sha256": "c93beb80d48a885aa91f0560050083b9f450857bc244d9edddbcfeb68c8b4cea"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch126",
+      "task_id": 127,
+      "rq_id": "action=create&target=task&target_id=127",
+      "images": 74,
+      "shapes": 1734
+    },
+    "batch127": {
+      "signature": {
+        "images_sha256": "6d23d41d70d3fbb5fef450b1bc6ca28a8ab66728f6c89d437baa2c47e747d800",
+        "annotations_sha256": "64d7eac23ac6f6d5a2d898fd896509b2f3090fa253beae2a1acdf83d6f2b26fd"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch127",
+      "task_id": 128,
+      "rq_id": "action=create&target=task&target_id=128",
+      "images": 72,
+      "shapes": 2134
+    },
+    "batch128": {
+      "signature": {
+        "images_sha256": "4d68148cb2b8ae220ddb43859c311d7bc959705452227d4b5a1f1eb895b3de36",
+        "annotations_sha256": "2ae672b6127093e5e7c77091611e3865511904251fc9bd2412e80ca70f222786"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch128",
+      "task_id": 129,
+      "rq_id": "action=create&target=task&target_id=129",
+      "images": 73,
+      "shapes": 1690
+    },
+    "batch129": {
+      "signature": {
+        "images_sha256": "7287f1fa1a7d710329ae61e52cbb02a73d61d6de3d57e1a12b345cdea1c4c944",
+        "annotations_sha256": "643f06684a72953761a2588a2bb7d7a38c5f03a349a6ba0f597676322ad36a82"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch129",
+      "task_id": 130,
+      "rq_id": "action=create&target=task&target_id=130",
+      "images": 67,
+      "shapes": 1344
+    },
+    "batch130": {
+      "signature": {
+        "images_sha256": "c730f4e3da47d498ce5c02dc032c16acf2d50f4ab624d95c840b22abf8969593",
+        "annotations_sha256": "5c0338fcc13c44245c5e44c0a1b106947d37a170db5d006d1280384d83d687b5"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch130",
+      "task_id": 131,
+      "rq_id": "action=create&target=task&target_id=131",
+      "images": 75,
+      "shapes": 1518
+    },
+    "batch131": {
+      "signature": {
+        "images_sha256": "7acf49ea72fd474214e19698b938a59b8974cc48235bb526a3a13f58ff85d296",
+        "annotations_sha256": "7b75c0fe395ae3b3c731907a0c04ed93c11022fbcbfbdbce11ec9889c208e245"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch131",
+      "task_id": 132,
+      "rq_id": "action=create&target=task&target_id=132",
+      "images": 73,
+      "shapes": 2014
+    },
+    "batch132": {
+      "signature": {
+        "images_sha256": "61df6c49420b102ce7ca099f9c1f9ab0b2be5c1a7d72164736965cabada16f3f",
+        "annotations_sha256": "91ddbe41f9a7056aef71687ba64232747f5844e274441568eb3174e35093458f"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch132",
+      "task_id": 133,
+      "rq_id": "action=create&target=task&target_id=133",
+      "images": 74,
+      "shapes": 2126
+    },
+    "batch133": {
+      "signature": {
+        "images_sha256": "e8c1e1464ef5f90df1b2013289c313b454cb16579d21454bc30564d84deab7e6",
+        "annotations_sha256": "6da2c2cfa907304e5e0a3bd2207aa379826f96b910623a2d6560d8aa8cfb872b"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch133",
+      "task_id": 134,
+      "rq_id": "action=create&target=task&target_id=134",
+      "images": 68,
+      "shapes": 1288
+    },
+    "batch134": {
+      "signature": {
+        "images_sha256": "912085c694951efef5a74d449b6c2612a1ca9c965e4e70b15b963ba82613a841",
+        "annotations_sha256": "7570a5ca3201d425af97cebc778a47eb8c99cce6c910082bfbf2e4d7e78e3930"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch134",
+      "task_id": 135,
+      "rq_id": "action=create&target=task&target_id=135",
+      "images": 69,
+      "shapes": 1840
+    },
+    "batch135": {
+      "signature": {
+        "images_sha256": "4bb57fa27adfd74622c7866cf13f983d4394e512620072eb1615be1017c88cd5",
+        "annotations_sha256": "446f1af8a765d9a3a541b06f8c58b6fb319cc1ef95390f1630c7bcadafb2df09"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch135",
+      "task_id": 136,
+      "rq_id": "action=create&target=task&target_id=136",
+      "images": 73,
+      "shapes": 1646
+    },
+    "batch136": {
+      "signature": {
+        "images_sha256": "16c15071b72a3f6aab638672cdae876558b9cf2378d2da41b82eabb16f0e71e4",
+        "annotations_sha256": "4a73556a8d082922fe317de2b691796991d2d09831d029bf4b13f29cc519f006"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch136",
+      "task_id": 137,
+      "rq_id": "action=create&target=task&target_id=137",
+      "images": 73,
+      "shapes": 1612
+    },
+    "batch137": {
+      "signature": {
+        "images_sha256": "7fbc11c12dc7aae7e40aa859b387e799b4165627a1a0d200c49c710296163ada",
+        "annotations_sha256": "17a5b372fa831957a93572dd75e7566066898eeb0479b8ad5ed1082a7d5c0046"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch137",
+      "task_id": 138,
+      "rq_id": "action=create&target=task&target_id=138",
+      "images": 69,
+      "shapes": 1436
+    },
+    "batch138": {
+      "signature": {
+        "images_sha256": "d9dfca9ae1776d2e57ad66176c7209a34843f38533792b0e1b1021d1aebcc459",
+        "annotations_sha256": "6898931ec949cbddb30989d51cd69f41e7723ae2eeb154c45f25a5e4ede47027"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch138",
+      "task_id": 139,
+      "rq_id": "action=create&target=task&target_id=139",
+      "images": 71,
+      "shapes": 1796
+    },
+    "batch139": {
+      "signature": {
+        "images_sha256": "cea5af83347476234e00f425b730b3997b022a51b1eb4670ae80e7fb883ffd8a",
+        "annotations_sha256": "cc83a63040a18c3af7d67bead3b0d077706ff291e130bafe8500bad349a035a0"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch139",
+      "task_id": 140,
+      "rq_id": "action=create&target=task&target_id=140",
+      "images": 73,
+      "shapes": 1730
+    },
+    "batch140": {
+      "signature": {
+        "images_sha256": "bd05f18e10f8acecc71e986f678ac861309ae9ff132d9076ab72dbcd580b8167",
+        "annotations_sha256": "28b936deddaa8532a99370ecceb4491c7ab63e32dab589e51eb61ff02aa564e5"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch140",
+      "task_id": 141,
+      "rq_id": "action=create&target=task&target_id=141",
+      "images": 70,
+      "shapes": 1422
+    },
+    "batch141": {
+      "signature": {
+        "images_sha256": "82b4a3dabb97bb63bd40d20d7ed15c92d60856c4e42b43391d5c05ab4dfce404",
+        "annotations_sha256": "b5379299922a1fba285739c54b55742a7e8dbc82e7f2ff5bbb1b1d89f7b9f5ec"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch141",
+      "task_id": 142,
+      "rq_id": "action=create&target=task&target_id=142",
+      "images": 69,
+      "shapes": 1718
+    },
+    "batch142": {
+      "signature": {
+        "images_sha256": "2349cbb088bf44b5cccd261688bff3c5d12e0e5facc8529767f3ee673edf4314",
+        "annotations_sha256": "6f587e9e4045faa4e5ec1caba56bfed0d30ffb046df35ac676475d38d498a602"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch142",
+      "task_id": 143,
+      "rq_id": "action=create&target=task&target_id=143",
+      "images": 72,
+      "shapes": 2178
+    },
+    "batch143": {
+      "signature": {
+        "images_sha256": "aea0179b03255999a73c829ad8be39832cf0e79305e6614df707161597e87813",
+        "annotations_sha256": "767472df6a2f90b386033e3fa67b5ad86819b1e4c4c6a90e09a1a3ea95dec72e"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch143",
+      "task_id": 144,
+      "rq_id": "action=create&target=task&target_id=144",
+      "images": 75,
+      "shapes": 2112
+    },
+    "batch144": {
+      "signature": {
+        "images_sha256": "26edeb6bf2e387559af375da6155be09639201786ed18f47c93b51c7183aebce",
+        "annotations_sha256": "ac07ec46257b53ac6c3973f878777f4507422fa8cd3589af3842e53beb5d5ec1"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch144",
+      "task_id": 145,
+      "rq_id": "action=create&target=task&target_id=145",
+      "images": 73,
+      "shapes": 2094
+    },
+    "batch145": {
+      "signature": {
+        "images_sha256": "b8d207edac5d0e96593efa9d4f7a031c221827274c5e3a350e1744bbe493ba39",
+        "annotations_sha256": "7079e71ead9a4a88de39f75fbde76207b6de9b57c9aeef7c38a58ee820e22131"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch145",
+      "task_id": 146,
+      "rq_id": "action=create&target=task&target_id=146",
+      "images": 69,
+      "shapes": 1728
+    },
+    "batch146": {
+      "signature": {
+        "images_sha256": "79e8717c3a418663234bf4d2b341d6bd5354c337eb5d998cf01be0166d0ad067",
+        "annotations_sha256": "2ccf0ca2bca6f0324dabe02716710b6bcca82abc0bf50733c67c3732375e2514"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch146",
+      "task_id": 147,
+      "rq_id": "action=create&target=task&target_id=147",
+      "images": 71,
+      "shapes": 1054
+    },
+    "batch147": {
+      "signature": {
+        "images_sha256": "60645580da12191eb64aef20ce7a9ced30602ed56fe01d66f2f0c465ca6c004e",
+        "annotations_sha256": "b488b2ce72d7d3efd23a2f5c3d1b4903e227ac35096b987a4f65afda2478ce37"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch147",
+      "task_id": 148,
+      "rq_id": "action=create&target=task&target_id=148",
+      "images": 67,
+      "shapes": 1322
+    },
+    "batch148": {
+      "signature": {
+        "images_sha256": "6f749121a5a25286f12be5c9cbd2027de54f93d16f55ba2512cdd5c31fefcf2d",
+        "annotations_sha256": "d0fff4d85cc47a1b98dc5b0680e7b7178984d26a73a4f34451f0ac63b81ca691"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch148",
+      "task_id": 149,
+      "rq_id": "action=create&target=task&target_id=149",
+      "images": 69,
+      "shapes": 1584
+    },
+    "batch149": {
+      "signature": {
+        "images_sha256": "82a5f02afeae81303a901d6958c94ab1e9ed38885d70623ee771ee1e11d4204b",
+        "annotations_sha256": "329d25e7ea47d79206db40700779c8901e5a78113512a1cc8b11cd98ac1bcfa7"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch149",
+      "task_id": 150,
+      "rq_id": "action=create&target=task&target_id=150",
+      "images": 70,
+      "shapes": 1926
+    },
+    "batch150": {
+      "signature": {
+        "images_sha256": "39b2627506cdd5c4d92bbc51db2c4a21930973b7fd261ff0ec1e67364286afad",
+        "annotations_sha256": "505e4f03fa4254386b2ad60f15b6f03742f28745b24ec3540774b11665687e61"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch150",
+      "task_id": 151,
+      "rq_id": "action=create&target=task&target_id=151",
+      "images": 72,
+      "shapes": 1786
+    },
+    "batch151": {
+      "signature": {
+        "images_sha256": "d326bae4ad8e5df67eb80cf8c8c33f8a2a06477a0b244f8156d2a3ed5d7bca93",
+        "annotations_sha256": "b97353d5d6423411fbf96b68841bd0cb289d51ee7c343e8d262a4d4e61d37dcd"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch151",
+      "task_id": 152,
+      "rq_id": "action=create&target=task&target_id=152",
+      "images": 72,
+      "shapes": 1786
+    },
+    "batch152": {
+      "signature": {
+        "images_sha256": "a171bdbb09ff7eed139859b6357af386259562d97c69721ce04225fb7e2493c4",
+        "annotations_sha256": "192cc6db89a9c7d7f8f4826643adf099944d5336a8a7139c7f2e05bd27a68ec3"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch152",
+      "task_id": 153,
+      "rq_id": "action=create&target=task&target_id=153",
+      "images": 75,
+      "shapes": 1764
+    },
+    "batch153": {
+      "signature": {
+        "images_sha256": "70ac2dd49d51133271a5a873c418ca654aee6c792fbbc9a9f61b1c7ca698f1cd",
+        "annotations_sha256": "858f35e1ce89c213640e3399d15a046a4e1505a1f643a0b4a638a4bb26fe0416"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch153",
+      "task_id": 154,
+      "rq_id": "action=create&target=task&target_id=154",
+      "images": 73,
+      "shapes": 1696
+    },
+    "batch154": {
+      "signature": {
+        "images_sha256": "73512355c5948889ce5697e81f78536d31e4f984b0e95a092bcab5656ff25446",
+        "annotations_sha256": "9c65206e02a3645550767b8a3464149fe1406cb3b3d2278e2e4fd5c79324de73"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch154",
+      "task_id": 155,
+      "rq_id": "action=create&target=task&target_id=155",
+      "images": 69,
+      "shapes": 1038
+    },
+    "batch155": {
+      "signature": {
+        "images_sha256": "70ddaecfdf125e6de7afaa30e4d151dae0cd545a01a19784ccca1ad1a844548b",
+        "annotations_sha256": "51135a376017a1e871e1d374c320acd3bd0f7dae02767981968aa3f200f545e1"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch155",
+      "task_id": 156,
+      "rq_id": "action=create&target=task&target_id=156",
+      "images": 71,
+      "shapes": 1344
+    },
+    "batch156": {
+      "signature": {
+        "images_sha256": "abd944613cd4935974fa6ee27888079d5d34de86c6511bb331919b9f0e9f0245",
+        "annotations_sha256": "582682088599931bd28bf27faad7e957dbf8829ef6de7b03efe9834e1eabff3d"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch156",
+      "task_id": 157,
+      "rq_id": "action=create&target=task&target_id=157",
+      "images": 71,
+      "shapes": 1654
+    },
+    "batch157": {
+      "signature": {
+        "images_sha256": "acf07602c3010f01f9c04aa3854b902363dbbb7bf50239adcd5be8a375d7fbf0",
+        "annotations_sha256": "b0b254d4774d677328fa205a1e9dede66925361edb1b680be59c9674d3037020"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch157",
+      "task_id": 158,
+      "rq_id": "action=create&target=task&target_id=158",
+      "images": 71,
+      "shapes": 2064
+    },
+    "batch158": {
+      "signature": {
+        "images_sha256": "1d08559749bc1c224b40553fd9fcd99f01783807e746a676bd6e0a07c1fea8d6",
+        "annotations_sha256": "dd0507a14049c1303365f32f3564596728d07ac091686c40e37d4859806a252d"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch158",
+      "task_id": 159,
+      "rq_id": "action=create&target=task&target_id=159",
+      "images": 75,
+      "shapes": 1596
+    },
+    "batch159": {
+      "signature": {
+        "images_sha256": "784bcfed19a52cdcfb95095484dc151902e2a2c64e0403a839095b55034696c8",
+        "annotations_sha256": "f2dfb6b7281f55e3ca9e00ac45e6b17ee3295ba2313ee0ccec9b9d52b786c807"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch159",
+      "task_id": 160,
+      "rq_id": "action=create&target=task&target_id=160",
+      "images": 68,
+      "shapes": 1498
+    },
+    "batch160": {
+      "signature": {
+        "images_sha256": "16a25b22c66c82f313ca3ba69b6fd9475cf58930e8370a6e091b268b80153131",
+        "annotations_sha256": "31f5ee49ff890a14b45bd0bee90e48f06bb4ebafe0a1b96e8c06d0f1d1e9b66a"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch160",
+      "task_id": 161,
+      "rq_id": "action=create&target=task&target_id=161",
+      "images": 73,
+      "shapes": 974
+    },
+    "batch161": {
+      "signature": {
+        "images_sha256": "fcf7479cc8290ad40a1f364ae72c05ff911d9c4164fabf0371a338b364dc2c68",
+        "annotations_sha256": "840e4731075ee47ff36b7c5112c9d58a023838e93661dad7d5f26cc84481800c"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch161",
+      "task_id": 162,
+      "rq_id": "action=create&target=task&target_id=162",
+      "images": 71,
+      "shapes": 1126
+    },
+    "batch162": {
+      "signature": {
+        "images_sha256": "fea17da16bd63a3b12319d372e71ae3cf69240da77a5cf7325ab493bb49ea4af",
+        "annotations_sha256": "d02c3cad63ccecf020e9754f07af6c76bd005078f048c2ba02c8451d27208a9e"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch162",
+      "task_id": 163,
+      "rq_id": "action=create&target=task&target_id=163",
+      "images": 65,
+      "shapes": 1142
+    },
+    "batch163": {
+      "signature": {
+        "images_sha256": "cd5e2dc554613a6815bb0e4cad12ff7caa1c4702e2e69483d7df648d4d278edb",
+        "annotations_sha256": "32fa9e5ba77639be72ae88b58bea9c7a8bf0c15cc64059b5396598287745f756"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch163",
+      "task_id": 164,
+      "rq_id": "action=create&target=task&target_id=164",
+      "images": 66,
+      "shapes": 1260
+    },
+    "batch164": {
+      "signature": {
+        "images_sha256": "c47840cf2208a9c33cc7a9a34f6ebd993f2273cbf154abfdbd545915b0d9cd98",
+        "annotations_sha256": "1897f2d69e19014104e13ffd245a9d87227df6b352a79ea8b33ee9f390dda4e5"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch164",
+      "task_id": 165,
+      "rq_id": "action=create&target=task&target_id=165",
+      "images": 69,
+      "shapes": 1486
+    },
+    "batch165": {
+      "signature": {
+        "images_sha256": "ceae967b9f6928a9e8f00404c7f590292f4c260768fec32e58a3aae1db24d2eb",
+        "annotations_sha256": "31d6843be93e680d3a5975fa6bdb68a1806fe8cc3c9fc0e76966eb84789d1779"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch165",
+      "task_id": 166,
+      "rq_id": "action=create&target=task&target_id=166",
+      "images": 67,
+      "shapes": 1544
+    },
+    "batch166": {
+      "signature": {
+        "images_sha256": "7d32a81d622b6eabba1782558a5b536d33f3907e6e28d4395826a175520b495e",
+        "annotations_sha256": "4ed582966ffc921e465365935c3444c6c3830f4acaf1e6fba75351dcbb1c2e18"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch166",
+      "task_id": 167,
+      "rq_id": "action=create&target=task&target_id=167",
+      "images": 69,
+      "shapes": 1774
+    },
+    "batch167": {
+      "signature": {
+        "images_sha256": "381e64734fde6d4943b8da4c533f6d8ed79c91a4e8d6a36e93fc50723e3bd7dd",
+        "annotations_sha256": "edd8988209e0e40225eefdc7f5ee9babff0a3a8470b030af5c5849c28681a975"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch167",
+      "task_id": 168,
+      "rq_id": "action=create&target=task&target_id=168",
+      "images": 67,
+      "shapes": 1882
+    },
+    "batch168": {
+      "signature": {
+        "images_sha256": "c1e36425ae842851de8d720cb4fe5416299d4ebaf3c9387aaf3b55a8b5d614e2",
+        "annotations_sha256": "f7f4eaeb81acf110e538a87e61a4a73c48febdbd15fbcf8c10445f1f17baf25b"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch168",
+      "task_id": 169,
+      "rq_id": "action=create&target=task&target_id=169",
+      "images": 64,
+      "shapes": 2042
+    },
+    "batch169": {
+      "signature": {
+        "images_sha256": "5b24241ca074741f41bfbe56a15f137c286a5989b4a4f787ff6c622207864dab",
+        "annotations_sha256": "75ab2b4aabd896ce246655d89fb70fa5810579798abc3c6668237884b1c58188"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch169",
+      "task_id": 170,
+      "rq_id": "action=create&target=task&target_id=170",
+      "images": 64,
+      "shapes": 1676
+    },
+    "batch170": {
+      "signature": {
+        "images_sha256": "b5b12e1aa774b577a308745c79750b7ad677008d6a0b9651f44141edeea94418",
+        "annotations_sha256": "896b98335787ff24a8b347cf11706000824a77b9a16264a73492b2fa35ea91f1"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch170",
+      "task_id": 171,
+      "rq_id": "action=create&target=task&target_id=171",
+      "images": 70,
+      "shapes": 1468
+    },
+    "batch171": {
+      "signature": {
+        "images_sha256": "d6889bd2f4ce4223187ec3fcd08781312b30dabe63924a18d37626ee0759478a",
+        "annotations_sha256": "8ce2fb7589dcc3d05fb84692552b1f146c6c4c3b4226cfc1d1277e9bed994512"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch171",
+      "task_id": 172,
+      "rq_id": "action=create&target=task&target_id=172",
+      "images": 73,
+      "shapes": 1848
+    },
+    "batch172": {
+      "signature": {
+        "images_sha256": "8784ab6037be2bb1e7ce23660d4fe15f8c931d5d7413732fae8b03a8340f6cd2",
+        "annotations_sha256": "08d2bba169d16f675b2abe2aa1e346ea3e0e396e92474f976a6ccaf69eecd5b9"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch172",
+      "task_id": 173,
+      "rq_id": "action=create&target=task&target_id=173",
+      "images": 67,
+      "shapes": 1938
+    },
+    "batch173": {
+      "signature": {
+        "images_sha256": "b25255ed19649145b3630cfeab9699d734216ca2f927fc786400ac4f7ad150d0",
+        "annotations_sha256": "26766ea4cf773d8d784013069b5765fb29bfbec9a99cdbf8f6214ce3b2f010a7"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch173",
+      "task_id": 174,
+      "rq_id": "action=create&target=task&target_id=174",
+      "images": 67,
+      "shapes": 2244
+    },
+    "batch174": {
+      "signature": {
+        "images_sha256": "da587e22418a3b5b7bd45b915af3dc095c4cfa3b9276ef55b5ced03684ff5f34",
+        "annotations_sha256": "c4269ffe8c0a94ce64097e1c68ddb1cd52a5a7a8e638563b2ab6bae8f6e59ff2"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch174",
+      "task_id": 175,
+      "rq_id": "action=create&target=task&target_id=175",
+      "images": 75,
+      "shapes": 2076
+    },
+    "batch175": {
+      "signature": {
+        "images_sha256": "677261e9462ff11c25b0393facbb618979a086183f407f716efb0225497fd194",
+        "annotations_sha256": "0f22daa356ab777f103513a7d951bb5fcba87e980f21632d2b4428179824bcb2"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch175",
+      "task_id": 176,
+      "rq_id": "action=create&target=task&target_id=176",
+      "images": 71,
+      "shapes": 1586
+    },
+    "batch176": {
+      "signature": {
+        "images_sha256": "05ef199ef757c52cfc634793a5691ce3b598942b2e731762d7b03daf6609edb0",
+        "annotations_sha256": "d5b728610574621181c3efc5dbecfad62c3756115c6023fa853a4fa766d82589"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch176",
+      "task_id": 177,
+      "rq_id": "action=create&target=task&target_id=177",
+      "images": 70,
+      "shapes": 1968
+    },
+    "batch177": {
+      "signature": {
+        "images_sha256": "90c278dcff31391ec9fa4e304e57441a034b55fa208988925c90f82b38f2dd4a",
+        "annotations_sha256": "b22202293b8b5bbcf5eaae3a5f05bdee4e6857bc37d4df5dea8f88c583c40fcb"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch177",
+      "task_id": 178,
+      "rq_id": "action=create&target=task&target_id=178",
+      "images": 62,
+      "shapes": 1538
+    },
+    "batch178": {
+      "signature": {
+        "images_sha256": "8cf380929f17e0b3da69db750f1d7fea5930c5f204c0d952200747b0e83cc269",
+        "annotations_sha256": "ab5818b2dcc84bc60ba637f92ec3952e50342b013efca8ee1e79c05e0a1dab96"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch178",
+      "task_id": 179,
+      "rq_id": "action=create&target=task&target_id=179",
+      "images": 58,
+      "shapes": 1464
+    },
+    "batch179": {
+      "signature": {
+        "images_sha256": "edd840ef24f9e06bc8787f2aae872f38aec01bbe8ba591b17c2ef2b4e67a2949",
+        "annotations_sha256": "ba57cb78c22ef3df0d08f812b5677ec95df3718dc24f22ebbb05955c5a8363d5"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch179",
+      "task_id": 180,
+      "rq_id": "action=create&target=task&target_id=180",
+      "images": 46,
+      "shapes": 572
+    },
+    "batch180": {
+      "signature": {
+        "images_sha256": "3fd87b776a704c2539922dfe8fbd8534fe18f1fe285c8b2b133bee919de4186e",
+        "annotations_sha256": "41f9dbf296dc6041a120466f1f9e44b982aa3e6ee031adc6066e731361f41ffc"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch180",
+      "task_id": 181,
+      "rq_id": "action=create&target=task&target_id=181",
+      "images": 44,
+      "shapes": 718
+    },
+    "batch181": {
+      "signature": {
+        "images_sha256": "6bcd8bc9b48440af5368988481585e0cfe0314360b355887937402d03603ae1e",
+        "annotations_sha256": "18f90b6a7127f7027b2a536c47dd7873376dcb80a55f5ea88b6f11d79e3f9224"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch181",
+      "task_id": 182,
+      "rq_id": "action=create&target=task&target_id=182",
+      "images": 47,
+      "shapes": 926
+    },
+    "batch182": {
+      "signature": {
+        "images_sha256": "10b97e5eab0ccde13bdc1bfc195d8aeae6674a9aa17ebac4ca0c03f285e2ed26",
+        "annotations_sha256": "f16f3f53da160d3e9843b0559770f6686638faeb5cd767cc1800ebc2dd12b687"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch182",
+      "task_id": 183,
+      "rq_id": "action=create&target=task&target_id=183",
+      "images": 46,
+      "shapes": 1078
+    },
+    "batch183": {
+      "signature": {
+        "images_sha256": "bdc7b18707ae4b269b0604c9ba377f553eb7775bd90680eafdb2f99f637d0d71",
+        "annotations_sha256": "9ea67c9303e5012bb200ce92dbfbc5290e51d6303a15e18e786b0be37f15f5cc"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch183",
+      "task_id": 184,
+      "rq_id": "action=create&target=task&target_id=184",
+      "images": 63,
+      "shapes": 1522
+    },
+    "batch184": {
+      "signature": {
+        "images_sha256": "e945628568bb5fdacfa835000d10e5127c490d2ee416cd66879e309401022d0e",
+        "annotations_sha256": "90985c061d79f53e39d0dfa2a6f215ca158d478cb6552255a29049a6f127a2bb"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch184",
+      "task_id": 185,
+      "rq_id": "action=create&target=task&target_id=185",
+      "images": 66,
+      "shapes": 1376
+    },
+    "batch185": {
+      "signature": {
+        "images_sha256": "d02b4daf74d93e8d14df3ccdc2c1c22c4a920340622452564fc6f6cddb38f994",
+        "annotations_sha256": "0012314882c2a7285a57ac04d81ca10bae874e2568b9f14ceb01cbfb3e070219"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch185",
+      "task_id": 186,
+      "rq_id": "action=create&target=task&target_id=186",
+      "images": 73,
+      "shapes": 1472
+    },
+    "batch186": {
+      "signature": {
+        "images_sha256": "beb516655ffad11a76d063c9910540323702532b10809591d3cd1cb9d31b3cfa",
+        "annotations_sha256": "d3478364ea86a7177a8eb3abc49c8e9637fb3ee7e5b96f0d2ac58ac43f9cf66d"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch186",
+      "task_id": 187,
+      "rq_id": "action=create&target=task&target_id=187",
+      "images": 73,
+      "shapes": 1872
+    },
+    "batch187": {
+      "signature": {
+        "images_sha256": "a2ad08e0a9561df759002dbf1d3dc89f2097c7faf32839f6cee10c62fc3a376d",
+        "annotations_sha256": "6a1f5bb769f5e1c65f50aeb926adce0730cdb4a83d529a69a645f491f5089956"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch187",
+      "task_id": 188,
+      "rq_id": "action=create&target=task&target_id=188",
+      "images": 63,
+      "shapes": 1510
+    },
+    "batch188": {
+      "signature": {
+        "images_sha256": "3e8911314ab69fe38004088d0a0987d267698bfdf81f5c16c7532d982db357d5",
+        "annotations_sha256": "43af3c0839782005e1db9fafae13433296f75f8eb80a66b486c37f170a5d017a"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch188",
+      "task_id": 189,
+      "rq_id": "action=create&target=task&target_id=189",
+      "images": 70,
+      "shapes": 1952
+    },
+    "batch189": {
+      "signature": {
+        "images_sha256": "14efc457feaacb1ea8fe1cc4f3cc4def3c9c9b734b405a0b69900a265a306031",
+        "annotations_sha256": "44e0b90c4fecf67ad776311dceecdce5bdc5daa7f1a56c869f539d2d512d83bd"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch189",
+      "task_id": 190,
+      "rq_id": "action=create&target=task&target_id=190",
+      "images": 72,
+      "shapes": 2498
+    },
+    "batch190": {
+      "signature": {
+        "images_sha256": "65470be4ffd9ef5d663f970fff908de4b6e43eab76db20d3bfd0a7b9e705c535",
+        "annotations_sha256": "0fb6bb5bb4535dbff6f241ad29d70ca0191bdccf9e0613d6ee0ef98af5038489"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch190",
+      "task_id": 191,
+      "rq_id": "action=create&target=task&target_id=191",
+      "images": 58,
+      "shapes": 1536
+    },
+    "batch191": {
+      "signature": {
+        "images_sha256": "1ba7994334a56dcad1e8f264971ee70175818f5bdbf8732d806f26a758a16c7d",
+        "annotations_sha256": "fe0d7379d3852544a68f7924c363d35af71ee6f6e87e2f1b02ab47cc02c2a1eb"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch191",
+      "task_id": 192,
+      "rq_id": "action=create&target=task&target_id=192",
+      "images": 51,
+      "shapes": 1244
+    },
+    "batch192": {
+      "signature": {
+        "images_sha256": "f0f9f288cd76f5221f13a70d07bfee95fe7bfbaba1240c50363872c1ae8d8bbc",
+        "annotations_sha256": "5e9523461632f833e0ba3939e249f0d0b5d0d05fdfe3a0bac1241d4bb4fdf006"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch192",
+      "task_id": 193,
+      "rq_id": "action=create&target=task&target_id=193",
+      "images": 62,
+      "shapes": 1214
+    },
+    "batch193": {
+      "signature": {
+        "images_sha256": "046ae235cd89f46b712bf1886ce8757945131e7cdafbb484fdb9ced1be667138",
+        "annotations_sha256": "e495554bd50055a3dfb0b5bd56f516561c3845bd1bae0b3dd1e193baa35c064b"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch193",
+      "task_id": 194,
+      "rq_id": "action=create&target=task&target_id=194",
+      "images": 68,
+      "shapes": 1212
+    },
+    "batch194": {
+      "signature": {
+        "images_sha256": "6abfeb51fa10804c6b227f462453bda34011e0f3da5f8b7ffda6f479eec9e22f",
+        "annotations_sha256": "3d8e779d443435a337050a3edb24cd7f5e5fe8017005805a76f85cdd1976b1fa"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch194",
+      "task_id": 195,
+      "rq_id": "action=create&target=task&target_id=195",
+      "images": 72,
+      "shapes": 1560
+    },
+    "batch195": {
+      "signature": {
+        "images_sha256": "a244ad41594d9d3c6841592e2e5eccdf1bb4a5c8f9dbf1edac3bf306b5b5143e",
+        "annotations_sha256": "a9063100066de542fcf56a325de4aa3c0b4e98da4d6ef1355156c18adf816da7"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch195",
+      "task_id": 196,
+      "rq_id": "action=create&target=task&target_id=196",
+      "images": 62,
+      "shapes": 1600
+    },
+    "batch196": {
+      "signature": {
+        "images_sha256": "20c4ee4876b1df55300de354ef43d4bf6ca3a89a717a4683863a33d9d086d8ef",
+        "annotations_sha256": "5e18577d9cbf90ff1bba4fb0f32b021ccc52129ddcf9f9b0b3a2dd6cdc654567"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch196",
+      "task_id": 197,
+      "rq_id": "action=create&target=task&target_id=197",
+      "images": 63,
+      "shapes": 858
+    },
+    "batch197": {
+      "signature": {
+        "images_sha256": "0dbeec869f582bd2200ff5aca8586f30092841710b31c25861b8b1048b2b4cb4",
+        "annotations_sha256": "290a64fa9b8c6a81e0483b726307ff76862d7b20d6ae61dc48a3b43ce6d239aa"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch197",
+      "task_id": 198,
+      "rq_id": "action=create&target=task&target_id=198",
+      "images": 71,
+      "shapes": 1566
+    },
+    "batch198": {
+      "signature": {
+        "images_sha256": "4452cb00969b775a8be2b689d8772247a926927635a1edbaf7fe159af1253860",
+        "annotations_sha256": "4c2e0057680634a57c13d65c1b031f2ae21648ac920d3347a10e3bd856a17ad3"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch198",
+      "task_id": 199,
+      "rq_id": "action=create&target=task&target_id=199",
+      "images": 69,
+      "shapes": 1772
+    },
+    "batch199": {
+      "signature": {
+        "images_sha256": "cce3b810f315759f79b85f030f27394ffcfacba5ee30cc25c58cfc80ea308e09",
+        "annotations_sha256": "621a157ddcb143d5b782e0d5dbfef3312d2f3121c60ea91dc838907532c76eae"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch199",
+      "task_id": 200,
+      "rq_id": "action=create&target=task&target_id=200",
+      "images": 69,
+      "shapes": 1920
+    },
+    "batch200": {
+      "signature": {
+        "images_sha256": "26ac41e84d0da97df61515d6dc10e53ad2623e4711c759598520c0bfe12e1361",
+        "annotations_sha256": "ffb50fcad31bb2eb815f0f25d110e41e6b7e07cca4e0c7993a0b80b6d7e60920"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch200",
+      "task_id": 201,
+      "rq_id": "action=create&target=task&target_id=201",
+      "images": 71,
+      "shapes": 1774
+    },
+    "batch201": {
+      "signature": {
+        "images_sha256": "bb3dff60482edd500b58a2f3db4720098b7f89a4f15b626b4c4b7f7a7395554c",
+        "annotations_sha256": "f5dfb25885706b56e89931985dbf6d62b14effcda285ce09fea0a5da3bdc17b0"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch201",
+      "task_id": 202,
+      "rq_id": "action=create&target=task&target_id=202",
+      "images": 69,
+      "shapes": 1366
+    },
+    "batch202": {
+      "signature": {
+        "images_sha256": "655ce901e880b26fc3da44b26ed8c66883289cd37ce619c0c9f9f2c2aecdbfa6",
+        "annotations_sha256": "32d60a99edd28d8ef546db817e00403260ad9608132302e869ef94d5cbee210c"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch202",
+      "task_id": 203,
+      "rq_id": "action=create&target=task&target_id=203",
+      "images": 65,
+      "shapes": 1490
+    },
+    "batch203": {
+      "signature": {
+        "images_sha256": "4836e736ebe36dccf4f337cda5e288f629e839d7a639d839f1f9f7722ed41cac",
+        "annotations_sha256": "ad81e2489955ee495589cb93904adb7b24757ea903206d660590330e6a1a3d12"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch203",
+      "task_id": 204,
+      "rq_id": "action=create&target=task&target_id=204",
+      "images": 73,
+      "shapes": 1922
+    },
+    "batch204": {
+      "signature": {
+        "images_sha256": "4210d342b3a4468566aef205ed6a0fa71dec252d6892a5a8194e12f41866fefd",
+        "annotations_sha256": "864a19f065f1dc57cb6ddbdd94be7a5fd54a3ebb68e788f325cd99fa6da8baaa"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch204",
+      "task_id": 205,
+      "rq_id": "action=create&target=task&target_id=205",
+      "images": 60,
+      "shapes": 1870
+    },
+    "batch205": {
+      "signature": {
+        "images_sha256": "47c165ee0330c3c17ea7836a88a4a77039661ac1012a54d3e40b91ffeab3368c",
+        "annotations_sha256": "a32aae72fbff69ea8facf3fe05d246161782a924dbfcc30cf58fffb8d34ac107"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch205",
+      "task_id": 206,
+      "rq_id": "action=create&target=task&target_id=206",
+      "images": 58,
+      "shapes": 1244
+    },
+    "batch206": {
+      "signature": {
+        "images_sha256": "564d47e276b2d4c81a3b07ddebcf2fa54db9fb5355042854ecb38d434dfd89a6",
+        "annotations_sha256": "d76c124c92fc81d7c59831934d8b49341cb94f1272b9b48f9c0e5f1a6775bfb3"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch206",
+      "task_id": 207,
+      "rq_id": "action=create&target=task&target_id=207",
+      "images": 54,
+      "shapes": 1106
+    },
+    "batch207": {
+      "signature": {
+        "images_sha256": "3064565e3cf053ae9f737f70301d2c0f8f614421d2c0be960af0a38277c28f73",
+        "annotations_sha256": "ea7db14145282c8b6c91ffdf9fa8c3025b740506d4c8361c63d92b79b45c1546"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch207",
+      "task_id": 208,
+      "rq_id": "action=create&target=task&target_id=208",
+      "images": 73,
+      "shapes": 1092
+    },
+    "batch208": {
+      "signature": {
+        "images_sha256": "401ba8c92b8322bdcc81e9ca392e7fc626b640d8550e1297a39f7699c6390685",
+        "annotations_sha256": "087769e8792feb96b39550688602968ab26889995d1b5c03e5899af973e33dc0"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch208",
+      "task_id": 209,
+      "rq_id": "action=create&target=task&target_id=209",
+      "images": 72,
+      "shapes": 1550
+    },
+    "batch209": {
+      "signature": {
+        "images_sha256": "92cd39dae20da7fc2425ff37a56721c15bf266db65b5e6a87a1967d3929a7872",
+        "annotations_sha256": "eb4bb317938babba033f4983aa11a4594c3b7dc56f653d8c545167eb51d3b3db"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch209",
+      "task_id": 210,
+      "rq_id": "action=create&target=task&target_id=210",
+      "images": 71,
+      "shapes": 1808
+    },
+    "batch210": {
+      "signature": {
+        "images_sha256": "88ea3f9a09500ed4e079c6079c01b9a44c5154012ff8207504ccdba45df2cbaf",
+        "annotations_sha256": "5f30e940b994b859a3e4529c6e2ea1266bb410af1a31a8328dd3fbea775e1edd"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch210",
+      "task_id": 211,
+      "rq_id": "action=create&target=task&target_id=211",
+      "images": 73,
+      "shapes": 2358
+    },
+    "batch211": {
+      "signature": {
+        "images_sha256": "66b6934bf142e7dba61d160fe9ccf94b278fbc89a9c292158434d30d150aff8f",
+        "annotations_sha256": "9079b88c8917771602e3f1d2b14f1116df8e0f92e99a9ac2ab2e69fbd49a3a25"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch211",
+      "task_id": 212,
+      "rq_id": "action=create&target=task&target_id=212",
+      "images": 71,
+      "shapes": 2106
+    },
+    "batch212": {
+      "signature": {
+        "images_sha256": "cb9c8ba5a6819818b2cf66f1dc75e178e253d2910c582e60c902806172798930",
+        "annotations_sha256": "7b45f17945e667caede99978451a5047746224df3bebc927d505fd3d83218c2a"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch212",
+      "task_id": 213,
+      "rq_id": "action=create&target=task&target_id=213",
+      "images": 61,
+      "shapes": 1238
+    },
+    "batch213": {
+      "signature": {
+        "images_sha256": "87f8633b7fccd1b279264fbd1c894a399a7960cf7fa0e1b5d06a4c1de3894737",
+        "annotations_sha256": "edfa0c7634a13105e420dbfe953f0711a20c28cd2666b1cef0557b94dd001a7e"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch213",
+      "task_id": 214,
+      "rq_id": "action=create&target=task&target_id=214",
+      "images": 71,
+      "shapes": 1918
+    },
+    "batch214": {
+      "signature": {
+        "images_sha256": "687f0a890a53f7424280c0af3b337fd037a056ed793b13ed57718308a602f73b",
+        "annotations_sha256": "70a6064787093267d5d2ee2e73315c1e216385793b246dfab0ea4f9aed416272"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch214",
+      "task_id": 215,
+      "rq_id": "action=create&target=task&target_id=215",
+      "images": 59,
+      "shapes": 1790
+    },
+    "batch215": {
+      "signature": {
+        "images_sha256": "798cce6a9709c86db958c5e4a192c7e6685074f6f97a78f7f007cdf057bf7581",
+        "annotations_sha256": "379b3d4540bf2f90f07131920ffae0adc028a638daa8335f904f74a6bd90e47e"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch215",
+      "task_id": 216,
+      "rq_id": "action=create&target=task&target_id=216",
+      "images": 42,
+      "shapes": 838
+    },
+    "batch216": {
+      "signature": {
+        "images_sha256": "7d4299303269f015ff935335a0f3f2e517601611ee9867455acbd1285632efd8",
+        "annotations_sha256": "c1e19035fb0a56f643b0e507c5dcf4840be069dacef170c9e418b6027fce6f14"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch216",
+      "task_id": 217,
+      "rq_id": "action=create&target=task&target_id=217",
+      "images": 65,
+      "shapes": 1212
+    },
+    "batch217": {
+      "signature": {
+        "images_sha256": "473567273b0b4dc67dd2267fa59e4f17e1aeb7e29cae8fbfe84d4b4e6fd1d66d",
+        "annotations_sha256": "eda79f22dc8094c9f88f7a38aef65f4a064f92f885e9c2b23dcc39c887bd1016"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch217",
+      "task_id": 218,
+      "rq_id": "action=create&target=task&target_id=218",
+      "images": 61,
+      "shapes": 1444
+    },
+    "batch218": {
+      "signature": {
+        "images_sha256": "9ad2940471b1a497dc0bab180d842c991fcb88e126b394061e4065b4b4728afb",
+        "annotations_sha256": "1f4eeeeed60881fd3a71c3158ad62dc1e15a7e919f7588f41ededb7256a478aa"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch218",
+      "task_id": 219,
+      "rq_id": "action=create&target=task&target_id=219",
+      "images": 65,
+      "shapes": 2072
+    },
+    "batch219": {
+      "signature": {
+        "images_sha256": "ee5acdb0ebcde9535699d6f7ad70382eceeb3ef848010c65af84c4ac999c5284",
+        "annotations_sha256": "84f134fa582657e045fae43ffe75b9db88698006ea45eac3681d2ba35a5e8a98"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch219",
+      "task_id": 220,
+      "rq_id": "action=create&target=task&target_id=220",
+      "images": 67,
+      "shapes": 1972
+    },
+    "batch220": {
+      "signature": {
+        "images_sha256": "539e53e08d56ffbe663e12a053c95db468666e372232dcb512127ebd089599ea",
+        "annotations_sha256": "7cdd6c48984280b8084a4292300af520a785e63927ff8dd5ab87faab2fadf926"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch220",
+      "task_id": 221,
+      "rq_id": "action=create&target=task&target_id=221",
+      "images": 73,
+      "shapes": 2358
+    },
+    "batch221": {
+      "signature": {
+        "images_sha256": "e8d4ac693fe9998d66abf980088fe2a83bc307a933023aab4e84044afc6bdd65",
+        "annotations_sha256": "b26ad32d61b9096efeb4fedaea7f61f1416b18e1767867ef19b5fb3b5cac0ce1"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch221",
+      "task_id": 222,
+      "rq_id": "action=create&target=task&target_id=222",
+      "images": 52,
+      "shapes": 1636
+    },
+    "batch222": {
+      "signature": {
+        "images_sha256": "c4d404ca102e972f0fce2837dee3cdc66291c3f5936a1dbf5c78929859b6eb4a",
+        "annotations_sha256": "e3d1cb25fc270691171ac20349579c126a2d5a115136daba5c1e9f7ff26c2a6f"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch222",
+      "task_id": 223,
+      "rq_id": "action=create&target=task&target_id=223",
+      "images": 40,
+      "shapes": 1052
+    },
+    "batch223": {
+      "signature": {
+        "images_sha256": "5136c418bd813f3b363dd7454e2bec94283720a31292b0eb4b35dd7ed9e237fd",
+        "annotations_sha256": "98f845255afc0d61526fc9207ab5a28afe26a9abeb1fc7382bc376e938940761"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch223",
+      "task_id": 224,
+      "rq_id": "action=create&target=task&target_id=224",
+      "images": 64,
+      "shapes": 2020
+    },
+    "batch224": {
+      "signature": {
+        "images_sha256": "d6b741d783baee39d8ad31c4c52acc771a2ec317ec50087d5ed5cb61c9afb356",
+        "annotations_sha256": "768ae1ef7bc06510ba714d8ab87dda8ec3d0304a5a318774381a36bbc1fd3d44"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch224",
+      "task_id": 225,
+      "rq_id": "action=create&target=task&target_id=225",
+      "images": 69,
+      "shapes": 2260
+    },
+    "batch225": {
+      "signature": {
+        "images_sha256": "b9bd6022ebf3ecc74b2840be587a885ef7842c39c12dee66afcb26a5ff722598",
+        "annotations_sha256": "0185e4841df91bba419a39d9214a26cb10087ea8a1a7c4f30f4af32bacf03df9"
+      },
+      "phase": "done",
+      "task_name": "CHTR-batch225",
+      "task_id": 226,
+      "rq_id": "action=create&target=task&target_id=226",
+      "images": 17,
+      "shapes": 532
+    }
+  },
+  "project_id": 1
+}

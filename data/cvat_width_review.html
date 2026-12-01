@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHTR 逐点宽度复核</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,"Noto Sans CJK SC",sans-serif;color:#1b2c3a;background:#f3f5f8}
+*{box-sizing:border-box}body{margin:0;padding:22px;max-width:1800px;margin-inline:auto}
+h1{font-size:24px;margin:0 0 8px}p{line-height:1.6;margin:8px 0}.muted{color:#576b7d;font-size:13px}
+.notice{padding:12px 16px;background:#e7eefc;border-left:4px solid #476fbe;border-radius:4px;margin:16px 0}
+.box{background:white;border:1px solid #dde3ea;border-radius:10px;padding:16px;margin-top:14px}
+.toolbar,.chips,.toggles{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input,select,button{font:inherit;border:1px solid #c4cfd9;border-radius:6px;padding:8px;background:white;color:inherit}
+input[type=search]{width:210px}select{flex:1;min-width:230px}button{cursor:pointer}button:hover{background:#eef3fb}
+button:disabled{opacity:.4;cursor:default}button.active{background:#234e89;color:white;border-color:#234e89}
+.chips{margin-top:12px}.chips button{font-size:13px;padding:6px 10px}.heading{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#sample-title{font-weight:650;font-size:19px}.metrics{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;margin-top:12px}
+.metrics b{display:block;font-size:19px;margin-top:3px;font-variant-numeric:tabular-nums}
+.toggles{font-size:13px;margin:14px 0}.toggles label{display:flex;gap:5px;align-items:center}
+.panels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+figure{margin:0;min-width:0}figcaption{font-size:14px;font-weight:600;margin-bottom:7px}
+.surface{position:relative;background:white;aspect-ratio:1;border:1px solid #cbd5df;overflow:hidden;cursor:crosshair}
+.surface img{display:block;width:100%;height:100%}.surface svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:12px}.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--color)}
+.pointbar{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}#point{flex:1;min-width:150px;padding:0}
+#point-detail{font-variant-numeric:tabular-nums;font-size:14px}.curve{width:100%;height:130px;display:block;cursor:crosshair}
+.curve text{font-size:12px;fill:#65778a}.origin{font-size:13px;color:#48637d;margin-top:8px}
+@media(max-width:1150px){.panels{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){body{padding:12px}.panels{grid-template-columns:1fr}.toolbar>*{width:100%}.toolbar button{width:auto}}
+</style>
+</head>
+<body>
+<h1>逐点宽度复核</h1>
+<p class="muted">宽度单位：256 × 256 画布上的像素直径。黑色笔画按每个轨迹点的真实宽度渲染。</p>
+<div class="notice" id="mode"></div>
+<div class="box">
+  <div class="toolbar">
+    <input id="filter" type="search" placeholder="搜索汉字 / sample_id" aria-label="搜索样本">
+    <button id="prev">上一个</button><select id="sample" aria-label="选择样本"></select><button id="next">下一个</button>
+  </div>
+  <p id="filter-status" class="muted"></p>
+  <div class="heading"><span id="sample-title"></span><span id="rank" class="muted"></span></div>
+  <div id="chips" class="chips"></div>
+  <div id="metrics" class="metrics"></div>
+  <div id="origin" class="origin"></div>
+</div>
+<div class="box">
+  <div class="toggles">
+    <label><input id="paths" type="checkbox" checked>显示轨迹中心线</label>
+    <label><input id="circle" type="checkbox" checked>显示选中点的宽度圆</label>
+    <span class="muted">单击图中轨迹附近选点；宽度圆的直径等于该点真实宽度。</span>
+  </div>
+  <div class="panels">
+    <figure><figcaption>原字图</figcaption><div class="surface"><img id="original" alt="原字图"><svg viewBox="0 0 256 256"></svg></div></figure>
+    <figure><figcaption id="mask-title">该笔 mask</figcaption><div class="surface"><img id="mask" alt="笔画 mask"><svg viewBox="0 0 256 256"></svg></div></figure>
+    <figure><figcaption>逐点宽度渲染</figcaption><div class="surface"><img id="rendered" alt="按逐点宽度渲染的笔画"><svg viewBox="0 0 256 256"></svg></div></figure>
+    <figure><figcaption>渲染与 mask 的差异</figcaption><div class="surface"><img id="difference" alt="渲染和 mask 的差异"><svg viewBox="0 0 256 256"></svg></div></figure>
+  </div>
+  <div class="legend"><span style="--color:#787878">重合</span><span style="--color:#ee4f43">渲染超出 mask</span><span style="--color:#2f70db">mask 未被渲染覆盖</span><span style="--color:#00a5a5">选中点宽度圆</span></div>
+</div>
+<div class="box">
+  <div class="heading"><strong>逐点宽度曲线</strong><span class="muted">点击曲线横轴选点</span></div>
+  <div class="pointbar"><button id="point-prev">上一点</button><input id="point" type="range" min="0" max="0" value="0" aria-label="选择轨迹点"><button id="point-next">下一点</button></div>
+  <p id="point-detail"></p><svg id="curve" class="curve" viewBox="0 0 1000 130" preserveAspectRatio="none"></svg>
+  <p class="muted">当前页面只供查看，不修改宽度或审核状态。宽度曲线突变、红蓝差异区域是检查线索；低 IoU 也可能由中心线位置或 mask 引起。</p>
+</div>
+<script id="review-data" type="application/json">__REVIEW_DATA__</script>
+<script>
+'use strict';
+const DATA = JSON.parse(document.getElementById('review-data').textContent);
+const $ = id => document.getElementById(id);
+const SVGNS = 'http://www.w3.org/2000/svg';
+let current = 0, stroke = 0, point = 0, visible = DATA.samples.map((_, i) => i);
+const sample = () => DATA.samples[current];
+const path = () => stroke < 0 ? null : sample().strokes[stroke];
+const n = (v, digits=2) => Number(v).toFixed(digits);
+function svgElement(tag, attrs) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [k,v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+  return e;
+}
+function textElement(x,y,text) {
+  const e = svgElement('text',{x,y}); e.textContent=text; return e;
+}
+function renderPicker() {
+  const query = $('filter').value.trim().toLowerCase();
+  visible = DATA.samples.map((_,i)=>i).filter(i => {
+    const s=DATA.samples[i]; return (s.character+' '+s.sample_id).toLowerCase().includes(query);
+  });
+  $('sample').replaceChildren(...visible.map(i => {
+    const s=DATA.samples[i], option=document.createElement('option');
+    option.value=i; option.textContent=s.character+' · '+s.sample_id; return option;
+  }));
+  $('filter-status').textContent=`匹配 ${visible.length} / ${DATA.samples.length} 张样本`;
+  $('sample').disabled=visible.length===0;
+  if (!visible.includes(current) && visible.length) chooseSample(visible[0]);
+  $('sample').value=String(current); updateNav();
+}
+function updateNav() {
+  const i=visible.indexOf(current);
+  $('prev').disabled=i<=0; $('next').disabled=i<0 || i>=visible.length-1;
+}
+function chooseSample(i) {
+  current=i; stroke=0; point=0;
+  $('sample').value=String(i);
+  history.replaceState(null,'','#sid='+encodeURIComponent(sample().sample_id));
+  updateNav(); renderSample();
+}
+function renderSample() {
+  const s=sample();
+  $('sample-title').textContent=s.character+' · '+s.sample_id;
+  $('rank').textContent=s.candidate ? `候选 ${s.candidate.rank} · ${s.strokes.length} 笔` : `${s.strokes.length} 笔`;
+  $('chips').replaceChildren(...[-1,...s.strokes.map((_,i)=>i)].map(i=>{
+    const b=document.createElement('button');
+    b.textContent=i<0?'整字':`${i+1} · ${s.strokes[i].type}`;
+    b.className=stroke===i?'active':'';
+    b.onclick=()=>{stroke=i;point=0;renderSample();};return b;
+  }));
+  const t=path(), view=t || s.whole;
+  $('original').src=s.original;
+  for (const k of ['mask','rendered','difference']) $(k).src=view[k];
+  $('mask-title').textContent=t?'该笔 mask':'所有笔画 mask 并集';
+  $('metrics').replaceChildren();
+  const metrics=[['渲染 / mask IoU',n(t?t.stats.iou:s.whole.iou,4)]];
+  if(t) metrics.push(['宽度 最小 / 中位 / 最大',`${n(t.stats.min)} / ${n(t.stats.median)} / ${n(t.stats.max)} px`],
+                    ['轨迹点数',String(t.points.length)],['落在 mask 外的点',String(t.stats.outside_points)]);
+  for(const [label,value] of metrics){
+    const box=document.createElement('div'), b=document.createElement('b');
+    box.textContent=label; b.textContent=value; box.append(b); $('metrics').append(box);
+  }
+  if(t){
+    const origin=t.width_origin==='source_preserved'?'保留 LMDB 原逐点宽度':'根据 mask 距离估计宽度';
+    $('origin').textContent=`宽度来源：${origin}${t.start_width_overridden?'；首点宽度已覆盖':''} · ${t.uid}`;
+  }else $('origin').textContent='整字视图用于检查所有笔画的组合效果；选择某一笔后可逐点查看宽度。';
+  $('point').max=t?String(t.points.length-1):'0';
+  $('point').disabled=!t;
+  renderPoint();
+}
+function renderPoint() {
+  const t=path();
+  $('point').value=String(point);
+  $('point-prev').disabled=!t || point<=0;
+  $('point-next').disabled=!t || point>=t.points.length-1;
+  $('point-detail').textContent=t?
+    `第 ${stroke+1} 笔 · 点 ${point+1} / ${t.points.length} · x=${n(t.points[point][0])}，y=${n(t.points[point][1])} · 宽度直径=${n(t.points[point][2],3)} px · 半径=${n(t.points[point][2]/2,3)} px`:
+    '请选择某一笔，查看逐点宽度。';
+  drawOverlays(); drawCurve();
+}
+function drawOverlays() {
+  for(const svg of document.querySelectorAll('.surface svg')){
+    svg.replaceChildren();
+    const t=path(), list=t?[t]:sample().strokes;
+    if($('paths').checked) for(const p of list){
+      svg.append(svgElement('polyline',{points:p.points.map(v=>v[0]+','+v[1]).join(' '),
+        fill:'none',stroke:'#cd4cba','stroke-width':.6,opacity:.85}));
+    }
+    if(t && $('circle').checked){
+      const [x,y,w]=t.points[point];
+      svg.append(svgElement('circle',{cx:x,cy:y,r:w/2,fill:'#00a5a5','fill-opacity':.13,stroke:'#00a5a5','stroke-width':.8}));
+      svg.append(svgElement('line',{x1:x-w/2,y1:y,x2:x+w/2,y2:y,stroke:'#00a5a5','stroke-width':.6}));
+      svg.append(svgElement('circle',{cx:x,cy:y,r:1,fill:'#e63131',stroke:'white','stroke-width':.3}));
+    }
+  }
+}
+function drawCurve() {
+  const svg=$('curve'), t=path(); svg.replaceChildren(); if(!t)return;
+  const max=Math.max(t.stats.max*1.1,1), x=i=>50+i/Math.max(t.points.length-1,1)*930,
+    y=w=>106-w/max*91;
+  for(const w of [0,max/2,max]){
+    svg.append(svgElement('line',{x1:50,y1:y(w),x2:980,y2:y(w),stroke:'#e2e7ee'}));
+    svg.append(textElement(0,y(w)+4,n(w,1)+' px'));
+  }
+  svg.append(svgElement('polyline',{points:t.points.map((p,i)=>x(i)+','+y(p[2])).join(' '),fill:'none',stroke:'#2865aa','stroke-width':2}));
+  svg.append(svgElement('line',{x1:x(point),y1:10,x2:x(point),y2:110,stroke:'#de7751','stroke-dasharray':'4 3'}));
+  svg.append(svgElement('circle',{cx:x(point),cy:y(t.points[point][2]),r:4,fill:'#de7751'}));
+  svg.append(textElement(50,126,'点 1'));svg.append(textElement(925,126,'点 '+t.points.length));
+}
+$('filter').oninput=renderPicker;
+$('sample').onchange=()=>chooseSample(Number($('sample').value));
+$('prev').onclick=()=>chooseSample(visible[visible.indexOf(current)-1]);
+$('next').onclick=()=>chooseSample(visible[visible.indexOf(current)+1]);
+$('paths').onchange=drawOverlays;$('circle').onchange=drawOverlays;
+$('point').oninput=()=>{point=Number($('point').value);renderPoint();};
+$('point-prev').onclick=()=>{point--;renderPoint();};
+$('point-next').onclick=()=>{point++;renderPoint();};
+$('curve').onclick=e=>{
+  const t=path();if(!t)return; const rect=$('curve').getBoundingClientRect();
+  point=Math.max(0,Math.min(t.points.length-1,Math.round(((e.clientX-rect.left)/rect.width*1000-50)/930*(t.points.length-1))));renderPoint();
+};
+for(const el of document.querySelectorAll('.surface'))el.onclick=e=>{
+  const t=path();if(!t)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*256,y=(e.clientY-r.top)/r.height*256;
+  let distance=Infinity;t.points.forEach((p,i)=>{const d=(p[0]-x)**2+(p[1]-y)**2;if(d<distance){distance=d;point=i;}});renderPoint();
+};
+const origins={auto:'修改几何后重新估计，未改则保留',preserve:'保留原宽度',estimate:'所有笔画重新估计'};
+$('mode').textContent=DATA.mode==='source'?
+  '当前查看：导出包保存的 LMDB 原始逐点宽度。尚未包含你在 CVAT 内的修改。':
+  `当前查看：CVAT 导出标注的导回预览（${origins[DATA.width_policy]}）。这是导出时的快照，不会实时同步 CVAT。`;
+const requested=new URLSearchParams(location.hash.slice(1)).get('sid');
+const found=DATA.samples.findIndex(s=>s.sample_id===requested); if(found>=0)current=found;
+renderPicker();chooseSample(current);
+</script>
+</body>
+</html>

@@ -46,6 +46,14 @@ CHTR/third_party/StrokeExtraction/.venv/bin/python CHTR/data/chtr_lmdb_dataloade
 
 ## 源码入口
 
+人工校正工具及一张真实图的往返验证见 [CVAT 使用说明](CVAT.md)。
+`export_chtr_cvat.py` 导出已有 mask/笔顺/类型/轨迹，`import_chtr_cvat.py` 导回独立 LMDB，
+`smoke_chtr_cvat.py` 执行本地完整往返检查；均不覆盖原始数据，不自动宣称人工审核完成。
+`select_chtr_cvat.py` 从 ready 样本按字选优，最多每字 3 张且不因低分丢字；
+`export_chtr_cvat.py --selection ... --all-batches` 将固定候选清单导出成独立 CVAT 包。
+`upload_chtr_cvat.py` 按目录正则将各批上传至 CVAT Project，支持本地预检及进度恢复，保留已有任务标注。
+`review_chtr_cvat_widths.py --package ...` 生成逐点宽度复核页，显示真实宽度渲染、mask 差异和逐点宽度圆；可用 `--annotations` 预览 CVAT 修改后的导回效果。
+
 | 文件 | 用途 |
 | --- | --- |
 | `chtr_lmdb_dataloader.py` | 读取 LMDB 中的图像、轨迹和元数据 |
