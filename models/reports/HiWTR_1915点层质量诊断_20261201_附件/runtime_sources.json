@@ -1,0 +1,14 @@
+{
+  "models/scripts/strict1915_point_experiment.py": "358ab8bfd563b31022e96fe79a14f8c69f795212939a136b8ac4095cff000f68",
+  "models/scripts/train_strict1915_point.slurm": "ec2a3f281396bdbdbc4fb4dbcc2814b4ad0bf82c3e80d9c4d9c9f9b62e57237f",
+  "models/scripts/train_single_stroke.py": "acb612400a81befc2d76f126ce43272a55aed1f2b66f406d099db41ea350ce45",
+  "models/networks/single_stroke.py": "c44dc9790f207de7a34717b5efa48ad62ced5da0500e18021c085faf7128ca64",
+  "models/training/single_stroke.py": "4547a572a9b9af315fbf3c8ceeab68b5db6d656dcdbfa6caa50a64649cfb0cd0",
+  "models/training/single_stroke_evaluation.py": "8c11a5f855dc48d17b9596753d1e904498b8d2c9983c7ca0d39189f6bc69d65b",
+  "models/training/casia_benchmark_metrics.py": "67a11f0a012de8cb8a7548782cf575985660f30272ace3dd5117524ce307c7d4",
+  "models/training/early_stopping.py": "d79f3f3121cf5e2bab0a220ab94d00e74132959ff2522a3b473d29738619318c",
+  "models/losses/single_stroke.py": "b774ec56ad6476381b76dedbe5fbc84bf6801dfcaf91e1d78fb66ed72c349b02",
+  "models/datasets/single_stroke.py": "fa493b9e30ce2bec188bb386c0149296e515f28675aacf31852d0346a2fe52f5",
+  "models/datasets/dataset_split.py": "2cf063f56b2345ef5aa9480c24abb000253ef7b2f05e28efbe42029f2c81b86b",
+  "models/visualization/trajectory_gallery.py": "e8e9b10edb1445d9edc6c2df90f640abdda5852f9137e7a9b033b4a9fb692a4d"
+}

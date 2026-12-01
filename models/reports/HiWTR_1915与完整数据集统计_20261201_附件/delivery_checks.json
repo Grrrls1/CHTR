@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "report_sha256": "fcf39eb8b2ed65349481327230a1c8f062940b8bb3a21ef5dc40b0edac14a513",
+  "relative_report_links": "all exist",
+  "character_inventory_recount": "passed",
+  "overlap_hash_length_type_checks": "1915/1915 passed",
+  "prior_full_dataset_mean_reproduction": "all 3 metrics matched <1e-12",
+  "artifacts": {
+    "acceptance.json": "798a22b8cdabbfe2a8301b750b4cf9dc9b0066835b205e75069cdde6917d2045",
+    "character_inventory.csv": "d5b26360c68056e9316ee62cf67689046ae29a34c2bc58ce44d9e64ec051d6ba",
+    "characters_missing_1915.csv": "8b28092df81d0a6ddc955305ef9de599ca76bdca1f26930b3a34e40d7f876aa1",
+    "compare_1915_dataset_statistics.py": "fd9c28a40c300414df33d18594f533e2aab67f5aaef730de595f6dd803f002ce",
+    "distribution_comparison.png": "483d062fb7e0a597d34599f52bbdbd2a371be3747359108b19c85317bb46eb4c",
+    "metric_distributions.csv": "725ffe40f48bf99a3148b2cda8cf416379e33b9f190ccc97a20f1c779c43d0e7",
+    "paired_same_sample.csv": "2d4d44beed52e0c1da04de435d0c7ce871380beb81ec8edbf8455540717a6f2d",
+    "per_sample.csv": "a1314b307a9cf9fde98a575019496e51f86259216a3d77bc852d2288536d5f82",
+    "stroke_count_distribution.csv": "f6b7f1edaf389504ca799e5574853e58f47163ed9c78d4f457e763458a7b1150",
+    "stroke_point_count_distribution.csv": "bdae425bfcb0a2379a9f5e48166ca5121ea2f60ba3594066379fde5ccbeb98b0",
+    "summary.json": "c8dabbbefc808b4dec10c39adf72f0992558a7d1ef0077e670feecddfc8388b0"
+  }
+}

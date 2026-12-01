@@ -1,0 +1,7 @@
+{
+  "job_id": 4453,
+  "date": "2026-12-01",
+  "script": "models/scripts/train_strict1915_point.slurm",
+  "purpose": "strict1915 GT-conditioned point fine-tuning and final fixed three-model test",
+  "cancelled_existing_jobs": false
+}

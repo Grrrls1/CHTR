@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-01",
+  "experiment": "GT-conditioned point-stage quality-subset fine-tuning diagnostic",
+  "training_stage": "point only",
+  "subset_manifest_sha256": "2f0d0b52f02564ce51e363af12afc850818ceb5d809179db25d94c8557f78d30",
+  "config_sha256": "61dd6b67c6d1a93c14075d1b979a2bba7dffa36ea014be61966c91989a59cd66",
+  "summary": {
+    "train": {
+      "samples": 1522,
+      "characters": 505,
+      "strokes": 7160,
+      "points": 685706
+    },
+    "val": {
+      "samples": 195,
+      "characters": 153,
+      "strokes": 877,
+      "points": 84204,
+      "unseen_in_train_characters": 27,
+      "samples_with_unseen_in_train_character": 27
+    },
+    "test": {
+      "samples": 198,
+      "characters": 163,
+      "strokes": 953,
+      "points": 90394,
+      "unseen_in_train_characters": 32,
+      "samples_with_unseen_in_train_character": 33
+    }
+  },
+  "initialization": {
+    "path": "/home/lkh/workspace/CHTR/models/runs/strict1915_quality/run_20261201_point_v1/frozen_weights/casia_point_epoch004.pt",
+    "sha256": "e0cd0b92536b4213073f1886f9553534244bba0d7e83be14d3baad34bbae7043",
+    "source_epoch": 4,
+    "source_step": 1120224,
+    "max_points_migration": "256->400 copy_prefix"
+  },
+  "final_comparators": [
+    {
+      "id": "casia_init_400",
+      "kind": "same 400-point architecture and seeded untrained new positions; no fine-tuning"
+    },
+    {
+      "id": "strict1915_best",
+      "kind": "val-selected best of this fine-tuning"
+    },
+    {
+      "id": "full_book_transfer",
+      "path": "/home/lkh/workspace/CHTR/models/runs/casia_to_calligraphy/frozen_weights/point_job3215_epoch013_step29276.pt",
+      "sha256": "a95ae7b889a46f185f3de795be87059e8352665ef4ddfd8315776529592633d7",
+      "kind": "existing full-data fine-tuning, different data/compute budget; contextual comparator"
+    }
+  ],
+  "final_test": "198 original-test images / 953 GT-conditioned strokes, after best selected solely on val195",
+  "scientific_scope": "High-quality subset trainability/generalization; sample count, characters and complexity differ from full-data training, so this is not an isolated causal test of label quality.",
+  "test_used_for_selection": false
+}

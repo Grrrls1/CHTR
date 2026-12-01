@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "strict_manifest_frozen_hash_matched": true,
+  "source_manifest_ids_match_lmdb_indexes": true,
+  "strict_is_ready_subset": true,
+  "overlap_pairs": 1915,
+  "identical_trajectory_hashes": 1915,
+  "identical_image_hashes": 1915,
+  "independent_csv_recount": "counts, characters, strokes, points and IoU means passed",
+  "script_sha256": "fd9c28a40c300414df33d18594f533e2aab67f5aaef730de595f6dd803f002ce",
+  "inference": false,
+  "label_edits": false,
+  "caveat": "Metadata audit. Per-point coordinates/widths, actual asset integrity, current-render IoU, semantic stroke order and human approval are not newly verified.",
+  "full_manifest_matches_lmdb_pack_signature": true
+}

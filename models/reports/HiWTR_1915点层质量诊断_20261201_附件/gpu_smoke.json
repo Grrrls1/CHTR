@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "device": "cuda:0",
+  "counts": {
+    "train": {
+      "characters": 1522,
+      "strokes": 7160
+    },
+    "val": {
+      "characters": 195,
+      "strokes": 877
+    },
+    "test": {
+      "characters": 198,
+      "strokes": 953
+    }
+  },
+  "finite_loss": 0.12692496180534363,
+  "finite_gradients": true,
+  "parent_membership_and_groups": "passed",
+  "catalog_fingerprint": "314c2b914566a85f76b934a470f75f76b28883223ddcf6e05d25db7bd6d237e5",
+  "forbidden_test_to_train_move": "rejected",
+  "validation_prediction_export_smoke": "passed; cap4 diagnostic only",
+  "initialization": {
+    "kind": "fine_tuning_weights_only",
+    "parent_checkpoint": "/home/lkh/workspace/CHTR/models/runs/strict1915_quality/run_20261201_point_v1/frozen_weights/casia_point_epoch004.pt",
+    "parent_sha256": "e0cd0b92536b4213073f1886f9553534244bba0d7e83be14d3baad34bbae7043",
+    "parent_epoch": 4,
+    "parent_step": 1120224,
+    "parent_dataset": "data/CASIA-OLHWDB",
+    "parent_dataset_backend": "casia_pot",
+    "parent_signature": "9e0cf1e1c0d6d825161275e305e127fabf50b9c801a02c335b23279e13f98d2e",
+    "optimizer_inherited": false,
+    "scheduler_inherited": false,
+    "training_progress_inherited": false,
+    "position_migration": {
+      "parameter": "position.weight",
+      "policy": "copy_prefix",
+      "copied_rows": 257,
+      "new_rows": 144,
+      "new_rows_initialization": "target model default initialization",
+      "old_max_points": 256,
+      "new_max_points": 400
+    }
+  },
+  "test_metrics_computed": false
+}
