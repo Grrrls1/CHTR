@@ -1,0 +1,7 @@
+﻿model,group,characters,unique_labels,gt_conditioned_image_char_iou,gt_conditioned_ordered_trajectory_iou
+casia_init_400,seen_train_char,165,131,0.6891612214301414,0.672758961429677
+casia_init_400,unseen_train_char,33,32,0.7271462946231348,0.7118863269674996
+strict1915_best,seen_train_char,165,131,0.789834558667712,0.82647456955638
+strict1915_best,unseen_train_char,33,32,0.8082067330737126,0.8413525548434434
+full_book_transfer,seen_train_char,165,131,0.8303114412560751,0.8936919375787908
+full_book_transfer,unseen_train_char,33,32,0.8766530034834373,0.9286039737467214

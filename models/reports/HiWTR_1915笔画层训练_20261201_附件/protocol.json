@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-01",
+  "phase": "Prepared, not submitted",
+  "config_sha256": "856d956bc73fa4571f8980a53b5a26581dfa333dd483919d9566e5657ced0d7f",
+  "split": "Original train1522 / val195 / test198 intersections",
+  "selection_metric": "val free.ordered_mask_iou",
+  "initialization": "CASIA stroke epoch6; max_strokes32->64 copy_prefix",
+  "point_stage": "Fixed strict1915 point best epoch36; no gradients",
+  "optimizer": "AdamW; fixed 1e-4, no scheduler",
+  "epochs": 100,
+  "early_stopping": false,
+  "final_test": "Automatically evaluate val-selected best stroke with frozen point on test198 after training",
+  "note": "Original stage-one trainer has no early-stopping implementation. This prepared command does not add it or change frozen point training."
+}

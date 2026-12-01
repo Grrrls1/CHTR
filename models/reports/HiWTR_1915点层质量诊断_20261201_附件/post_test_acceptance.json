@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "models": [
+    {
+      "model": "casia_init_400",
+      "strokes": 953,
+      "characters": 198,
+      "all_first_points_exact": true,
+      "prediction_hashes_and_arrays": "953 passed",
+      "checkpoint_sha256": "e0cd0b92536b4213073f1886f9553534244bba0d7e83be14d3baad34bbae7043"
+    },
+    {
+      "model": "strict1915_best",
+      "strokes": 953,
+      "characters": 198,
+      "all_first_points_exact": true,
+      "prediction_hashes_and_arrays": "953 passed",
+      "checkpoint_sha256": "c89995a9d5c6e8ca90f2cc1285adef3c0c015c35448faa33d06f1b50a5ec281d"
+    },
+    {
+      "model": "full_book_transfer",
+      "strokes": 953,
+      "characters": 198,
+      "all_first_points_exact": true,
+      "prediction_hashes_and_arrays": "953 passed",
+      "checkpoint_sha256": "a95ae7b889a46f185f3de795be87059e8352665ef4ddfd8315776529592633d7"
+    }
+  ],
+  "mean_reproduction": "all stroke/character metrics matched",
+  "test_used_for_selection": false
+}

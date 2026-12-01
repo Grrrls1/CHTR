@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-12-01T13:59:40.247295+08:00",
+  "job_id": 4453,
+  "latest_train": {
+    "step": 150,
+    "epoch": 2,
+    "cursor": 4864
+  },
+  "completed_validations": 2,
+  "validation_progress": {
+    "1": {
+      "kind": "evaluation_progress",
+      "split": "val",
+      "strokes": 877,
+      "total": 877,
+      "percent": 100.0,
+      "elapsed_seconds": 125.3,
+      "strokes_per_second": 7.0,
+      "eta_seconds": 0.0
+    },
+    "2": {
+      "kind": "evaluation_progress",
+      "split": "val",
+      "strokes": 877,
+      "total": 877,
+      "percent": 100.0,
+      "elapsed_seconds": 126.9,
+      "strokes_per_second": 6.912,
+      "eta_seconds": 0.0
+    }
+  },
+  "measured_first_epoch_training_seconds": 134.36,
+  "measured_second_epoch_training_seconds": 71.45,
+  "measured_first_validation_seconds": 125.3,
+  "working_epoch_seconds_range": [
+    180,
+    240
+  ],
+  "final_three_model_test_seconds_range": [
+    600,
+    1200
+  ],
+  "remaining_hours_scenarios": {
+    "20": [
+      1.0666666666666667,
+      1.5333333333333334
+    ],
+    "40": [
+      2.066666666666667,
+      2.8666666666666667
+    ],
+    "100": [
+      5.066666666666666,
+      6.866666666666666
+    ]
+  },
+  "uncertainty": "Only initial epochs measured; later generated lengths and early stopping can change runtime. Scenarios are not predictions of the stopping epoch."
+}

@@ -1,0 +1,22 @@
+{
+  "step": 2576,
+  "epoch": 46,
+  "cursor": 0,
+  "device": "cuda:0",
+  "seconds": 6446.570669740031,
+  "best_selection_score": 0.7115186228537408,
+  "selection_metric": "casia_metrics.aiou",
+  "best_val_free_iou": null,
+  "last_val_teacher_forced_loss": 0.01085980881234905,
+  "last_evaluated_epoch": 46,
+  "parameters": 11978500,
+  "reason": "early_stopping",
+  "early_stopping_monitor": "1-casia_metrics.aiou",
+  "early_stopping": {
+    "best": 0.2884813771462592,
+    "bad_epochs": 10,
+    "last_epoch": 46,
+    "loss_sum": 0.0,
+    "samples": 0
+  }
+}

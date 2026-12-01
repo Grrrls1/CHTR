@@ -1,0 +1,97 @@
+{
+  "checked_at": "2026-12-01T15:21:07.835166+08:00",
+  "job_id": 4453,
+  "latest_training": {
+    "epoch": 35,
+    "step": 1960,
+    "cursor": 0
+  },
+  "latest_validation": {
+    "kind": "validation",
+    "step": 1960,
+    "epoch": 35,
+    "split": "val",
+    "strokes": 877,
+    "full_split": false,
+    "teacher_forced": {
+      "loss": 0.010736297983824868,
+      "xy": 0.0015520568728126254,
+      "width": 0.003576657554812245,
+      "validity": 0.02803791738715248,
+      "xy_mae_px": 0.3957745031524819,
+      "width_mae_px": 0.9254060745782972,
+      "width_bias_px": -0.3734930012217949,
+      "terminal_recall": 0.44811858608893956,
+      "valid_recall": 0.9970837783671559
+    },
+    "free": {
+      "trajectory_iou": 0.8039237498382867,
+      "resampled_xy_mae_px": 13.459656240970762,
+      "resampled_width_mae_px": 3.588864835934904,
+      "resampled_width_bias_px": -2.157908071575581,
+      "endpoint_l2_px": 39.06975662745663,
+      "point_count_mae": 41.48688711516534,
+      "aiou": 0.6801596865318084,
+      "dtw_sum_px": 2666.3212529618636,
+      "ldtw_px": 9.958914995089758,
+      "terminated": 802,
+      "truncated": 75,
+      "terminated_rate": 0.9144811858608894,
+      "truncated_rate": 0.08551881413911061,
+      "exact_point_count_rate": 0.04789053591790194
+    },
+    "selection_metric": "casia_metrics.aiou",
+    "best_selection_score": 0.6967599721318015,
+    "best_val_free_iou": null,
+    "gallery": "/home/lkh/workspace/CHTR/models/runs/strict1915_quality/run_20261201_point_v1/train/eval_total_epoch_035/index.html"
+  },
+  "best_validation": {
+    "kind": "validation",
+    "step": 1568,
+    "epoch": 28,
+    "split": "val",
+    "strokes": 877,
+    "full_split": false,
+    "teacher_forced": {
+      "loss": 0.010467571577008393,
+      "xy": 0.0015830057310768772,
+      "width": 0.0036351789041775932,
+      "validity": 0.026246934213772194,
+      "xy_mae_px": 0.4036664635520705,
+      "width_mae_px": 0.9403896010316221,
+      "width_bias_px": 0.40434197077321626,
+      "terminal_recall": 0.48004561003420754,
+      "valid_recall": 0.9968197583016309
+    },
+    "free": {
+      "trajectory_iou": 0.8285649615862699,
+      "resampled_xy_mae_px": 13.825437158083034,
+      "resampled_width_mae_px": 3.3899775626954742,
+      "resampled_width_bias_px": -0.8909438221316988,
+      "endpoint_l2_px": 45.07162036625679,
+      "point_count_mae": 43.385404789053595,
+      "aiou": 0.6967599721318015,
+      "dtw_sum_px": 2689.035772379663,
+      "ldtw_px": 9.924110617424363,
+      "terminated": 805,
+      "truncated": 72,
+      "terminated_rate": 0.9179019384264538,
+      "truncated_rate": 0.08209806157354618,
+      "exact_point_count_rate": 0.036488027366020526
+    },
+    "selection_metric": "casia_metrics.aiou",
+    "best_selection_score": 0.6967599721318015,
+    "best_val_free_iou": null,
+    "gallery": "/home/lkh/workspace/CHTR/models/runs/strict1915_quality/run_20261201_point_v1/train/eval_total_epoch_028/index.html"
+  },
+  "early_stopping": {
+    "kind": "early_stopping",
+    "step": 1960,
+    "epoch": 35,
+    "monitor": "1-casia_metrics.aiou",
+    "bad_evaluations": 7,
+    "improved": false,
+    "stop": false
+  },
+  "condition": "GT mask and complete GT XYW first point; later points generated freely; 195 images / 877 strokes"
+}

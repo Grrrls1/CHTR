@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "device": "cpu",
+  "finite_loss": 45.87976837158203,
+  "finite_gradients": true,
+  "point_frozen": true,
+  "full_cascade_cache_smoke": true,
+  "initialization": {
+    "kind": "fine_tuning_weights_only",
+    "parent_checkpoint": "/home/lkh/workspace/CHTR/models/runs/strict1915_quality/run_20261201_stroke_v1/frozen_weights/casia_stroke_epoch006.pt",
+    "parent_sha256": "c4402823a5eeade177bbad478b24c97555f15934b1deb1d15324d6b99d8fc721",
+    "parent_epoch": 6,
+    "parent_step": 151632,
+    "parent_dataset": "data/CASIA-OLHWDB",
+    "parent_dataset_backend": "casia_pot",
+    "parent_signature": "b8a82a2a38239c0f2918e1d5ddacefc403db65a6a26684c6e2b4e5590f6cf711",
+    "optimizer_inherited": false,
+    "scheduler_inherited": false,
+    "training_progress_inherited": false,
+    "position_migration": {
+      "parameter": "position.weight",
+      "policy": "copy_prefix",
+      "copied_rows": 33,
+      "new_rows": 32,
+      "new_rows_initialization": "target model default initialization",
+      "old_max_strokes": 32,
+      "new_max_strokes": 64
+    }
+  },
+  "train_characters": 1522
+}
