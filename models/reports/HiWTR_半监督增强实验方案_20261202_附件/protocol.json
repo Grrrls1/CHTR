@@ -1,0 +1,143 @@
+{
+  "schema": "hiwtr-semi-supervised-enhancement-plan-v1",
+  "date": "2026-12-02",
+  "status": "protocol_only_execution_deferred",
+  "runnable_config": false,
+  "objective": "improve the existing full-label calligraphy transfer model with new unlabeled calligraphy images; not a label-efficiency claim",
+  "current_bridge_screening": {
+    "variants": [
+      "none",
+      "token",
+      "token_spatial"
+    ],
+    "epochs": 5,
+    "train_characters": 10000,
+    "val_characters": 1000,
+    "change_running_jobs": false
+  },
+  "decisions": {
+    "bridge": "defer until all three screening runs complete; select on val only",
+    "convergence_training": "defer decision and detailed schedule until screening curves and cost are available",
+    "theta0": null
+  },
+  "bridge_candidate_gate": {
+    "min_delta_image_char_iou": 0.005,
+    "max_drop_ord_iou": 0.005,
+    "max_relative_ldtw_increase": 0.05,
+    "max_absolute_point_truncation_rate_increase": 0.005,
+    "interpretation": "engineering gate, not statistical significance"
+  },
+  "labeled_data": {
+    "dataset": "data/chtr_mmah_lmdb",
+    "split_file": "models/data_splits/full_character_v1.json",
+    "train_characters": 56622,
+    "character_classes": 5608,
+    "source": "existing supervised labels; not all manually verified"
+  },
+  "unlabeled_data": {
+    "main_domain": "calligraphy",
+    "pilot_accepted_images": 5000,
+    "main_accepted_images": 10000,
+    "manifest": null,
+    "new_images_required": true,
+    "remove_duplicates_against": [
+      "train",
+      "val",
+      "test"
+    ],
+    "use_gt_starts_masks_order_xyw": false
+  },
+  "stages": {
+    "pilot": {
+      "epochs": 1,
+      "updates_per_arm": 1770
+    },
+    "main": {
+      "epochs": 5,
+      "updates_per_epoch": 1770,
+      "updates_per_arm": 8850,
+      "restart_from_theta0": true
+    }
+  },
+  "train": {
+    "frozen_stage": "S",
+    "updated_stage": "P plus the selected bridge",
+    "effective_labeled_character_batch": 32,
+    "effective_unlabeled_character_batch": 32,
+    "labeled_unlabeled_sampling_unit": "character image",
+    "point_microbatch_initial": 8,
+    "loss_normalization": "each branch separately equal-stroke; combine supervised + lambda_u*pseudo",
+    "optimizer": "AdamW",
+    "learning_rate_all_trained_parameters": 1e-05,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "cosine_final_factor": 0.1,
+    "lambda_u_final": 0.3,
+    "lambda_u_linear_ramp_fraction": 0.1,
+    "max_strokes": 64,
+    "max_points": 400,
+    "validity_threshold": 0.5,
+    "precision": "FP32",
+    "tf32": false,
+    "augmentation": "coordinate-preserving photometric first",
+    "reset_optimizer": true,
+    "early_stopping": false
+  },
+  "teacher": {
+    "primary": "fixed theta0; offline pseudo-label cache",
+    "main_updates": false,
+    "optional_ema_refresh_arm": "R3",
+    "pseudo_filter_thresholds": "calibrate on val, then freeze before U filtering and main comparison; never use U GT or test"
+  },
+  "comparison": {
+    "primary": "R2 minus R1",
+    "matched": [
+      "architecture",
+      "theta0",
+      "L IDs and order",
+      "supervised augmentation",
+      "optimizer steps",
+      "labeled exposure",
+      "selection and evaluation rules"
+    ],
+    "not_matched": "extra unlabeled forward/backward compute; record GPU cost; add compute-matched supervised baseline if claiming efficiency"
+  },
+  "seeds": {
+    "pilot": [
+      42
+    ],
+    "planned_confirmation": [
+      42,
+      43,
+      44
+    ],
+    "decision_before_test": true,
+    "scope": "additional fine-tuning randomness, not repeated CASIA pretraining"
+  },
+  "handwritten_ablation": {
+    "enabled_by_default": false,
+    "total_u": 10000,
+    "D0": {
+      "calligraphy": 10000,
+      "handwritten": 0
+    },
+    "D1": {
+      "calligraphy": 8000,
+      "handwritten": 2000
+    },
+    "shared_calligraphy_core": 8000,
+    "teacher": "same teacher; no additional source-domain specialist in first comparison",
+    "selection": "BOOK val primary, CASIA val secondary; no test tuning",
+    "pretraining_data_reuse": "disclose previously seen CASIA examples as source-domain replay"
+  },
+  "val": {
+    "book_characters": 8121,
+    "selection_metric": "image_char_iou",
+    "test_for_selection": false
+  },
+  "test": {
+    "when": "only after architecture, weights, training and thresholds are frozen",
+    "protocol": "reuse existing BOOK 5x100 manifests; disclose reused benchmark; separate draw SD and training-seed SD"
+  },
+  "implementation_status": "no semi-supervised loader/trainer submitted or started by this plan"
+}

@@ -1,0 +1,6 @@
+﻿id,labeled,unlabeled_domain,u_count,teacher,role
+R0,none; frozen theta0 reference,none,0,none,reference
+R1,full original train,none,0,none,matched labeled-exposure supervised continuation
+R2,full original train,calligraphy,10000,fixed theta0,primary semi-supervised arm
+R3,full original train,calligraphy,10000,EMA with scheduled cache refresh,optional method ablation
+D1,full original train,8000 calligraphy plus 2000 handwriting,10000,same theta0 as D0/R2,optional domain-composition ablation
