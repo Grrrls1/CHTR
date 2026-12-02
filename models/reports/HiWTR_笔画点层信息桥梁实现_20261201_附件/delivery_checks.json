@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "protected_original_files": 52,
+  "changed_original_files": [],
+  "original_tracked_diff_empty": true,
+  "new_tests_passed": 12,
+  "legacy_regression_tests_passed": 37,
+  "total_unique_tests_passed": 49,
+  "regression_environment_note": "Initial 49-test run had 48 pass and one legacy test error from torch.load default weights_only=True with NumPy checkpoint state. That unchanged legacy test passed with TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1, matching the existing Slurm environment. All 12 final new tests passed independently.",
+  "frozen_weight_cpu_audit": "passed; final source hashes match",
+  "parameter_counts": {
+    "none": {
+      "total": 11978500,
+      "added": 0
+    },
+    "token": {
+      "total": 12070660,
+      "added": 92160
+    },
+    "token_spatial": {
+      "total": 12079300,
+      "added": 100800
+    }
+  },
+  "train_ids": 10000,
+  "val_ids": 1000,
+  "test_ids_used_for_screening": 0,
+  "parent_membership": "passed",
+  "variant_config_differences": [
+    "output_dir",
+    "bridge"
+  ],
+  "gpu_work_executed": false,
+  "slurm_jobs_submitted": false,
+  "existing_jobs_modified": false,
+  "architecture_training_executed": false,
+  "discarded_synthetic_training_only": true,
+  "shell_syntax": "bash -n passed",
+  "source_hashes": {
+    "models/scripts/stroke_bridge_experiment.py": "233686f160cf0a8656685f0d427d72b706a2e35d7f3752dbd135e9d6f0715042",
+    "models/networks/stroke_bridge.py": "4ce49676ac8bebb05bc38f8539f9765ee4cce1780ea0d69fbf48f8f697ea7114",
+    "models/training/stroke_bridge.py": "c9d4a93fd0a35f287fadf1bcf16742b7ba2c0424accd91f7fa5c9bf23974e41c",
+    "models/scripts/infer_stroke_bridge.py": "38301690d619ebf43f08caa6dc4588c4c99e07d9772b3759b795af964a31a278",
+    "models/scripts/train_stroke_bridge.slurm": "506d1905e289b8d1ffd9180c028846242b8e31ed2f271590e271371046c5518f",
+    "models/tests/test_stroke_bridge.py": "7be4730ed01ebcb8f6cabdc51f6d44ae102748af5f86d60057c65f507dc60a3e"
+  },
+  "report_sha256": "f220b8b43b7eec46903f6851bd55fe2c34720a995b2f1fca8476cb26b4620b15"
+}

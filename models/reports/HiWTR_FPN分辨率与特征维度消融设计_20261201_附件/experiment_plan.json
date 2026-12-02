@@ -1,0 +1,130 @@
+{
+  "status": "design only; architectures not implemented and no training/profile jobs submitted",
+  "date": "2026-12-01",
+  "primary_scope": "Stage-one dense mask branch resolution/channel capacity, not global Transformer dimension",
+  "matrix": [
+    {
+      "id": "A0",
+      "module": "original mask head, matched additional training",
+      "mask_resolution": 64,
+      "decoder_dim": 64,
+      "base_mask_channels": 64,
+      "refinement_channels": 0
+    },
+    {
+      "id": "A1",
+      "module": "zero-output-initialized residual pixel refinement",
+      "mask_resolution": 64,
+      "decoder_dim": 64,
+      "base_mask_channels": 64,
+      "refinement_channels": 64
+    },
+    {
+      "id": "A2",
+      "module": "zero-output-initialized residual pixel refinement",
+      "mask_resolution": 128,
+      "decoder_dim": 64,
+      "base_mask_channels": 64,
+      "refinement_channels": 64
+    },
+    {
+      "id": "A3",
+      "module": "zero-output-initialized residual pixel refinement",
+      "mask_resolution": 64,
+      "decoder_dim": 64,
+      "base_mask_channels": 64,
+      "refinement_channels": 256
+    },
+    {
+      "id": "A4",
+      "module": "zero-output-initialized residual pixel refinement",
+      "mask_resolution": 128,
+      "decoder_dim": 64,
+      "base_mask_channels": 64,
+      "refinement_channels": 256
+    }
+  ],
+  "screen": {
+    "train_manifest": "screening_manifest.json",
+    "manifest_sha256": "e638e0495eb0a11c482c5ab6b560c9520bae16ae99a1e223e4c4cf0380de92f1",
+    "epochs": 5,
+    "effective_batch": 32,
+    "optimizer_updates_per_epoch": 313,
+    "total_updates_per_run": 1565,
+    "seed": 42
+  },
+  "initialization": {
+    "stroke": {
+      "path": "/home/lkh/workspace/CHTR/models/runs/sampled_cross_domain_test/run_20261120_n100/frozen_weights/M_TRANSFER_stroke.pt",
+      "sha256": "e8b4a60fcd40411b0c2455eba472187254a27a0c3c9dfec757fdf8e9353ee0ed",
+      "epoch": 12,
+      "step": 21240
+    },
+    "point": {
+      "path": "/home/lkh/workspace/CHTR/models/runs/sampled_cross_domain_test/run_20261120_n100/frozen_weights/M_TRANSFER_point.pt",
+      "sha256": "a95ae7b889a46f185f3de795be87059e8352665ef4ddfd8315776529592633d7",
+      "epoch": 13,
+      "step": 29276
+    }
+  },
+  "fixed_point_stage": true,
+  "validation_selection": "Full-cascade image_char_iou on val; predeclared order/geometry/count guardrails",
+  "guardrails": {
+    "ordered_trajectory_iou_max_drop": 0.005,
+    "ldtw_max_relative_increase": 0.05,
+    "stroke_count_mae_max_increase": 0.05
+  },
+  "screening_min_image_iou_gain": 0.005,
+  "notes": "Guardrails and gain are engineering screening thresholds, not significance tests. No test selection.",
+  "confirmation": {
+    "train": "full original train56622",
+    "validation": "full original val8121",
+    "epochs": 2,
+    "restart": "all confirmation runs start again from identical original full-book S/P snapshots; do not carry screening updates",
+    "test": "old BOOK five frozen 100-image manifests, only after architecture/protocol/weights selected on validation",
+    "engineering_paired_seeds": [
+      42
+    ],
+    "publication_paired_seeds": [
+      42,
+      43,
+      44
+    ],
+    "seed_extension_rule": "Decide from validation and budget before any formal test; architecture fixed across paired seeds.",
+    "updates_per_epoch": 1770,
+    "total_updates_per_run": 3540
+  },
+  "optional_global_width": {
+    "widths": [
+      64,
+      128,
+      256
+    ],
+    "heads": 4,
+    "shared_init": "only invariant character/history CNN backbones from same frozen book S",
+    "reset_for_all_widths": "all width-dependent neck, visual Transformer, history aggregators, decoder, embeddings and output heads including D64 control",
+    "screen_epochs": 20
+  },
+  "architecture": {
+    "base": "Keep original 64-channel mask logit path exactly unchanged.",
+    "query": "Independent two-layer nonlinear query MLP, 64->C->C, for every refinement condition. Original 64-dimensional query remains in the unchanged base branch.",
+    "pixel": "R-grid refinement from resized P2_64 plus shared shallow full-resolution image features; two nonlinear convolutions and a zero-initialized output 1x1 convolution with C channels.",
+    "logits": "old logits upsampled directly to256 + upsample(q_C dot deltaF_R / sqrt(C),256)",
+    "initialization": "Refinement output convolution zero, query extra nonzero. Do not zero both query and pixel sides. Initial logits and all other heads must match original.",
+    "interpretation": "C is the new residual mask branch width, not the total concatenated width of both heads and not global decoder width. Base mask head remains64 in all conditions."
+  },
+  "training_recipe": {
+    "optimizer": "AdamW",
+    "core_lr": 1e-05,
+    "new_branch_lr": 0.0001,
+    "weight_decay": 0,
+    "scheduler": "Same multiplicative cosine factor for all groups, from1 to0.1 over common fixed updates; no early stopping in screening",
+    "effective_batch": 32,
+    "target_microbatch": 4,
+    "target_gradient_accumulation": 8,
+    "precision": "Same FP32 policy and TF32 disabled across all groups; AMP only if revalidated and applied to every group",
+    "validation": "Every epoch on fixed val1000; pure-image cascade primary, teacher-forced mask diagnostics separate",
+    "selection": "Highest val full-cascade image_char_iou subject to predeclared guardrails; original point weights fixed",
+    "profile": "Warmup5+measure50 updates and fixed val100; include typical and max-stroke-count batch; discard profiling updates before formal initialization"
+  }
+}

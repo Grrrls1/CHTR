@@ -1,0 +1,6 @@
+﻿id,module,mask_resolution,decoder_dim,base_mask_channels,refinement_channels
+A0,"original mask head, matched additional training",64,64,64,0
+A1,zero-output-initialized residual pixel refinement,64,64,64,64
+A2,zero-output-initialized residual pixel refinement,128,64,64,64
+A3,zero-output-initialized residual pixel refinement,64,64,64,256
+A4,zero-output-initialized residual pixel refinement,128,64,64,256

@@ -1,0 +1,52 @@
+{
+  "method": "Actual OrderedStrokeModel instantiated on meta device; no GPU execution; unchanged standard architecture",
+  "global_width": [
+    {
+      "global_dim": 64,
+      "total_parameters": 39854658,
+      "decoder_parameters": 600768
+    },
+    {
+      "global_dim": 128,
+      "total_parameters": 43023170,
+      "decoder_parameters": 2381184
+    },
+    {
+      "global_dim": 256,
+      "total_parameters": 55356738,
+      "decoder_parameters": 9480960
+    }
+  ],
+  "feature_tensor_fp32_mib_per_image": [
+    {
+      "resolution": 64,
+      "channels": 64,
+      "mib": 1.0
+    },
+    {
+      "resolution": 64,
+      "channels": 256,
+      "mib": 4.0
+    },
+    {
+      "resolution": 128,
+      "channels": 64,
+      "mib": 4.0
+    },
+    {
+      "resolution": 128,
+      "channels": 256,
+      "mib": 16.0
+    },
+    {
+      "resolution": 256,
+      "channels": 64,
+      "mib": 16.0
+    },
+    {
+      "resolution": 256,
+      "channels": 256,
+      "mib": 64.0
+    }
+  ]
+}

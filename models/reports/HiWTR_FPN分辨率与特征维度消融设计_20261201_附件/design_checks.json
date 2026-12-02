@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "status": "design-only; no new architecture implementation or GPU experiment run",
+  "train_val_parent_membership": "passed; test excluded",
+  "screening_train_images": 10000,
+  "screening_train_labels": 5608,
+  "screening_val_images": 1000,
+  "matched_step_budgets": "1565 screening;3540 full confirmation",
+  "mask_branch_width_vs_global_dim": "explicitly separated",
+  "report_sha256": "3679f9ea93240b5fff69f5b9659ce843e0f8beba90e7176c7802c45aa2981249",
+  "artifacts": {
+    "experiment_plan.json": "adc3ed291d4b2a297c4d95a11c9e1e3e4063b47cd9411482a7e19aaa74fc3bbf",
+    "matrix.csv": "8a0ab6261ed08d05081215d33381bb836bdfc796fc76b34862760d2da7297abc",
+    "parameter_estimates.json": "fd08b5fa4f32c5c8c9aa89d92f43a335cc346897872ff362b5ceffd9410f5d08",
+    "screening_manifest.json": "e638e0495eb0a11c482c5ab6b560c9520bae16ae99a1e223e4c4cf0380de92f1"
+  }
+}
