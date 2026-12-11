@@ -59,7 +59,7 @@ def prepare(run):
             config = read(ROOT / 'models/configs/stroke_bridge_token_spatial.json')
             for key in ('stroke_checkpoint_sha256', 'point_checkpoint_sha256'):
                 config.pop(key)
-            config.update(epochs=50, point_microbatch=4, point_eval_batch=4,
+            config.update(epochs=20, char_microbatch=2, point_microbatch=64, point_eval_batch=128,
                           screening_manifest=str(run / 'book_manifest.json'),
                           screening_manifest_sha256=sha(run / 'book_manifest.json'),
                           early_stopping=dict(patience=10, min_epochs=10, min_delta=.0001))
@@ -72,14 +72,16 @@ def prepare(run):
             for key in ('init_checkpoint', 'init_checkpoint_sha256', 'point_checkpoint_sha256'):
                 config.pop(key, None)
             config['model']['dim'] = 256
-            config.update(epochs=100, microbatch_size=4 if kind == 'point' else 1,
-                          eval_batch_size=4 if kind == 'point' else 1,
+            config.update(epochs=20, threads=1, microbatch_size=64 if kind == 'point' else 4,
+                          eval_batch_size=128 if kind == 'point' else 4,
                           cosine_over_training=True, cosine_final_factor=.1,
                           early_stopping=dict(patience=10, min_epochs=10, min_delta=.0001),
                           visualize_characters=10, final_test=False)
             if kind == 'stroke':
-                config['point_batch_size'] = 4
-            elif stage == 'book_point':
+                config['point_batch_size'] = 128
+            if kind == 'point':
+                config.update(num_workers=3, eval_num_workers=3, prefetch_factor=2, pin_memory=True)
+            if stage == 'book_point':
                 config['learning_rate'] = .0001
             if stage == 'book_stroke':
                 config['learning_rate'] = .00003
@@ -102,7 +104,7 @@ def prepare(run):
                 book_initialization='same-stage CASIA256 best weights only; explicit position prefix expansion',
                 bridge_initialization='BOOK256 best S/P; freeze S, update P plus new spatial bridge',
                 early_stopping='val selection score; min 10 epochs, patience 10, min_delta .0001',
-                limits=dict(pretrain_and_transfer_max_epochs=100, bridge_max_epochs=50),
+                limits=dict(pretrain_and_transfer_max_epochs=20, bridge_max_epochs=20),
                 train_characters=len(train), val_characters=len(val), test_for_selection=False,
                 precision='FP32; TF32 disabled', historical_files_modified=False,
                 ablations='deferred; later baselines must match data, initialization and optimization budget',
@@ -123,6 +125,46 @@ def verify(run):
         if sha(run / name) != expected:
             raise ValueError('workflow input changed: ' + name)
     return plan
+
+
+def check_zero_bridge_equivalence(point, bridge, images, history, active, condition):
+    """Exact copied state/zero residuals; FP32-close outputs and matching stops."""
+    import torch
+    point.eval()
+    bridge.eval()
+    baseline_state = point.state_dict()
+    bridge_state = {key: value for key, value in bridge.state_dict().items()
+                    if not key.startswith('bridge_')}
+    if baseline_state.keys() != bridge_state.keys():
+        raise AssertionError('bridge base parameter keys differ')
+    for key, value in baseline_state.items():
+        torch.testing.assert_close(value, bridge_state[key], rtol=0, atol=0,
+                                   msg='copied base state differs: ' + key)
+    for layer in bridge.bridge_layers:
+        if bool(torch.count_nonzero(layer.output.weight)) or bool(torch.count_nonzero(layer.output.bias)):
+            raise AssertionError('initial bridge output projection must be exactly zero')
+    tolerance = dict(rtol=1e-5, atol=1e-6)
+    report = dict(base_state_exact=True, residual_projection_exactly_zero=True,
+                  output_tolerance=tolerance, max_absolute_difference={})
+    with torch.no_grad():
+        before = point(images, history, active)
+        after = bridge(images, history, active, condition)
+        if before.keys() != after.keys():
+            raise AssertionError('point output keys differ')
+        for key in before:
+            if not bool(torch.isfinite(before[key]).all()) or not bool(torch.isfinite(after[key]).all()):
+                raise AssertionError('nonfinite initial point outputs')
+            torch.testing.assert_close(before[key], after[key], **tolerance)
+            report['max_absolute_difference'][key] = float((before[key] - after[key]).abs().max())
+        cap = min(8, point.max_points)
+        reference = point.generate(images, history[:, 0], max_points=cap, threshold=.5)
+        conditioned = bridge.generate(images, history[:, 0], max_points=cap, threshold=.5, condition=condition)
+        for old, new in zip(reference, conditioned):
+            if old['stop_reason'] != new['stop_reason'] or old['points'].shape != new['points'].shape:
+                raise AssertionError('initial bridge changes point stopping decisions')
+            torch.testing.assert_close(old['points'], new['points'], **tolerance)
+        report['short_generation_stops_match'] = True
+    return report
 
 
 def audit(run):
@@ -203,11 +245,10 @@ def audit(run):
     bridge.eval()
     with torch.no_grad():
         assert bridge.bridge_encoder(condition).shape == (4, 17, 256)
-        before = point(images, history[:, :4], active[:, :4])
-        after = bridge(images, history[:, :4], active[:, :4], condition)
-        for key in before:
-            torch.testing.assert_close(before[key], after[key], rtol=0, atol=0)
-    del point, before, after
+    report['initial_equivalence'] = check_zero_bridge_equivalence(
+        point, bridge, images, history[:, :4], active[:, :4], condition)
+    print('[transfer256-initial-equivalence]', json.dumps(report['initial_equivalence']), flush=True)
+    del point
     bridge.train()
     measure('bridge256_microbatch4_points400', bridge,
             lambda: single_stroke_loss(bridge(images, history, active, condition), targets)[0])
@@ -291,6 +332,8 @@ def train(run):
             command += ['--mode', 'train']
         if (destination / 'last.pt').exists():
             command += ['--resume', str(destination / 'last.pt')]
+            if kind == 'point' and (run / 'runtime_tuning.json').exists():
+                command += ['--allow-runtime-change']
         write(run / 'status.json', dict(state='running', stage=stage,
                                        slurm_job_id=os.environ['SLURM_JOB_ID']))
         subprocess.run(command, cwd=ROOT, check=True)
@@ -323,7 +366,22 @@ def main():
     run = run if run.is_absolute() else ROOT / run
     if args.mode != 'prepare' and not os.environ.get('SLURM_JOB_ID'):
         parser.error('GPU work must run through Slurm')
-    {'prepare': prepare, 'audit': audit, 'train': train}[args.mode](run)
+    if args.mode == 'prepare':
+        prepare(run)
+        return
+    try:
+        if args.mode == 'audit':
+            write(run / 'status.json', dict(state='auditing', slurm_job_id=os.environ['SLURM_JOB_ID']))
+            audit(run)
+            write(run / 'status.json', dict(state='audit_passed', slurm_job_id=os.environ['SLURM_JOB_ID']))
+        else:
+            train(run)
+    except Exception as error:
+        state = read(run / 'status.json')
+        state.update(state='audit_failed' if args.mode == 'audit' else 'training_failed',
+                     slurm_job_id=os.environ['SLURM_JOB_ID'], error_type=type(error).__name__, error=str(error)[:2000])
+        write(run / 'status.json', state)
+        raise
 
 
 if __name__ == '__main__':
