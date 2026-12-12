@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>CHTR 逐笔快速核验</title>
+<style>
+body{margin:20px auto;max-width:1250px;padding:0 16px;background:#f5f7fa;color:#172435;font:16px/1.6 system-ui,sans-serif}h1{font-size:24px;margin:0}header,section{background:white;padding:16px;margin-bottom:12px;border-radius:12px}button,select,input{font:inherit;padding:7px;margin:4px;border:1px solid #bbc9d8;border-radius:6px}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}.views{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}.views img,.views canvas{border:1px solid #b7c3d2;image-rendering:auto;max-width:100%;background:white}.original{width:256px}canvas{width:512px;height:512px;max-width:100%;height:auto}#width{width:256px}#message{color:#a12620;min-height:26px;white-space:pre-wrap}.muted{color:#556579}#identity{font-weight:600;overflow-wrap:anywhere}.good{background:#d8f1e4}.bad{background:#ffe3df}label{display:inline-block}.tag{font-size:14px}#note{width:min(600px,90%)}
+</style>
+<header><h1>逐笔快速核验</h1><div id="progress">正在读取…</div><div id="scope"></div>
+<label>队列 <select id="filter"><option value="pending">未审核</option><option value="uncertain">不确定重审</option><option value="all">全部</option></select></label>
+<button id="export">导出与备份</button><div id="message" role="alert"></div></header>
+<section><div id="identity"></div><div id="instruction"></div><div class="views">
+<div>配准原图<br><img class="original" id="original" alt="原图"></div>
+<div>当前笔叠图 / 整字编号<br><canvas id="canvas" width="256" height="256"></canvas></div>
+<div id="widthPanel" hidden>原始 XYW 渲染（宽度未核验）<br><img id="width" alt="原始宽度渲染"></div>
+</div>
+<label><input id="mask" type="checkbox" checked>mask</label>
+<label><input id="path" type="checkbox" checked>路径、首尾与方向</label>
+<label>透明度 <input id="alpha" type="range" min="0" max="0.85" step="0.05" value="0.4"></label>
+<label><input id="showWidth" type="checkbox">查看宽度渲染</label>
+<label>缩放 <input id="zoom" type="range" min="256" max="768" step="64" value="512"></label>
+<div><button class="good" id="accept" disabled>1 · 通过</button><button class="bad" id="reject" disabled>2 · 拒绝</button><button id="uncertain" disabled>空格 · 不确定</button><button id="previous">Backspace · 上一项 / 改判</button><button id="next">下一项</button></div>
+<div class="muted">每次判定等待保存成功再推进。按键须松开后才能判下一项。整字最后独立检查漏笔、多笔和顺序。</div>
+<details><summary>可选错误类型和备注（不强制填写）</summary><div id="tags"></div><input id="note" maxlength="2000" placeholder="可选备注；输入时暂停快捷键"></details>
+</section>
+<script>
+const token='__TOKEN__';
+const $=id=>document.getElementById(id);
+let current=null,loaded=false,saving=false,requestPending=null,bitmap=null,masks=[],serial=0;
+const held=new Set();
+const tags={local_missing:'局部缺失',whole_missing:'整笔缺失',extra_stroke:'多笔',wrong_assignment:'归属错误',wrong_order:'顺序错误',path_error:'路径/首尾错误',direction_uncertain:'方向不确定',other:'其他'};
+for(const [key,label] of Object.entries(tags)){const x=document.createElement('label');x.className='tag';const cb=document.createElement('input');cb.type='checkbox';cb.value=key;x.append(cb,document.createTextNode(label));$('tags').append(x);}
+function controls(){for(const id of ['accept','reject','uncertain'])$(id).disabled=!loaded||saving;for(const id of ['previous','next','filter','export'])$(id).disabled=saving;}
+async function api(url,data){const r=await fetch(url,data===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json','X-Review-Token':token},body:JSON.stringify(data)});const v=await r.json();if(!r.ok)throw Error(v.error||r.statusText);return v;}
+function picture(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('图像载入失败，不能判定'));img.src=src;});}
+function refreshProgress(v){const c=v.counts;$('progress').textContent=`共 ${v.total} 项（含整字检查） · 待审 ${c.pending} · 通过 ${c.accepted} · 拒绝 ${c.rejected} · 不确定 ${c.uncertain}`;const full=v.meta.review_scope.includes('path');$('scope').textContent=full?'通过范围：mask 归属与完整性、路径、方向、首尾点；宽度未核验。':'通过范围：仅 mask 归属与完整性；不代表路径、方向、首尾点或宽度通过。';}
+async function start(){loaded=false;controls();try{const v=await api('/api/state?filter='+$('filter').value);refreshProgress(v);await load(v.current);}catch(e){$('message').textContent=e.message;}}
+async function load(id){const ticket=++serial;loaded=false;current=null;controls();$('message').textContent='';$('note').value='';for(const cb of $('tags').querySelectorAll('input'))cb.checked=false;
+if(id==null){$('identity').textContent='当前队列已结束';$('instruction').textContent='不确定仍需复核；可切换队列。未审核与不确定不会自动通过。';$('canvas').getContext('2d').clearRect(0,0,256,256);$('original').removeAttribute('src');return;}
+try{const v=await api('/api/subject?id='+id);if(ticket!==serial)return;const original=await picture(v.visual.original);const selected=v.subject.kind==='stroke'?[v.visual.strokes[v.subject.stroke_index]]:v.visual.strokes;const tiles=await Promise.all(selected.map(s=>picture(s.mask)));if(ticket!==serial)return;
+current=v;bitmap=original;masks=tiles;const s=v.subject;const structure=s.kind==='structure';$('original').src=original.src;$('width').src=structure?v.visual.whole.rendered:selected[0].rendered;
+$('identity').textContent=`${v.visual.character} · ${s.sample_id} · ${s.original_split} · ${structure?'整字结构检查':`第 ${s.stroke_index+1}/${v.visual.strokes.length} 笔 · ${s.stroke_uid}`} · 当前 ${s.status} · 修订 ${s.revision}`;
+$('instruction').textContent=structure?'请独立检查：是否漏笔、多笔、编号顺序错误。全部已标笔通过不等于整字完整。':'红色为 mask；绿色圆点为起点、红色圆点为终点，箭头为路径方向。不确定请按空格。';
+$('note').value=s.note;for(const cb of $('tags').querySelectorAll('input'))cb.checked=JSON.parse(s.error_tags).includes(cb.value);
+loaded=true;requestPending=null;draw();controls();}catch(e){if(ticket===serial){$('message').textContent=e.message;loaded=false;controls();}}}
+function draw(){if(!loaded||!current)return;const ctx=$('canvas').getContext('2d');ctx.clearRect(0,0,256,256);ctx.drawImage(bitmap,0,0,256,256);const structure=current.subject.kind==='structure';const strokes=structure?current.visual.strokes:[current.visual.strokes[current.subject.stroke_index]];
+if($('mask').checked){masks.forEach((img,i)=>{const tmp=document.createElement('canvas');tmp.width=tmp.height=256;const t=tmp.getContext('2d');t.drawImage(img,0,0);const p=t.getImageData(0,0,256,256);const hue=structure?[45+(i*73)%190,55+(i*97)%150,70+(i*41)%160]:[238,65,55];for(let k=0;k<p.data.length;k+=4){const ink=p.data[k]<128;p.data[k]=hue[0];p.data[k+1]=hue[1];p.data[k+2]=hue[2];p.data[k+3]=ink?Math.round(255*Number($('alpha').value)):0;}t.putImageData(p,0,0);ctx.drawImage(tmp,0,0);});}
+strokes.forEach(s=>{const p=s.points;if(!p.length)return;if($('path').checked){ctx.strokeStyle='#1357c8';ctx.lineWidth=.9;ctx.beginPath();p.forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.stroke();for(const [point,color] of [[p[0],'#009640'],[p[p.length-1],'#df2020']]){ctx.fillStyle=color;ctx.beginPath();ctx.arc(point[0],point[1],2.2,0,Math.PI*2);ctx.fill();}for(let i=1;i<p.length;i+=Math.max(1,Math.floor(p.length/4))){const a=p[i-1],b=p[i],theta=Math.atan2(b[1]-a[1],b[0]-a[0]);ctx.beginPath();ctx.moveTo(b[0]-4*Math.cos(theta-.6),b[1]-4*Math.sin(theta-.6));ctx.lineTo(b[0],b[1]);ctx.lineTo(b[0]-4*Math.cos(theta+.6),b[1]-4*Math.sin(theta+.6));ctx.stroke();}}
+if(structure){ctx.font='bold 9px sans-serif';ctx.strokeStyle='white';ctx.lineWidth=2;ctx.strokeText(String(s.order),p[0][0]+3,p[0][1]-3);ctx.fillStyle='#101010';ctx.fillText(String(s.order),p[0][0]+3,p[0][1]-3);}});
+$('widthPanel').hidden=!$('showWidth').checked;$('canvas').style.width=$('zoom').value+'px';}
+async function decide(status){if(!loaded||saving||!current)return;saving=true;controls();$('message').textContent='正在保存…';
+const s=current.subject;const payload={id:s.id,revision:s.revision,status,event_id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),note:$('note').value,error_tags:Array.from($('tags').querySelectorAll('input:checked')).map(x=>x.value)};
+// Preserve an unacknowledged request for an identical retry, rather than issuing a second decision.
+if(requestPending&&requestPending.status!==status){$('message').textContent='上次保存尚未确认，请按原判定重试或刷新核对。';saving=false;controls();return;}
+requestPending=requestPending||payload;
+try{await api('/api/decision',requestPending);requestPending=null;const state=await api('/api/state?filter='+$('filter').value+'&after='+s.id);refreshProgress(state);if($('filter').value==='all')await load(current.following_id);else await load(state.current);}catch(e){$('message').textContent='保存未确认，未推进：'+e.message;}finally{saving=false;controls();}}
+for(const [id,status] of [['accept','accepted'],['reject','rejected'],['uncertain','uncertain']])$(id).onclick=()=>decide(status);
+$('previous').onclick=()=>{if(!saving&&current)load(current.previous_id);};$('next').onclick=()=>{if(!saving&&current)load(current.following_id);};$('filter').onchange=start;
+for(const id of ['mask','path','alpha','showWidth','zoom'])$(id).oninput=draw;
+$('export').onclick=async()=>{saving=true;controls();try{const v=await api('/api/export',{});$('message').textContent='已导出并备份：'+v.output;}catch(e){$('message').textContent=e.message;}finally{saving=false;controls();}};
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;if(!['1','2',' ','Backspace'].includes(e.key))return;e.preventDefault();if(e.repeat||held.has(e.key))return;held.add(e.key);if(e.key==='Backspace')$('previous').click();else decide({'1':'accepted','2':'rejected',' ':'uncertain'}[e.key]);});
+document.addEventListener('keyup',e=>held.delete(e.key));window.addEventListener('blur',()=>held.clear());start();
+</script></html>

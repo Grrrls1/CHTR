@@ -181,11 +181,15 @@ def export_all_batches(lmdb_dir, selection_file, output):
                 print('Exported batch %d/%d' % (index, len(plan['batches'])), file=sys.stderr, flush=True)
         summary = dict(schema=SCHEMA, plan_sha256=sha(data), batches=len(exported),
                        selected_characters=plan['summary']['selected_characters'],
-                       exported_samples=sum(b['samples'] for b in exported), coverage_complete=True, batch_details=exported)
+                       exported_samples=sum(b['samples'] for b in exported),
+                       coverage_complete=plan['summary']['coverage_complete'], batch_details=exported)
         write_json(out / 'export_summary.json', summary)
         (out / 'labels.json').write_bytes((out / 'batch001' / 'labels.json').read_bytes())
+        description = ('按原划分随机抽取的核验候选，尚未人工验收；没有按分数过滤。'
+                       if plan['policy'].get('selection') == 'uniform_image_sample_without_replacement'
+                       else '每字最多三张，自动排名不等于人工验收。')
         (out / 'index.html').write_text('<!doctype html><meta charset="utf-8"><title>CHTR 分批候选集</title>'
-            '<h1>CHTR 分批候选集</h1><p>每字最多三张，人工选择一张精修。缺完整轨迹的样本已排除。</p><ul>'
+            '<h1>CHTR 分批候选集</h1><p>' + description + ' 缺完整轨迹的样本已排除。</p><ul>'
             + ''.join(links) + '</ul>', encoding='utf-8')
     return {k: v for k, v in summary.items() if k != 'batch_details'}
 
@@ -212,5 +216,5 @@ def write_candidate_preview(package, selection, width_review=None):
     (package / 'candidates.html').write_text('<!doctype html><meta charset="utf-8"><title>CHTR 候选比较</title>'
         '<style>body{font-family:sans-serif;margin:24px}.row{display:flex;flex-wrap:wrap}figure{margin:8px;width:280px}'
         'img{width:256px;height:256px;border:1px solid #ddd}figcaption{font-size:13px;line-height:1.7}section{border-bottom:1px solid #ddd}</style>'
-        '<h1>逐字候选比较</h1><p>每字选择一张适合精修的样本。排名仅依据自动指标，尚未人工确认；CVAT 图片顺序不代表排名。</p>'
+        '<h1>逐字候选比较</h1><p>候选尚未人工确认。排名只用于显示，不代表核验结果；逐笔通过可独立保留。</p>'
         + ''.join(sections), encoding='utf-8')
