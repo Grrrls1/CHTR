@@ -1,6 +1,6 @@
 # HiWTR 256维训练进度
 
-更新时间：2026-12-10 14:00:01 CST（北京时间）。
+更新时间：2026-12-12 14:00:01 CST（北京时间）。
 
 每两小时自动记录一次作业状态、训练进度、验证指标和异常信息，并上传到 GitHub。
 
@@ -10,20 +10,20 @@
 | --- | --- | --- | --- | --- |
 | 4560 | 原始64维迁移权重 val1000 补评 | COMPLETED | — | 本地完成记录确认 |
 | 4608 | 256维GPU容量检查 | COMPLETED | — | 本地完成记录确认 |
-| 4609 | 256维完整迁移与空间桥梁主训练 | RUNNING | 3:01:47 | server1 |
+| 4609 | 256维完整迁移与空间桥梁主训练 | 无调度记录 | — | — |
 
 原始权重补评：1000/1000，评估完成。
 
-主流程状态：running；当前阶段：casia_stroke。
+主流程状态：training_failed；当前阶段：casia_stroke。
 
-最近运行进度：训练 epoch 0，step 3782，loss 8.931098937988281。
+最近运行进度：训练 epoch 0，step 4629，loss 9.395359992980957。
 
 ## 五阶段训练
 
 | 阶段 | 状态 | epoch / 上限 | optimizer step | 最近训练loss | 已记录最佳验证分数 |
 | --- | --- | --- | ---: | ---: | ---: |
 | CASIA 点层 | 完成 | 20 / 20 | 350080 | — | 0.885888 |
-| CASIA 笔画层 | 运行中 | 0 / 20 | 3782 | 8.931099 | — |
+| CASIA 笔画层 | 运行中 | 0 / 20 | 4629 | 9.395360 | — |
 | 书法点层迁移 | 尚未开始 | — / 20 | — | — | — |
 | 书法笔画层迁移 | 尚未开始 | — / 20 | — | — | — |
 | 空间桥梁 | 尚未开始 | — / 20 | — | — | — |
@@ -63,19 +63,50 @@ GPU检查：通过；设备：NVIDIA GeForce RTX 5090。
 
 ## 异常与检查
 
-本次检查未在这些作业的日志尾部发现异常关键字，Slurm查询成功。
+- 4609: Traceback (most recent call last):
+- 4609: torch.AcceleratorError: CUDA error: unspecified launch failure
+- 4609: Traceback (most recent call last):
+- 4609: subprocess.CalledProcessError: Command '['/home/lkh/workspace/CHTR/third_party/StrokeExtraction/.venv/bin/python', '-u', '/home/lkh/workspace/CHTR/models/scripts/train_transfer256_stroke.py', '--config', '/home/lkh/workspace/CHTR/models/runs/transfer256/run_20261204_main_v1/configs/casia_stroke.json', '--device', 'cuda:0', '--resume', '/home/lkh/wo
+- 4609: srun: error: server1: task 0: Exited with exit code 1
 
 最近修复：2026-12-06已从step17500保留模型与Adam状态续训；点层microbatch64、验证128，3个加载进程，五阶段总上限20轮；已重跑最后4次更新并保存epoch1检查点，验证初段约100笔/秒。
 
 
+流程错误：Command '['/home/lkh/workspace/CHTR/third_party/StrokeExtraction/.venv/bin/python', '-u', '/home/lkh/workspace/CHTR/models/scripts/train_transfer256_stroke.py', '--config', '/home/lkh/workspace/CHTR/models/runs/transfer256/run_20261204_main_v1/configs/casia_stroke.json', '--device', 'cuda:0', '--resume', '/home/lkh/workspace/CHTR/models/runs/transfer256/run_20261204_main_v1/casia_stroke/last.pt']' returned non-zero exit status 1.。
+
+
 Slurm未启用历史记账；离开队列的已完成作业以本地完成记录确认。
 
-最近checkpoint：CASIA 点层 last.pt 12-10 08:58:01；CASIA 点层 best.pt 12-08 09:34:50；CASIA 笔画层 last.pt 12-10 13:52:50。
+最近checkpoint：CASIA 点层 last.pt 12-10 08:58:01；CASIA 点层 best.pt 12-08 09:34:50；CASIA 笔画层 last.pt 12-10 14:47:15。
 
 ## 更新历史
 
 | 北京时间 | 补评进度 | 主流程 | 当前训练阶段与步数 | 异常条数 |
 | --- | --- | --- | --- | ---: |
+| 2026-12-12 14:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-12 12:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-12 10:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-12 08:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-12 06:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-12 04:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-12 02:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-12 00:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-11 22:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-11 20:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-11 18:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-11 16:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-11 14:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-11 12:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-11 10:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-11 08:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-11 06:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-11 04:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-11 02:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-11 00:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-10 22:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-10 20:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-10 18:00:01 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
+| 2026-12-10 16:00:02 CST | 1000/1000，评估完成 | training_failed | CASIA 笔画层 step 4629 | 5 |
 | 2026-12-10 14:00:01 CST | 1000/1000，评估完成 | running | CASIA 笔画层 step 3782 | 0 |
 | 2026-12-10 12:00:01 CST | 1000/1000，评估完成 | running | CASIA 笔画层 step 2296 | 0 |
 | 2026-12-10 10:00:01 CST | 1000/1000，评估完成 | running | CASIA 笔画层 step 784 | 0 |
