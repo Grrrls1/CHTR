@@ -14,7 +14,8 @@ from models.datasets.single_stroke import collate_single_strokes, SingleStrokeDa
 from models.losses.single_stroke import single_stroke_loss
 from models.networks.single_stroke import SingleStrokeModel,MODE
 from models.training.single_stroke import local_path,to_device,make_data,signature,validate_continuation,initialize_finetuning
-from models.training.single_stroke_evaluation import evaluate_split, visualization_ids
+from models.training.transfer256_evaluation import evaluate_split, visualization_ids
+from models.training.transfer256_runtime import validate_runtime_change, training_loader, batch_to_device
 from models.training.early_stopping import EarlyStopping
 
 
@@ -22,6 +23,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--config',default='models/configs/single_stroke.json')
     p.add_argument('--output-dir');p.add_argument('--device');p.add_argument('--resume')
+    p.add_argument('--allow-runtime-change', action='store_true', help='record a compatible batch/worker/epoch retuning during resume')
     p.add_argument('--continue-from',help='trusted parent checkpoint; new run, optionally changed train/eval batch')
     p.add_argument('--require-evaluated-epoch',type=int,help='continuation parent must have committed at least this validation epoch')
     p.add_argument('--max-steps',type=int);p.add_argument('--epochs',type=int)
@@ -83,6 +85,7 @@ def main():
         if config.get('init_checkpoint') and not args.resume:
             lineage=initialize_finetuning(model,config)
             print(json.dumps(dict(event='fine_tuning_initialization',**lineage)),flush=True)
+        runtime_changed=False
         if args.resume or args.continue_from:
             source=local_path(args.resume or args.continue_from).resolve()
             if args.continue_from:
@@ -99,8 +102,15 @@ def main():
                              parent_step=ck['step'],parent_epoch=ck['epoch'],parent_cursor=ck['cursor'],
                              parent_last_evaluated_epoch=ck['last_evaluated_epoch'],changed_settings=changed,
                              inherited_lineage=ck.get('lineage'))
-            elif ck.get('training_mode')!=MODE or ck['signature']!=sig:
-                raise ValueError('resume architecture/data/split/settings differ; use --continue-from for a recorded batch change')
+            elif (ck.get('training_mode')!=MODE or ck['signature']!=sig
+                  or (args.allow_runtime_change and ck['config']['epochs']!=config['epochs'])):
+                if not args.allow_runtime_change:
+                    raise ValueError('resume architecture/data/split/settings differ; runtime changes require explicit opt-in')
+                changed=validate_runtime_change(ck,config,catalog)
+                runtime_changed=True
+                lineage=dict(kind='runtime_retuning', parent_step=ck['step'], parent_epoch=ck['epoch'],
+                             changed_settings=changed, inherited_lineage=ck.get('lineage'),
+                             batchnorm_note='microbatch change changes BatchNorm training statistics')
             else:
                 lineage=ck.get('lineage')
             model.load_state_dict(ck['model']);optimizer.load_state_dict(ck['optimizer']);scheduler.load_state_dict(ck['scheduler'])
@@ -108,6 +118,17 @@ def main():
             best=ck.get('best_selection_score',ck.get('best_val_free_iou'));last_val_loss=ck['best_val_loss'];last_evaluated_epoch=ck['last_evaluated_epoch']
             if ck['visualization_ids']!=fixed_ids:raise ValueError('fixed visualization IDs changed')
             stopper.load_state_dict(ck['early_stopping'])
+            if runtime_changed:
+                remaining=config['epochs']*((len(indices)+config['batch_size']-1)//config['batch_size'])-step
+                if remaining <= 0:
+                    raise ValueError('no updates remain under the new epoch cap')
+                for group in optimizer.param_groups:
+                    group['initial_lr']=group['lr']
+                scheduler=torch.optim.lr_scheduler.CosineAnnealingLR(optimizer,T_max=remaining,
+                    eta_min=config['learning_rate']*config.get('cosine_final_factor',.1))
+                lineage['scheduler_replanned_from_step']=step
+                lineage['scheduler_remaining_updates']=remaining
+                lineage['starting_learning_rates']=[group['lr'] for group in optimizer.param_groups]
             torch.set_rng_state(ck['rng']['torch'].cpu());random.setstate(ck['rng']['python']);np.random.set_state(ck['rng']['numpy'])
             if ck['rng']['cuda'] is not None and device.type=='cuda':torch.cuda.set_rng_state_all([s.cpu() for s in ck['rng']['cuda']])
             if args.continue_from:
@@ -128,6 +149,8 @@ def main():
         (output/'config.json').write_text(json.dumps(config,indent=2)+'\n')
         if lineage and lineage.get('kind')=='fine_tuning_weights_only':
             (output/'fine_tuning.json').write_text(json.dumps(lineage,indent=2)+'\n')
+        if lineage and lineage.get('kind')=='runtime_retuning':
+            (output/'runtime_retuning.json').write_text(json.dumps(lineage,indent=2)+'\n')
         usage=dict(training_mode=MODE,dataset_fingerprint=catalog.fingerprint,signature=sig,
                    train_characters=len({train.key(i)[0] for i in indices}),train_strokes=len(indices),
                    train_keys=[train.key(i) for i in indices],val_keys=[val.key(i) for i in val_indices],
@@ -173,23 +196,30 @@ def main():
             if improved:shutil.copyfile(output/'last.pt',output/'best.pt')
         start=time.monotonic();model.train();order_epoch=None;order=None
         with (output/'metrics.jsonl').open('a') as log:
+            if cursor==0 and epoch>last_evaluated_epoch and epoch%config['eval_every_epochs']==0:
+                validate(log)
             while epoch<config['epochs'] and not stopper.should_stop and (not config['max_steps'] or step<config['max_steps']):
                 train.render_epoch = epoch
                 if order_epoch!=epoch:
                     order=torch.randperm(len(indices),generator=torch.Generator().manual_seed(config['seed']+epoch)).tolist()
                     order_epoch=epoch
+                    loader=training_loader(train,order,indices,cursor,dict(config,microbatch_size=microbatch))
+                    loader_iterator=iter(loader)
                 batch_indices=order[cursor:cursor+config['batch_size']]
+                update_started=time.monotonic()
+                data_wait_seconds=0.
                 optimizer.zero_grad(set_to_none=True)
                 terms = {}
                 for offset in range(0, len(batch_indices), microbatch):
-                    part = batch_indices[offset:offset + microbatch]
-                    samples = [train[indices[i]] for i in part]
-                    batch = to_device(collate_single_strokes(samples), device)
+                    data_started=time.monotonic()
+                    cpu_batch=next(loader_iterator)
+                    data_wait_seconds+=time.monotonic()-data_started
+                    batch = batch_to_device(cpu_batch,device,config.get('pin_memory',False))
                     predictions = model(batch['images'], batch['history'], batch['active'])
                     loss, chunk_terms = single_stroke_loss(predictions, batch, config['width_weight'], config['valid_weight'])
                     if not torch.isfinite(loss):
                         raise ValueError('nonfinite loss')
-                    fraction = len(part) / len(batch_indices)
+                    fraction = len(batch['images']) / len(batch_indices)
                     (loss * fraction).backward()
                     for key, value in chunk_terms.items():
                         terms[key] = terms.get(key, 0.) + value.detach() * fraction
@@ -201,8 +231,13 @@ def main():
                 row=dict(kind='train',step=step,epoch=epoch,cursor=cursor,grad_norm=float(norm),
                          **{k:float(v.detach()) for k,v in terms.items()},
                          peak_cuda_allocated_mb=torch.cuda.max_memory_allocated(device)/1024**2 if device.type=='cuda' else 0.)
+                elapsed=time.monotonic()-update_started
+                row.update(update_seconds=elapsed,data_wait_seconds=data_wait_seconds,
+                           strokes_per_second=len(batch_indices)/max(elapsed,1e-9))
                 log.write(json.dumps(row)+'\n');log.flush();print(json.dumps(row),flush=True)
-                if cursor==0 and epoch%config['eval_every_epochs']==0:validate(log)
+                if cursor==0 and epoch%config['eval_every_epochs']==0:
+                    save()
+                    validate(log)
                 elif step%config['checkpoint_every']==0 or cursor==0:save()
             # A step limit does not trigger an extra, partial-epoch validation.
             save()
