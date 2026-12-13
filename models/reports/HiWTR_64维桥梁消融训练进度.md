@@ -1,6 +1,6 @@
 # HiWTR 64维桥梁消融训练进度
 
-更新时间：2026-12-13 14:00:01 CST（北京时间）。
+更新时间：2026-12-13 14:31:01 CST（北京时间）。
 
 每两小时更新并上传；只发布本进度文档，不上传权重、原数据或凭证。
 
@@ -9,6 +9,8 @@
 四组共用冻结S，从同一迁移P独立初始化；种子42/43/44。选优为每轮val1000的ImageCharIoU。
 
 训练数组：4739；最多并行2张GPU；自动汇总：4741。
+
+seed44 A 在第2轮验证遇到 CUDA 错误，续训作业 4755_8 从第1轮检查点恢复。汇总等待两个数组。
 
 ## 当前配置
 
@@ -22,18 +24,18 @@ microbatch改变会影响BatchNorm统计，本次使用新协议和独立输出�
 
 | 种子 | 组别 | 状态 | 阶段 | 当前epoch/上限 | 已提交epoch | 更新步/总步 | 最近loss | 验证字数 |
 |---|---|---|---|---|---:|---|---:|---|
-| 42 | none | 完成 | validation | 20/20 | 20 | 1580/1580 | — | 1000/1000 |
-| 42 | token_spatial | 完成 | validation | 20/20 | 20 | 1580/1580 | — | 1000/1000 |
-| 42 | token | 完成 | validation | 20/20 | 20 | 1580/1580 | — | 1000/1000 |
-| 42 | spatial_only | 完成 | validation | 20/20 | 20 | 1580/1580 | — | 1000/1000 |
-| 43 | none | 完成 | validation | 20/20 | 20 | 1580/1580 | — | 1000/1000 |
-| 43 | token_spatial | 完成 | validation | 20/20 | 20 | 1580/1580 | — | 1000/1000 |
-| 43 | token | 完成 | validation | 20/20 | 20 | 1580/1580 | — | 1000/1000 |
-| 43 | spatial_only | 完成 | validation | 20/20 | 20 | 1580/1580 | — | 1000/1000 |
-| 44 | none | 作业不在队列，检查日志 | validation | 2/20 | 1 | 158/1580 | — | 120/1000 |
-| 44 | token_spatial | 等待排队 | — | 0/20 | 0 | 0/1580 | — | — |
-| 44 | token | 等待排队 | — | 0/20 | 0 | 0/1580 | — | — |
-| 44 | spatial_only | 等待排队 | — | 0/20 | 0 | 0/1580 | — | — |
+| 42 | none | 完成 | 完成 | 20/20 | 20 | 1580/1580 | 0.004697 | — |
+| 42 | token_spatial | 完成 | 完成 | 20/20 | 20 | 1580/1580 | 0.004694 | — |
+| 42 | token | 完成 | 完成 | 20/20 | 20 | 1580/1580 | 0.004693 | — |
+| 42 | spatial_only | 完成 | 完成 | 20/20 | 20 | 1580/1580 | 0.004694 | — |
+| 43 | none | 完成 | 完成 | 20/20 | 20 | 1580/1580 | 0.004698 | — |
+| 43 | token_spatial | 完成 | 完成 | 20/20 | 20 | 1580/1580 | 0.004695 | — |
+| 43 | token | 完成 | 完成 | 20/20 | 20 | 1580/1580 | 0.004694 | — |
+| 43 | spatial_only | 完成 | 完成 | 20/20 | 20 | 1580/1580 | 0.004695 | — |
+| 44 | none | PENDING (ReqNodeNotAvail, May be reserved for other job) | 等待调度 | 1/20 | 1 | 79/1580 | — | — |
+| 44 | token_spatial | PENDING (Resources) | 等待调度 | 0/20 | 0 | 0/1580 | — | — |
+| 44 | token | PENDING (Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions) | 等待调度 | 0/20 | 0 | 0/1580 | — | — |
+| 44 | spatial_only | PENDING (Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions) | 等待调度 | 0/20 | 0 | 0/1580 | — | — |
 
 ## 已完成轮次的最佳验证结果
 
@@ -62,9 +64,7 @@ microbatch改变会影响BatchNorm统计，本次使用新协议和独立输出�
 - 测速 8字/64笔：30.60字/秒；400点压力峰值 5.05 GiB。
 - 测速 16字/128笔：31.95字/秒；400点压力峰值 9.74 GiB。
 
-4739_8: Traceback (most recent call last):
-4739_8: torch.AcceleratorError: CUDA error: unspecified launch failure
-4739_8: srun: error: server1: task 0: Exited with exit code 1
+当前日志尾部未发现异常关键字。
 
 E0/E1/E2正式test未执行；E1/E2仍需要独立核验test参考和规则冻结。
 
@@ -74,7 +74,7 @@ E0/E1/E2正式test未执行；E1/E2仍需要独立核验test参考和规则冻�
 
 | 北京时间 | 完成组数 | 运行组数 | 异常条数 |
 |---|---:|---:|---:|
-| 2026-12-13 14:00:01 CST | 8 | 0 | 3 |
+| 2026-12-13 14:31:01 CST | 8 | 0 | 0 |
 | 2026-12-13 12:00:01 CST | 8 | 0 | 3 |
 | 2026-12-13 10:00:01 CST | 8 | 0 | 3 |
 | 2026-12-13 08:00:01 CST | 8 | 0 | 3 |
