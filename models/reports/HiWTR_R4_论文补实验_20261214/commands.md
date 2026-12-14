@@ -36,3 +36,4 @@ gpu=(sbatch --comment=user_name=lkh --gres=gpu:1 --cpus-per-task=4 --mem=40G --t
 P5 两份人工标注与仲裁完成后运行 blind.py A.json B.json adjudicated.json。不可将空表当作已完成。P1 获得合格新来源后，用 independent.py freeze 新目录 incoming.csv 冻结，Slurm GPU 中用 independent.py infer 新目录。另由 CalliRewrite 目录提交 scripts/infer_sampled.slurm 绝对新目录 test 1，再用 independent.py score 新目录。新来源代码目前未经过真实独立数据验收。
 
 P2/P3 报告、对照表和论文图均基于旧子集，同一图重复入选五清单只在 repeats.csv 与 five_mean_sd.csv 体现。原双域历史表对齐误差按笔数加权，本轮不采用该权重；对齐含起点，不从轨迹中截掉首点。T/A 的首点来自预测，P3 两个固定宽度基线仅保留首点 XY。
+完整或阶段性训练汇总：在根目录用 StrokeExtraction 解释器执行 models/scripts/paper64/train_report.py。脚本只读取已完成的验证 CSV；未运行的模型留空。
