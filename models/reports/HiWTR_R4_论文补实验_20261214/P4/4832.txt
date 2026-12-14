@@ -1,0 +1,265 @@
+gpu NVIDIA GeForce RTX 5090 2.12.1+cu130 13.0
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+17_10_T stroke 64 5.087546348571777 16.2
+17_10_T stroke 128 5.540118217468262 35.83
+17_10_T stroke 192 6.435330390930176 52.66
+17_10_T stroke 256 5.035616874694824 69.74
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_10_T point 64 0.027237053960561752 17.84
+17_10_T point 128 0.020375223830342293 37.26
+17_10_T point 192 0.025300361216068268 51.45
+17_10_T point 256 0.020592182874679565 64.67
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_10_T 128 validation 32 0.682054808995349
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_10_T 256 validation 32 0.7053063159665911
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+17_10_B stroke 64 18.810609817504883 13.11
+17_10_B stroke 128 16.155115127563477 29.84
+17_10_B stroke 192 16.582836151123047 45.41
+17_10_B stroke 256 16.495763778686523 59.97
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_10_B point 64 0.0978432297706604 12.52
+17_10_B point 128 0.09176693111658096 24.03
+17_10_B point 192 0.07853072881698608 35.6
+17_10_B point 256 0.06822952628135681 46.17
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_10_B 128 validation 32 0.1801170088100469
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_10_B 256 validation 32 0.2562698667709153
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+17_100_T stroke 64 7.276084899902344 13.51
+17_100_T stroke 128 5.898549556732178 29.73
+17_100_T stroke 192 5.50643253326416 44.6
+17_100_T stroke 256 4.715728759765625 59.67
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_100_T point 64 0.03229408711194992 19.73
+17_100_T point 128 0.028319377452135086 41.47
+17_100_T point 192 0.01827583648264408 61.46
+17_100_T point 256 0.02177821658551693 81.33
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_100_T 128 validation 32 0.6770833621611885
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_100_T 256 validation 32 0.6472788651718627
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+17_100_B stroke 64 19.38003921508789 13.73
+17_100_B stroke 128 17.004253387451172 29.66
+17_100_B stroke 192 16.214481353759766 44.85
+17_100_B stroke 256 16.54947280883789 59.89
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_100_B point 64 0.09741559624671936 11.3
+17_100_B point 128 0.09926661849021912 23.73
+17_100_B point 192 0.06543362140655518 34.68
+17_100_B point 256 0.07258309423923492 45.07
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_100_B 128 validation 32 0.19160175551716474
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_100_B 256 validation 32 0.32009407473365875
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+17_1_T stroke 64 6.14586877822876 13.1
+17_1_T stroke 128 5.46223258972168 30.71
+17_1_T stroke 192 4.92149019241333 47.32
+17_1_T stroke 256 3.0221476554870605 64.67
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_1_T point 64 0.028895657509565353 11.09
+17_1_T point 128 0.02321610599756241 22.84
+17_1_T point 192 0.01768704690039158 33.67
+17_1_T point 256 0.022907160222530365 44.95
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_1_T 128 validation 32 0.6729149075805348
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_1_T 256 validation 32 0.71063294444217
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+17_1_B stroke 64 18.362911224365234 13.02
+17_1_B stroke 128 16.671356201171875 31.51
+17_1_B stroke 192 16.296676635742188 48.38
+17_1_B stroke 256 15.37134838104248 64.06
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_1_B point 64 0.09889256209135056 11.68
+17_1_B point 128 0.08514150977134705 24.95
+17_1_B point 192 0.07206295430660248 36.92
+17_1_B point 256 0.07925133407115936 47.26
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_1_B 128 validation 32 0.17606578624375718
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_1_B 256 validation 32 0.3032651455811003
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+17_5_T stroke 64 6.93120002746582 13.41
+17_5_T stroke 128 3.5211753845214844 28.81
+17_5_T stroke 192 3.6063756942749023 43.79
+17_5_T stroke 256 5.880840301513672 59.11
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_5_T point 64 0.02762632630765438 13.52
+17_5_T point 128 0.026689965277910233 25.09
+17_5_T point 192 0.019260376691818237 36.07
+17_5_T point 256 0.019629810005426407 46.26
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_5_T 128 validation 32 0.6427826919422864
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_5_T 256 validation 32 0.6970936476474658
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+17_5_B stroke 64 17.92325210571289 13.83
+17_5_B stroke 128 16.73569679260254 29.77
+17_5_B stroke 192 15.33028793334961 44.95
+17_5_B stroke 256 15.856216430664062 59.87
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_5_B point 64 0.11894547939300537 11.18
+17_5_B point 128 0.08616739511489868 22.07
+17_5_B point 192 0.06702335923910141 32.62
+17_5_B point 256 0.07566088438034058 43.49
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_5_B 128 validation 32 0.25508676649232853
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_5_B 256 validation 32 0.35918174569355577
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+17_25_T stroke 64 6.032498836517334 12.81
+17_25_T stroke 128 6.459765434265137 29.23
+17_25_T stroke 192 4.181009292602539 44.25
+17_25_T stroke 256 4.798252105712891 59.92
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_25_T point 64 0.03293945640325546 16.65
+17_25_T point 128 0.023861851543188095 31.7
+17_25_T point 192 0.017890308052301407 46.32
+17_25_T point 256 0.0192792359739542 60.38
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_25_T 128 validation 32 0.6523274263295902
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_25_T 256 validation 32 0.7306688122863338
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+17_25_B stroke 64 18.77080535888672 12.82
+17_25_B stroke 128 16.255233764648438 29.38
+17_25_B stroke 192 14.876279830932617 44.98
+17_25_B stroke 256 15.46436595916748 60.93
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_25_B point 64 0.09644649177789688 11.55
+17_25_B point 128 0.08936844021081924 22.54
+17_25_B point 192 0.07170102000236511 33.41
+17_25_B point 256 0.06843291223049164 46.11
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_25_B 128 validation 32 0.19310797416107667
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_25_B 256 validation 32 0.31629651034093087
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+17_50_T stroke 64 6.623006343841553 12.78
+17_50_T stroke 128 4.827462673187256 30.73
+17_50_T stroke 192 5.6869964599609375 46.04
+17_50_T stroke 256 6.0375895500183105 61.58
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_50_T point 64 0.04514322429895401 14.92
+17_50_T point 128 0.02523188479244709 30.42
+17_50_T point 192 0.02360006980597973 46.11
+17_50_T point 256 0.016972580924630165 61.07
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_50_T 128 validation 32 0.6561591869606286
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_50_T 256 validation 32 0.6601314931053852
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+17_50_B stroke 64 18.412338256835938 13.36
+17_50_B stroke 128 17.208141326904297 29.77
+17_50_B stroke 192 16.98018455505371 45.62
+17_50_B stroke 256 15.892765045166016 62.24
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_50_B point 64 0.0939909815788269 10.99
+17_50_B point 128 0.08362022042274475 23.97
+17_50_B point 192 0.0773644745349884 35.64
+17_50_B point 256 0.07150588929653168 46.98
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_50_B 128 validation 32 0.2544330651492783
+CHTR/models/networks/ordered_stroke.py:59: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+CHTR/models/networks/single_stroke.py:36: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+17_50_B 256 validation 32 0.3271922018409805
