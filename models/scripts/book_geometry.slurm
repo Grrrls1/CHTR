@@ -13,5 +13,9 @@ export PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES="" MPLCONFIGDIR="$out/mpl"
 py=third_party/StrokeExtraction/.venv/bin/python
 date -Is
 "$py" -m unittest models.tests.test_book_geometry
-"$py" -u models/scripts/evaluate_book_geometry.py "$out" "${2:-val}"
+if [[ ${2:-val} == sensitivity ]]; then
+    "$py" -u models/scripts/book_geometry_sensitivity.py "$out"
+else
+    "$py" -u models/scripts/evaluate_book_geometry.py "$out" "${2:-val}"
+fi
 date -Is
