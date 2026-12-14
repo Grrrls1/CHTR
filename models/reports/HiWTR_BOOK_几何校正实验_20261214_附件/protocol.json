@@ -1,0 +1,51 @@
+{
+  "source": "abd3bf6d06eb43973bf87c659a78e89280a17e746d237cbce83c78cd7dda0416",
+  "script": "bcba06a4ded4ac0be432aaecea5c8f4855f59d734029d471bbe26cf9fa33d464",
+  "groups": {
+    "A": [
+      0,
+      0
+    ],
+    "B": [
+      0,
+      0.25
+    ],
+    "C": [
+      2,
+      0
+    ],
+    "D": [
+      2,
+      0.25
+    ]
+  },
+  "runtime": {
+    "python": "3.10.19",
+    "torch": "2.12.1+cu130",
+    "numpy": "1.23.5",
+    "scipy": "1.9.3",
+    "opencv": "3.4.18"
+  },
+  "val_sha256": "4b416c793f1102bd33f5b97a2a3a3dcc458e81c0a935f57fcebb402d71345d89",
+  "test_sha256": {
+    "20261120": "f59a1d300741500aca3265dec683efb0015bea284e7f50eda7cdd286b61a1832",
+    "20261121": "a8c633d236a70c7a00766458afa7893bc7614180ae8ed0a7fb6feb837fb3c25f",
+    "20261122": "8642ab9ea71b13335592e3e5f82bdca97798edcabcb7c7e9549c0f2bdecedf15",
+    "20261123": "16179fd966e32b3420f0e5e98628650e0f1703a322669069fb425bd21681cef0",
+    "20261124": "1dec0fd763f14a037776a839865fb72604a21123de48ab98678ad99a42b34123"
+  },
+  "split_sha256": "337d969a0a44da80e3aca8c52f0fa6b1fc0f6f5fbdc0a005e2877e1fe02925f8",
+  "weights": {
+    "stroke": "e8b4a60fcd40411b0c2455eba472187254a27a0c3c9dfec757fdf8e9353ee0ed",
+    "point": "a95ae7b889a46f185f3de795be87059e8352665ef4ddfd8315776529592633d7"
+  },
+  "gate": "Image>0 AIoU>0 Ord>=-0.002 LDTW<=+1%; maximize AIoU then Image",
+  "step_px": 0.5,
+  "radius_px": 32,
+  "width_gate": [
+    0.5,
+    1.5
+  ],
+  "bootstrap": 2000,
+  "seed": 20261214
+}
