@@ -1,0 +1,40 @@
+{
+  "manifest": "928f386ce6dee22bc6b01a727094973360490473a24ca1d5db68b073980eba44",
+  "slurm": 4825,
+  "machine": "amax",
+  "cpu": "Intel Xeon Platinum 8468",
+  "GPU": "RTX 5090",
+  "driver": "580.142",
+  "torch": "2.12.1+cu130",
+  "torch_precision": "FP32 TF32 disabled",
+  "tf": "2.10.0",
+  "tf_precision": "FP32 native TF32 as logged",
+  "batch": 1,
+  "point_batch": 16,
+  "concurrency": 1,
+  "threads": 1,
+  "warmup": 10,
+  "images": 100,
+  "rounds": 3,
+  "budgets": [
+    0,
+    1,
+    2,
+    5,
+    10,
+    20,
+    40
+  ],
+  "main": 20,
+  "seed": 20261214,
+  "bootstrap": 2000,
+  "framework_peak": "allocated MiB; process RSS cumulative",
+  "split": "BOOK val100",
+  "commit": "ee38203",
+  "source": {
+    "time.sh": "d94db4d61007ac221b1cdfaa4f12a511e1b33963251047cb7894a2f8b00f6b65",
+    "time_cr.py": "1562b40950784ab9ab6efceed6d6ed2f0eab14b138876d4d8a95ee4ce83da598",
+    "time_t.py": "41d55d4108afffd4f3e2fa0b208288ea51f61111c01ed6b659e18cda77bbc219",
+    "common.py": "8ab81aa43a0fa2f945bf6b88ce11c7f63c80f7bc025f930bbb844c4d7cee0401"
+  }
+}

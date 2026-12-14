@@ -67,7 +67,7 @@ def run():
     print(tab[['name',I,'total_mean','total_p95','native_iou_mean']].to_string())
     print('unstable initial hashes',df.initial_hashes.max())
     msg='# P6　独立前向与迭代预算\n\n同机 Slurm 4825，BOOK 验证集，10 个互斥预热字后 100 字各三轮。每档从原图重新推理，单并发，batch=1，T 点层每批最多 16 笔。T 在 GPU 做双阶段推理，CPU 精修和离散重绘。CR 使用官方预训练粗序列、按 ID 重新固定种子，原生前缀选择、重放与 1 px 弧长转换。CR 时间止于可用原生画布和 XYW，统一离散重绘的评分另算。T 与 CR 均从同一灰度 PNG 的读取开始，不含加载权重、参考评分或保存。\n\n'
-    msg+='|组|Image|AIoU|Ord|LDTW|均值秒|中位秒|P95 秒|\n|---|---:|---:|---:|---:|---:|---:|---:|\n'+md(tab,['name']+K+['total_mean','total_median','total_p95'])
+    msg+='|组|Image|AIoU|Ord|LDTW|XY MAE|W MAE|终点|均值秒|中位秒|P95 秒|\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n'+md(tab,['name']+K+['total_mean','total_median','total_p95'])
     msg+='\n\n![时间曲线](figure.png)\n\nsummary.csv 含分项计时、分配器显存峰值及进程 RSS 历史高水位（MiB），计时统计使用 300 次调用，质量先在同图三轮取均值再逐图等权。paired.csv 对 100 个 ID 进行 2,000 次配对 bootstrap，种子 20261214。T 通过 CUDA 同步划分阶段，CR 以同步 Session.run 结果返回为界，原生截断的整字状态未单独记录，留空。不同框架的显存统计不可直接等同。保持 20 步为主配置。\n'
     (A/'report.md').write_text(msg)
     c.write_json(A/'failures.json',[])

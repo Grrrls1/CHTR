@@ -1,0 +1,248 @@
+2026-12-14T21:54:47+08:00
+amax
+CPU(s):                               192
+On-line CPU(s) list:                  0-191
+Model name:                           Intel(R) Xeon(R) Platinum 8468
+Thread(s) per core:                   2
+NUMA node0 CPU(s):                    0-47,96-143
+NUMA node1 CPU(s):                    48-95,144-191
+name, driver_version
+NVIDIA GeForce RTX 5090, 580.142
+2026-12-14 21:54:47.939330: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-14 21:54:48.070955: I tensorflow/core/util/util.cc:169] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-14 21:54:48.108566: E tensorflow/stream_executor/cuda/cuda_blas.cc:2981] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-12-14 21:54:50.004724: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer.so.7'; dlerror: libnvinfer.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: CalliRewrite/../.venvs/callirewrite-seq/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/cublas/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/cuda_cupti/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/cudnn/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/cuda_runtime/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/cuda_nvrtc/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/cusolver/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/cufft/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/curand/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/cusparse/lib
+2026-12-14 21:54:50.004849: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer_plugin.so.7'; dlerror: libnvinfer_plugin.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: CalliRewrite/../.venvs/callirewrite-seq/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/cublas/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/cuda_cupti/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/cudnn/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/cuda_runtime/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/cuda_nvrtc/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/cusolver/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/cufft/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/curand/lib:CalliRewrite/../.venvs/callirewrite-seq/lib/python3.8/site-packages/nvidia/cusparse/lib
+2026-12-14 21:54:50.004854: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Cannot dlopen some TensorRT libraries. If you would like to use Nvidia GPU with TensorRT, please make sure the missing libraries mentioned above are installed properly.
+CalliRewrite/seq_extract/outputs/snapshot/new_train_phase_2/model_config.json
+----------------------------------------------------------------------------------------------------
+model_mode: sample
+Model using gpu.
+  conv = tf.compat.v1.layers.conv2d(inputconv, output_dim, [filter_width, filter_height],
+WARNING:tensorflow:From CalliRewrite/seq_extract/subnet_tf_utils.py:77: calling RandomNormal.__init__ (from tensorflow.python.ops.init_ops) with dtype is deprecated and will be removed in a future version.
+Instructions for updating:
+Call initializer instance with the dtype argument instead of passing it to the constructor
+WARNING:tensorflow:From CalliRewrite/seq_extract/model_common_test.py:377: dynamic_rnn (from tensorflow.python.ops.rnn) is deprecated and will be removed in a future version.
+Instructions for updating:
+Please use `keras.layers.RNN(cell)`, which is equivalent to this API
+2026-12-14 21:54:54.988836: W tensorflow/core/common_runtime/gpu/gpu_device.cc:2027] TensorFlow was not built with CUDA kernel binaries compatible with compute capability 12.0. CUDA kernels will be jit-compiled from PTX, which could take 30 minutes or longer.
+  x = tf.compat.v1.layers.conv2d(inputs=x, filters=64, kernel_size=[3, 3], strides=1,
+  x = tf.compat.v1.layers.conv2d(inputs=x, filters=64, kernel_size=[3, 3], strides=1,
+  x = tf.compat.v1.layers.max_pooling2d(inputs=x, pool_size=[2, 2], strides=2)
+#1 (1, 128, 128, 64)
+  x = tf.compat.v1.layers.conv2d(inputs=x, filters=128, kernel_size=[3, 3], strides=1,
+  x = tf.compat.v1.layers.conv2d(inputs=x, filters=128, kernel_size=[3, 3], strides=1,
+  x = tf.compat.v1.layers.max_pooling2d(inputs=x, pool_size=[2, 2], strides=2)
+#2 (1, 64, 64, 128)
+  x = tf.compat.v1.layers.conv2d(inputs=x, filters=256, kernel_size=[3, 3], strides=1,
+  x = tf.compat.v1.layers.conv2d(inputs=x, filters=256, kernel_size=[3, 3], strides=1,
+  x = tf.compat.v1.layers.conv2d(inputs=x, filters=256, kernel_size=[3, 3], strides=1,
+  x = tf.compat.v1.layers.max_pooling2d(inputs=x, pool_size=[2, 2], strides=2)
+#3 (1, 32, 32, 256)
+  x = tf.compat.v1.layers.conv2d(inputs=x, filters=512, kernel_size=[3, 3], strides=1,
+  x = tf.compat.v1.layers.conv2d(inputs=x, filters=512, kernel_size=[3, 3], strides=1,
+  x = tf.compat.v1.layers.conv2d(inputs=x, filters=512, kernel_size=[3, 3], strides=1,
+  x = tf.compat.v1.layers.max_pooling2d(inputs=x, pool_size=[2, 2], strides=2)
+#4 (1, 16, 16, 512)
+  x = tf.compat.v1.layers.conv2d(inputs=x, filters=512, kernel_size=[3, 3], strides=1,
+  x = tf.compat.v1.layers.conv2d(inputs=x, filters=512, kernel_size=[3, 3], strides=1,
+  x = tf.compat.v1.layers.conv2d(inputs=x, filters=512, kernel_size=[3, 3], strides=1,
+  x = tf.compat.v1.layers.max_pooling2d(inputs=x, pool_size=[2, 2], strides=2)
+#5 (1, 8, 8, 512)
+TensorFlow 2.10.0 [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+2026-12-14 21:54:55.261462: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-14 21:54:55.269027: W tensorflow/core/common_runtime/gpu/gpu_device.cc:2027] TensorFlow was not built with CUDA kernel binaries compatible with compute capability 12.0. CUDA kernels will be jit-compiled from PTX, which could take 30 minutes or longer.
+2026-12-14 21:54:55.382335: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1616] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 30024 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 5090, pci bus id: 0000:b8:00.0, compute capability: 12.0
+2026-12-14 21:54:55.400717: I tensorflow/compiler/mlir/mlir_graph_optimization_pass.cc:354] MLIR V1 optimization pass is not enabled
+Loading model CalliRewrite/seq_extract/outputs/snapshot/new_train_phase_2/p2s-30000
+Loading model CalliRewrite/seq_extract/outputs/snapshot/pretrain_perceptual_model/iter_18.tfmodel
+2026-12-14 21:54:56.456013: W tensorflow/core/common_runtime/gpu/gpu_device.cc:2027] TensorFlow was not built with CUDA kernel binaries compatible with compute capability 12.0. CUDA kernels will be jit-compiled from PTX, which could take 30 minutes or longer.
+2026-12-14 21:54:56.458666: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1616] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 30024 MB memory:  -> device: 0, name: NVIDIA GeForce RTX 5090, pci bus id: 0000:b8:00.0, compute capability: 12.0
+2026-12-14 21:54:57.033728: I tensorflow/stream_executor/cuda/cuda_blas.cc:1614] TensorFloat-32 will be used for the matrix multiplication. This will only be logged once.
+2026-12-14 21:54:57.144977: I tensorflow/stream_executor/cuda/cuda_dnn.cc:384] Loaded cuDNN version 8906
+0_ccd_u06D35_48916 2.966586078007822
+0_ccd_u091CD_164315 1.4951921249885345
+1_ccd_u04E0B_19336 1.1714805160008837
+1_ccd_u05138_39338 1.730631298996741
+1_ccd_u05345_39617 1.25328958099999
+1_ccd_u054DF_117135 1.3047491179895587
+1_ccd_u056E0_33112 1.430971526002395
+1_ccd_u05949_145480 1.3618010630016215
+1_ccd_u05E72_104602 1.2556246450112667
+1_ccd_u062BF_88029 1.3905173069942975
+1_ccd_u064B7_160885 1.9850801979919197
+1_ccd_u06615_70451 1.382327211991651
+1_ccd_u068D2_118884 1.4486785530025372
+1_ccd_u06E6E_63025 1.4971329149993835
+1_ccd_u07688_81157 1.2996123500051908
+1_ccd_u07B6E_90991 1.4942898060107836
+1_ccd_u07FE0_157230 1.454610437998781
+1_ccd_u08109_163071 1.52199649400427
+1_ccd_u0865E_149056 1.7558136900042882
+1_ccd_u08BC4_83046 1.2228452139970614
+1_ccd_u08DE8_18200 1.8403759719949448
+1_ccd_u09640_109620 1.648616904989467
+2_ccd_u04E0B_19336 1.2081154269981198
+2_ccd_u05138_39338 1.729867825997644
+2_ccd_u05345_39617 1.2530640229961136
+2_ccd_u054DF_117135 1.3279742060112767
+2_ccd_u056E0_33112 1.4445139250019565
+2_ccd_u05949_145480 1.3650130749883829
+2_ccd_u05E72_104602 1.2511616849951679
+2_ccd_u062BF_88029 1.3935800939943874
+2_ccd_u064B7_160885 1.9895705489907414
+2_ccd_u06615_70451 1.3886204779992113
+2_ccd_u068D2_118884 1.4238893520087004
+2_ccd_u06E6E_63025 1.4718858449923573
+2_ccd_u07688_81157 1.3041147649928462
+2_ccd_u07B6E_90991 1.4514192990027368
+2_ccd_u07FE0_157230 1.4664797470031772
+2_ccd_u08109_163071 1.5208729949954432
+2_ccd_u0865E_149056 1.7650347110029543
+2_ccd_u08BC4_83046 1.2297480359993642
+2_ccd_u08DE8_18200 1.648171385997557
+2_ccd_u09640_109620 1.5186434780043783
+3_ccd_u04E0B_19336 1.190344536997145
+3_ccd_u05138_39338 1.7138325509877177
+3_ccd_u05345_39617 1.242219797000871
+3_ccd_u054DF_117135 1.3214148800034309
+3_ccd_u056E0_33112 1.4590310060011689
+3_ccd_u05949_145480 1.3559304030059138
+3_ccd_u05E72_104602 1.25627935299417
+3_ccd_u062BF_88029 1.4061507619917393
+3_ccd_u064B7_160885 1.9898408300068695
+3_ccd_u06615_70451 1.3762246559927007
+3_ccd_u068D2_118884 1.4492584079998778
+3_ccd_u06E6E_63025 1.4582654830010142
+3_ccd_u07688_81157 1.2868174309987808
+3_ccd_u07B6E_90991 1.4384311180037912
+3_ccd_u07FE0_157230 1.4533051649923436
+3_ccd_u08109_163071 1.5244078590039862
+3_ccd_u0865E_149056 1.7503852599911625
+3_ccd_u08BC4_83046 1.2267331150069367
+3_ccd_u08DE8_18200 1.6453496360045392
+3_ccd_u09640_109620 1.5335444359952817
+gpu NVIDIA GeForce RTX 5090 2.12.1+cu130 13.0
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+R4 CPU, torch threads 1
+0 0 ccd_u06D35_48916 20 2.7565
+1 0 ccd_u0699C_125599 20 1.6095
+2 0 ccd_u05524_46754 20 1.3977
+3 0 ccd_u06DEB_106301 20 1.4834
+4 0 ccd_u057F8_86464 20 1.6938
+5 0 ccd_u091CD_164315 20 1.6391
+6 0 ccd_u06811_118819 20 2.6373
+7 0 ccd_u07119_148093 20 1.3609
+8 0 ccd_u090B8_45086 20 1.2268
+9 0 ccd_u072D2_16124 20 1.9525
+10 1 ccd_u04E0B_19336 40 2.2563
+11 1 ccd_u04E0B_19336 0 0.7832
+20 1 ccd_u04E1C_76154 1 0.8536
+40 1 ccd_u050AC_85356 10 0.962
+60 1 ccd_u051B3_67351 0 0.8923
+80 1 ccd_u05345_39617 5 1.1996
+100 1 ccd_u053D6_123405 0 0.7748
+120 1 ccd_u054DF_117135 5 0.9601
+140 1 ccd_u05541_53440 40 2.6875
+160 1 ccd_u05729_33140 2 0.6368
+180 1 ccd_u05835_146742 20 1.5813
+200 1 ccd_u0598D_20540 1 1.3494
+220 1 ccd_u05E72_104602 10 1.0904
+240 1 ccd_u05FF8_47661 1 0.7454
+260 1 ccd_u062BF_88029 10 0.9921
+280 1 ccd_u06458_34399 0 1.0629
+300 1 ccd_u0653B_28073 5 0.7363
+320 1 ccd_u065A4_15044 40 1.2983
+340 1 ccd_u067D0_34723 2 0.6971
+360 1 ccd_u068D2_118884 20 1.5217
+380 1 ccd_u06C83_161487 2 0.6207
+400 1 ccd_u06E6E_63025 20 1.3283
+420 1 ccd_u07238_35540 1 0.7453
+440 1 ccd_u07729_23094 10 1.1918
+460 1 ccd_u07A14_120153 0 0.4872
+480 1 ccd_u07F1D_99968 5 2.1027
+500 1 ccd_u07FE0_157230 40 2.8807
+520 1 ccd_u0803F_162999 5 0.8339
+540 1 ccd_u08109_163071 40 1.8146
+560 1 ccd_u08305_148952 2 0.829
+580 1 ccd_u086AA_50889 20 1.7128
+600 1 ccd_u089D0_44502 1 0.8101
+620 1 ccd_u08C04_92624 10 2.2856
+640 1 ccd_u08DE8_18200 0 0.8209
+660 1 ccd_u0919B_58866 10 0.9353
+680 1 ccd_u09640_109620 0 0.6134
+700 1 ccd_u09699_31633 5 1.0264
+720 2 ccd_u04E1C_76154 0 0.7569
+740 2 ccd_u050AC_85356 5 0.8015
+760 2 ccd_u051B3_67351 40 1.7784
+780 2 ccd_u05345_39617 2 1.1028
+800 2 ccd_u053D6_123405 40 2.1826
+820 2 ccd_u054DF_117135 2 0.86
+840 2 ccd_u05541_53440 20 1.8819
+860 2 ccd_u05729_33140 1 0.6175
+880 2 ccd_u05835_146742 10 1.1704
+900 2 ccd_u0598D_20540 0 1.2406
+920 2 ccd_u05E72_104602 5 0.9404
+940 2 ccd_u05FF8_47661 0 0.65
+960 2 ccd_u062BF_88029 5 0.8629
+980 2 ccd_u06458_34399 40 2.5752
+1000 2 ccd_u0653B_28073 2 0.6709
+1020 2 ccd_u065A4_15044 20 0.9427
+1040 2 ccd_u067D0_34723 1 0.6725
+1060 2 ccd_u068D2_118884 10 1.1039
+1080 2 ccd_u06C83_161487 1 0.5904
+1100 2 ccd_u06E6E_63025 10 1.0019
+1120 2 ccd_u07238_35540 0 0.6827
+1140 2 ccd_u07729_23094 5 0.9752
+1160 2 ccd_u07A14_120153 40 1.6227
+1180 2 ccd_u07F1D_99968 2 1.9777
+1200 2 ccd_u07FE0_157230 20 1.9126
+1220 2 ccd_u0803F_162999 2 0.7505
+1240 2 ccd_u08109_163071 20 1.2726
+1260 2 ccd_u08305_148952 1 0.7943
+1280 2 ccd_u086AA_50889 10 1.3441
+1300 2 ccd_u089D0_44502 0 0.7322
+1320 2 ccd_u08C04_92624 5 2.0909
+1340 2 ccd_u08DE8_18200 40 2.0548
+1360 2 ccd_u0919B_58866 5 0.7807
+1380 2 ccd_u09640_109620 40 1.6701
+1400 2 ccd_u09699_31633 2 0.904
+1420 3 ccd_u04E1C_76154 40 2.1425
+1440 3 ccd_u050AC_85356 2 0.6826
+1460 3 ccd_u051B3_67351 20 1.349
+1480 3 ccd_u05345_39617 1 1.0814
+1500 3 ccd_u053D6_123405 20 1.5118
+1520 3 ccd_u054DF_117135 1 0.8322
+1540 3 ccd_u05541_53440 10 1.4895
+1560 3 ccd_u05729_33140 0 0.5648
+1580 3 ccd_u05835_146742 5 0.9695
+1600 3 ccd_u0598D_20540 40 2.809
+1620 3 ccd_u05E72_104602 2 0.8333
+1640 3 ccd_u05FF8_47661 40 2.0769
+1660 3 ccd_u062BF_88029 2 0.7817
+1680 3 ccd_u06458_34399 20 1.8582
+1700 3 ccd_u0653B_28073 1 0.652
+1720 3 ccd_u065A4_15044 10 0.769
+1740 3 ccd_u067D0_34723 0 0.6174
+1760 3 ccd_u068D2_118884 5 0.904
+1780 3 ccd_u06C83_161487 0 0.533
+1800 3 ccd_u06E6E_63025 5 0.843
+1820 3 ccd_u07238_35540 40 1.5467
+1840 3 ccd_u07729_23094 2 0.866
+1860 3 ccd_u07A14_120153 20 1.0847
+1880 3 ccd_u07F1D_99968 1 1.9408
+1900 3 ccd_u07FE0_157230 10 1.4104
+1920 3 ccd_u0803F_162999 1 0.7259
+1940 3 ccd_u08109_163071 10 0.9942
+1960 3 ccd_u08305_148952 0 0.7103
+1980 3 ccd_u086AA_50889 5 1.1541
+2000 3 ccd_u089D0_44502 40 1.8487
+2020 3 ccd_u08C04_92624 2 1.9565
+2040 3 ccd_u08DE8_18200 20 1.4772
+2060 3 ccd_u0919B_58866 2 0.6949
+2080 3 ccd_u09640_109620 20 1.1775
+2100 3 ccd_u09699_31633 1 0.8751
+2026-12-14T22:50:58+08:00

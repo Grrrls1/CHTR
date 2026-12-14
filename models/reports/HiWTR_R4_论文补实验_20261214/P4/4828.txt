@@ -1,0 +1,30 @@
+gpu NVIDIA GeForce RTX 5090 2.12.1+cu130 13.0
+manifest rows 18
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+restored stroke 2
+pilot_17_10_T stroke 2 15.2814302444458 3.63
+pilot_17_10_T stroke 4 12.747210502624512 7.2
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+restored point 2
+pilot_17_10_T point 2 0.08644717186689377 1.71
+pilot_17_10_T point 4 0.08348730951547623 3.19
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+pilot_17_10_T 2 validation 4 0.41375479341434296
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+pilot_17_10_T 4 validation 4 0.4032474544277891
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+restored stroke 2
+pilot_17_10_B stroke 2 25.227436065673828 1.94
+pilot_17_10_B stroke 4 22.06371307373047 8.47
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+restored point 2
+pilot_17_10_B point 2 0.24594281613826752 1.09
+pilot_17_10_B point 4 0.21715612709522247 3.14
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+pilot_17_10_B 2 validation 4 0.2549193131559025
+  self.encoder = nn.TransformerEncoder(layer, encoder_layers, norm=nn.LayerNorm(dim))
+  self.encoder = nn.TransformerEncoder(layer,encoder_layers,norm=nn.LayerNorm(dim))
+pilot_17_10_B 4 validation 4 0.23943438280250706
