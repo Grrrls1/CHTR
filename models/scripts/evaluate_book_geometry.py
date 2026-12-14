@@ -179,7 +179,7 @@ def run():
     protocol = dict(source=exp.identity, script=old.sha256_file(Path(__file__)), groups=GROUPS,
                     runtime=exp.cfg['runtime_versions'], val_sha256=domain['val_manifest_sha256'],
                     test_sha256=domain['test_manifest_sha256'], split_sha256=domain['split_sha256'],
-                    weights={k:w['sha256'] for k,w in exp.cfg['weights']['TRANSFER'].items()},
+                    weights={k:exp.cfg['weights']['TRANSFER'][k]['sha256'] for k in ('stroke','point')},
                     gate='Image>0 AIoU>0 Ord>=-0.002 LDTW<=+1%; maximize AIoU then Image',
                     step_px=.5, radius_px=32, width_gate=[.5,1.5], bootstrap=2000, seed=20261214)
     identity = c.digest(protocol)
