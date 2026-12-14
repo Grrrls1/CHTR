@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>BOOK 483 · 论文选图</title>
+<style>body{font:15px system-ui;color:#18364a;background:#f1f5f6;margin:2vw}h1{font-size:26px}button,input,select{font:inherit;padding:7px;border:1px solid #bacdd0;background:white;color:#00565e;border-radius:5px}input[type=number]{width:75px}nav{line-height:3.2}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}article{background:white;padding:12px;border-radius:8px;line-height:1.7}a{color:#135268;text-decoration:none}img{width:100%;object-fit:contain}small{display:block}button{cursor:pointer}strong{color:teal}</style>
+<h1>BOOK 483　/　论文选图</h1>原五清单 · 2026-12-14 · 缩略图为 T/R4　·　143 张为初筛候选，待人工核对。收藏后请导出 CSV 备份。
+<nav><input id="query" placeholder="汉字或 ID"> <select id="scope"><option value="">全部样本</option><option value="1">初筛候选</option><option value="2">已收藏</option></select>
+<select id="match"><option value="">笔数不限</option><option value="y">T 笔数一致</option><option value="n">T 笔数不一致</option></select>
+<span id="filters"></span> <button id="clear">清空筛选</button> <button id="save">导出 selected_ids.csv</button> <b id="count"></b></nav>
+<main id="grid"></main>
+<script>
+const items=__ITEMS__,el=id=>document.getElementById(id),key='book483-v1',fields={ref_count:'参考笔数',T_R4_iou:'IoU',T_R4_ord:'OrdIoU',T_R4_ldtw:'LDTW',T_gain:'增益'};
+let fav=new Set;try{fav=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
+el('filters').innerHTML=Object.entries(fields).map(([k,v])=>v+' <input type="number" step="any" placeholder="最小" id="'+k+'min"> <input type="number" step="any" placeholder="最大" id="'+k+'max"> ').join('');
+function star(id){if(fav.has(id))fav.delete(id);else fav.add(id);try{localStorage.setItem(key,JSON.stringify([...fav]))}catch{}render()}
+function render(){const list=items.filter(r=>(r.char+r.sample_id).toLowerCase().includes(el('query').value.trim().toLowerCase())&&(!el('scope').value||(el('scope').value=='1'?+r.shortlist:fav.has(r.sample_id)))&&(!el('match').value||((r.T_count==r.ref_count)==(el('match').value=='y')))&&Object.keys(fields).every(k=>(!el(k+'min').value||+r[k]>=+el(k+'min').value)&&(!el(k+'max').value||+r[k]<=+el(k+'max').value)));
+el('count').textContent=list.length+' 张 · 收藏 '+fav.size;
+el('grid').innerHTML=list.map(r=>'<article><button style="float:right" onclick="star(\''+r.sample_id+'\')">'+(fav.has(r.sample_id)?'★':'☆')+'</button><a target="_blank" href="'+r.sample_id+'/index.html"><b>'+r.char+'　'+r.ref_count+' 笔</b><small>'+r.sample_id+'</small><img loading="lazy" height="138" src="'+r.sample_id+'/thumb.png"><strong>IoU '+(+r.T_R4_iou).toFixed(4)+'　Δ '+(+r.T_gain).toFixed(4)+'</strong><small>Ord '+(+r.T_R4_ord).toFixed(4)+'　LDTW '+(+r.T_R4_ldtw).toFixed(2)+'</small></a></article>').join('')}
+document.querySelectorAll('input,select').forEach(x=>x.oninput=render);el('clear').onclick=()=>{document.querySelectorAll('input,select').forEach(x=>x.value='');render()};
+el('save').onclick=()=>{let a=document.createElement('a');a.download='selected_ids.csv';a.href=URL.createObjectURL(new Blob(['\ufeffsample_id,char\r\n'+items.filter(x=>fav.has(x.sample_id)).map(x=>x.sample_id+','+x.char).join('\r\n')],{type:'text/csv'}));a.click()};render()
+</script>

@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>BOOK · __SID__</title>
+<style>body{font:16px system-ui;color:#18364a;background:#eff3f6;margin:2%}img{width:100%}a,button,select{font:inherit;color:#005664;background:white;padding:7px;border:1px solid #b8d2d4;border-radius:5px}canvas{background:white;width:min(38vw,510px)}table{border-collapse:collapse;white-space:nowrap}td,th{padding:6px;border-bottom:1px solid #b9cbd5}main{display:flex;gap:18px;flex-wrap:wrap}#box{overflow:auto;max-height:510px}nav{line-height:3}</style>
+<nav><a href="../index.html">图册</a> <a href="../__PREV__/index.html">上一张</a> <a href="../__NEXT__/index.html">下一张</a>　<b>__CHAR__ · __SID__</b>　<a href="sheet.png">原尺寸对照</a></nav>
+<img src="sheet.png" alt="校正前后及误差">
+<p>逐笔检查　<select id="kind"></select> <select id="stroke"></select> <button id="play">播放</button> <button id="reset">复位</button> <label><input type="checkbox" id="mask" checked>底层掩码</label>　按采样点推进，非真实速度。圆圈起点，叉号终点。蓝色漏墨，橙色多墨。</p>
+<main><canvas width="768" height="768" id="cv"></canvas><section><div id="box"></div><p id="read"></p><input id="slider" type="range" min="0" value="0" style="width:90%"></section></main>
+<script>
+const data=__DATA__, masks=__MASKS__,ctx=cv.getContext('2d'), el=id=>document.getElementById(id),kind=el('kind'),stroke=el('stroke'),slider=el('slider'),mask=el('mask');
+let timer,imgs=[],pts=[],paths=[],pal=['#086e91','#c75222','#7751aa','#00865e','#b83776','#827017','#2354ba','#a23838','#018a97','#583b6f','#426b21','#bd5800'];
+function dot(x,y,r,fill){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=fill;ctx.fill();ctx.stroke()}
+function line(x,y,u,v){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()}
+function draw(){
+ctx.setTransform(3,0,0,3,0,0);ctx.clearRect(0,0,256,256);let left=+slider.value;
+for(let [i,p] of paths){if(mask.checked&&imgs[i].naturalWidth){ctx.globalAlpha=.2;ctx.drawImage(imgs[i],0,0);ctx.globalAlpha=1}}
+for(let [i,p] of paths){let a=p.slice(0,left);left-=a.length;if(!a.length)continue;ctx.strokeStyle=pal[i%12];ctx.lineWidth=1;let [x,y]=a[0];for(let j=1;j<a.length;j++){line(x,y,a[j][0],a[j][1]);[x,y]=a[j]}
+if(a.length==p.length){line(x-3,y-3,x+3,y+3);line(x-3,y+3,x+3,y-3)}
+let k=Math.floor(a.length*.55);if(k>0){let [q,w]=a[k],[u,v]=a[Math.max(k-3,0)],t=Math.atan2(w-v,q-u);for(let s of [-.48,.48])line(q,w,q-7*Math.cos(t+s),w-7*Math.sin(t+s))}
+[x,y]=a[0];dot(x,y,2.5,'white');ctx.font='bold 8px sans-serif';ctx.fillStyle=ctx.strokeStyle;ctx.fillText(i+1,x+3,y-2)}
+let t=pts[slider.value-1];el('read').textContent=t?'第 '+t[0]+' 笔 / 点 '+t[1]+'　XYW '+fmt(t[2]):'待播放'}
+function fmt(p){return p.map(x=>x.toFixed(2)).join(', ')}
+function choose(){clearInterval(timer);paths=data[kind.value].map((p,i)=>[i,p]).filter(([i])=>stroke.value=='all'||i==+stroke.value);pts=paths.flatMap(([i,p])=>p.map((q,j)=>[i+1,j+1,q]));slider.max=slider.value=String(pts.length);slider.value=pts.length;
+el('box').innerHTML='<table><tr><th>笔序</th><th>点数</th><th>起点 XYW</th><th>终点 XYW</th><th>直径范围</th></tr>'+paths.map(([i,p])=>{let w=p.map(q=>q[2]);return '<tr><td>'+(i+1)+'</td><td>'+p.length+'</td><td>'+fmt(p[0])+'</td><td>'+fmt(p.at(-1))+'</td><td>'+fmt([Math.min(...w),Math.max(...w)])+'</td></tr>'}).join('')+'</table>';draw()}
+function change(){stroke.innerHTML='<option value="all">全部</option>'+data[kind.value].map((p,i)=>'<option value="'+i+'">第 '+(i+1)+' 笔</option>').join('');imgs=masks[kind.value.split('/')[0]].map(s=>{let im=new Image;im.onload=draw;im.src='data:image/png;base64,'+s;return im});choose()}
+kind.innerHTML=Object.keys(data).map(k=>'<option>'+k+'</option>').join('');kind.value='T/R4';kind.onchange=change;stroke.onchange=choose;mask.onchange=draw;slider.oninput=draw;el('reset').onclick=choose;el('play').onclick=()=>{clearInterval(timer);slider.value=0;timer=setInterval(()=>{slider.value=+slider.value+1;draw();if(+slider.value>=pts.length)clearInterval(timer)},16)};change()
+</script>
