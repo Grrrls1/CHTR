@@ -1,0 +1,73 @@
+{
+  "type": "object",
+  "required": [
+    "annotator",
+    "samples"
+  ],
+  "properties": {
+    "annotator": {
+      "type": "string"
+    },
+    "samples": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "status",
+          "strokes"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "pending",
+              "complete",
+              "uncertain"
+            ]
+          },
+          "strokes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "polygon",
+                "start",
+                "end",
+                "uncertain"
+              ],
+              "properties": {
+                "polygon": {
+                  "type": "array",
+                  "minItems": 3,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                },
+                "start": {
+                  "$ref": "#/$defs/point"
+                },
+                "end": {
+                  "$ref": "#/$defs/point"
+                },
+                "uncertain": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 255
+      }
+    }
+  }
+}

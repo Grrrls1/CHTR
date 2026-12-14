@@ -1,0 +1,7 @@
+verified CR weights
+Traceback (most recent call last):
+  File "models/scripts/paper64/prepare.py", line 66, in <module>
+    if __name__=='__main__':run()
+  File "models/scripts/paper64/prepare.py", line 22, in run
+    hist[sid]=(x['image_sha256'],x.get('original_image_sha256'),x.get('original_image_path'),x['character'],x.get('stroke_count'),x['schema'])
+KeyError: 'image_sha256'

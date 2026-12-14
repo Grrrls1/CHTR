@@ -1,0 +1,82 @@
+{
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "fractions": [
+    1,
+    5,
+    10,
+    25,
+    50,
+    100
+  ],
+  "split": "337d969a0a44da80e3aca8c52f0fa6b1fc0f6f5fbdc0a005e2877e1fe02925f8",
+  "val": [
+    "ccd_u06587_41465",
+    "ccd_u050AC_85356",
+    "ccd_u062F1_124953",
+    "ccd_u05351_153450",
+    "ccd_u07FB2_50331",
+    "ccd_u04E1C_76154",
+    "ccd_u08170_43874",
+    "ccd_u060B8_78806",
+    "ccd_u06615_70451",
+    "ccd_u0780C_49789",
+    "ccd_u0681D_161205",
+    "ccd_u0540B_159371",
+    "ccd_u065A4_15044",
+    "ccd_u07B6E_90991",
+    "ccd_u064B7_160885",
+    "ccd_u072C1_161964",
+    "ccd_u08C8C_37646",
+    "ccd_u091CE_109373",
+    "ccd_u054DF_117135",
+    "ccd_u05783_77612",
+    "ccd_u05F58_40824",
+    "ccd_u0865E_149056",
+    "ccd_u09640_109620",
+    "ccd_u07199_119516",
+    "ccd_u053D6_123405",
+    "ccd_u05783_153964",
+    "ccd_u08401_91942",
+    "ccd_u06069_104882",
+    "ccd_u05FF8_47661",
+    "ccd_u09699_31633",
+    "ccd_u08E23_37794",
+    "ccd_u05261_60273"
+  ],
+  "d": 64,
+  "caps": [
+    64,
+    400
+  ],
+  "batch": [
+    8,
+    32
+  ],
+  "learning_rates": [
+    0.0001,
+    0.0003
+  ],
+  "augment": false,
+  "optimizer": "AdamW",
+  "schedule": "constant",
+  "clip": 1,
+  "init": [
+    "c4402823a5eeade177bbad478b24c97555f15934b1deb1d15324d6b99d8fc721",
+    "e0cd0b92536b4213073f1886f9553534244bba0d7e83be14d3baad34bbae7043"
+  ],
+  "source_updates": [
+    151632,
+    1120224
+  ],
+  "script": "a4e792da847b1b2df47a4d8165804f1c86d90d243a322f5e6d4a3f3831bf415c",
+  "steps": 256,
+  "frequency": 128,
+  "selection": "fixed final step",
+  "scope": "short fixed compute, BOOK val32 only",
+  "pilot": "4-step paired pilot verified checkpoint restart, 64-stroke saturation in B motivates longer matched horizon",
+  "seed_bootstrap": 20261214
+}

@@ -1,0 +1,13 @@
+group,band,phase,n
+1-6,high,main,15
+1-6,high,pilot,2
+1-6,low,main,15
+1-6,low,pilot,2
+13+,high,main,15
+13+,high,pilot,2
+13+,low,main,15
+13+,low,pilot,2
+7-12,high,main,15
+7-12,high,pilot,1
+7-12,low,main,15
+7-12,low,pilot,1

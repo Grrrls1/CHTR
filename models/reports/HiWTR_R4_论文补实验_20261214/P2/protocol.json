@@ -1,0 +1,15 @@
+{
+  "version": "5da8c2d",
+  "script": "12c9f236d714e5ca1e8c96cf04f6be8a61cda002870a9ce1f2df04b2e22ec079",
+  "task": "P2",
+  "weights": {
+    "stroke": "e8b4a60fcd40411b0c2455eba472187254a27a0c3c9dfec757fdf8e9353ee0ed",
+    "point": "a95ae7b889a46f185f3de795be87059e8352665ef4ddfd8315776529592633d7"
+  },
+  "split": "val100 regression + old BOOK483 exploratory",
+  "seed": 20261214,
+  "bootstrap": 2000,
+  "source": "abd3bf6d06eb43973bf87c659a78e89280a17e746d237cbce83c78cd7dda0416",
+  "ids_hash": "99b4473b104f50334b255e55eeedde11cca84b879584e1fa27d5393183251c11",
+  "steps": 20
+}

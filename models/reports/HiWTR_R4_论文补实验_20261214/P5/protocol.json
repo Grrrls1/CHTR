@@ -1,0 +1,11 @@
+{
+  "status": "WAITING_HUMAN",
+  "seed": 20261214,
+  "pilot": 10,
+  "main": 90,
+  "source": "BOOK test minus 483, exclude flagged pairs IoU>0.85",
+  "draw": 900,
+  "sha": "1492ce78342032c6ca25954d49f8233e02209830b7cbe339b2782be54a1a1f72",
+  "threshold": 0.5,
+  "short_px": 3
+}

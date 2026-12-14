@@ -1,0 +1,19 @@
+{
+  "ids": [],
+  "target": 500,
+  "reason": "no verified independent source",
+  "split_sha256": "337d969a0a44da80e3aca8c52f0fa6b1fc0f6f5fbdc0a005e2877e1fe02925f8",
+  "job877": "45f9a6c6a371a46799794228b61da7d330a390dbc3ab3e86e057f0fe493f8947",
+  "old483": "a7043d1f7d005fe27ab710ea03509566e5b2efbd313bbbba05dcf55b5b247929",
+  "source": "b6280053bf7b80c59708ea60ea00e142c71cfc9f8af622104ce9b2e641854686",
+  "legacy_overlap": 1915,
+  "weights": {
+    "new_train_phase_2/checkpoint": "4d17af6853e61198a6dbf667ad5a4efc45d5d0a6fb2bc903f5974f9063175c10",
+    "new_train_phase_2/model_config.json": "5e08589687ea03daa86197fece39855f93349a283107758fa26ce0feb8d03745",
+    "new_train_phase_2/p2s-30000.data-00000-of-00001": "f766776c78508339d0646db57ba47c1f2e0a87f1439b2b6ec72fbb333d23b671",
+    "new_train_phase_2/p2s-30000.index": "113fb5f954d21b2224f64d87b7f579fb21eaf3360491662f9badaaf1980d0f98",
+    "pretrain_perceptual_model/checkpoint": "570a34fa323b99a0ef6039b8fc19a87c75c7dc40b719e479983e9265ab18d615",
+    "pretrain_perceptual_model/iter_18.tfmodel.data-00000-of-00001": "b75f36315932c244841ece1caf4527170a1085c1c772057731307870e486bae8",
+    "pretrain_perceptual_model/iter_18.tfmodel.index": "805eaa95e5b13a8470ac3e1d76f0d2736a323465baeb36505a0561e64fa240d2"
+  }
+}

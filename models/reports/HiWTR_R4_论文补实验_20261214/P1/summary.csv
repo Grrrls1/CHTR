@@ -1,0 +1,6 @@
+pool,n,classes,overlap483,reason,eligible
+train,56622,5608,0,training,0
+val,8121,4993,0,development,0
+test,6714,4993,483,full job877,0
+other,2149,1560,0,"same source, previously filtered",0
+legacy,1915,563,13,previous pipeline,0

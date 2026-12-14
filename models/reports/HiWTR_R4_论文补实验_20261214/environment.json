@@ -1,0 +1,19 @@
+{
+  "base": "5da8c2d4cfdb90fe2e143430bdc95eb959300d5a",
+  "split": "BOOK full_character_v1",
+  "python": "3.10.19",
+  "torch": "2.12.1+cu130",
+  "scipy": "1.9.3",
+  "opencv": "3.4.18",
+  "numpy": "1.23.5",
+  "before": " models/networks/stroke_bridge.py                   |  62 +++++++++----\n ...256\\255\\347\\273\\203\\350\\277\\233\\345\\272\\246.md\" |   3 +-\n models/scripts/monitor_transfer256_progress.py     |  39 +++++---\n models/scripts/stroke_bridge_experiment.py         | 103 +++++++++++++++++----\n models/training/stroke_bridge.py                   |  23 ++++-\n 5 files changed, 175 insertions(+), 55 deletions(-)\n",
+  "hardware": "amax / Intel Xeon Platinum 8468 / Slurm RTX 5090 / driver 580.142 / CUDA 13.0 / TF 2.10.0 in separate env",
+  "seed": 20261214,
+  "archives": {
+    "V0/paper_candidates.zip": "39926cda6410604cbafad348188bfb59cd01d439e2c83bc9693d457fb6ae44c4",
+    "V0/BOOK483.zip": "15e9ccbd9ded0e1d91c2ac3ce7f3096f3262c6b8d8434b9986c44bcafe77780d",
+    "P5/adjudicated.zip": "7789906db8b5c3ee56d8813cc814ae75099f9a692be20372d9d34e30ebd6f132",
+    "P5/A.zip": "17f2bbd0e976b275894475a5fea3017577e4493237c0971639864b2da8bdedd2",
+    "P5/B.zip": "97ac306c706a33cd8b8064ac5bfe3f6a6233a0f9087445ec713a4f3626066eff"
+  }
+}

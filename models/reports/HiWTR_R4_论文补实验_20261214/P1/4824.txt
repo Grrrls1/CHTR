@@ -1,0 +1,4 @@
+verified CR weights
+[{'pool': 'train', 'n': 56622, 'classes': 5608, 'overlap483': 0, 'reason': 'training', 'eligible': 0}, {'pool': 'val', 'n': 8121, 'classes': 4993, 'overlap483': 0, 'reason': 'development', 'eligible': 0}, {'pool': 'test', 'n': 6714, 'classes': 4993, 'overlap483': 483, 'reason': 'full job877', 'eligible': 0}, {'pool': 'other', 'n': 2149, 'classes': 1560, 'overlap483': 0, 'reason': 'same source, previously filtered', 'eligible': 0}, {'pool': 'legacy', 'n': 1915, 'classes': 563, 'overlap483': 13, 'reason': 'previous pipeline', 'eligible': 0}] 1915
+timing prepared
+[{'key': 'image', 'n': 71457, 'duplicates': 22, 'multiple_pools': 0}, {'key': 'origin', 'n': 71457, 'duplicates': 22, 'multiple_pools': 0}, {'key': 'crop', 'n': 73606, 'duplicates': 0, 'multiple_pools': 0}, {'key': 'phash', 'n': 71457, 'duplicates': 55, 'multiple_pools': 5}]

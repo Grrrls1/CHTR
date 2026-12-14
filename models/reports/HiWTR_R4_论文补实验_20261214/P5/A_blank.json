@@ -1,0 +1,405 @@
+{
+  "annotator": "A",
+  "samples": {
+    "B001": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B002": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B003": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B004": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B005": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B006": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B007": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B008": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B009": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B010": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B011": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B012": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B013": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B014": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B015": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B016": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B017": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B018": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B019": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B020": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B021": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B022": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B023": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B024": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B025": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B026": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B027": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B028": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B029": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B030": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B031": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B032": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B033": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B034": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B035": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B036": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B037": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B038": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B039": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B040": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B041": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B042": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B043": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B044": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B045": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B046": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B047": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B048": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B049": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B050": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B051": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B052": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B053": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B054": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B055": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B056": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B057": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B058": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B059": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B060": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B061": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B062": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B063": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B064": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B065": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B066": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B067": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B068": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B069": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B070": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B071": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B072": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B073": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B074": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B075": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B076": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B077": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B078": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B079": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B080": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B081": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B082": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B083": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B084": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B085": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B086": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B087": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B088": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B089": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B090": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B091": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B092": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B093": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B094": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B095": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B096": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B097": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B098": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B099": {
+      "status": "pending",
+      "strokes": []
+    },
+    "B100": {
+      "status": "pending",
+      "strokes": []
+    }
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>BOOK · 独立标注</title>
+<style>body{font:16px system-ui;color:#18364a;background:#eef3f5;margin:2vw}button,select{padding:.65em;font:inherit;margin:4px;border:1px solid #adc6ce;border-radius:4px;background:white;color:#18576a}canvas{width:min(70vw,78vh);background:white;cursor:crosshair}main{display:flex;gap:2em;flex-wrap:wrap}aside{max-width:370px}</style>
+<h2>独立逐笔标注　<span id="who"></span></h2>
+<button id="prev">前一字</button><select id="id"></select><button id="next">后一字</button> <button id="down">下载全部 JSON</button> 恢复 <input type="file" id="up"><p id="info"></p>
+<main><canvas id="c" width="768" height="768"></canvas><aside>
+按实际笔顺画多边形，点击轮廓点后切换起点和终点。支持合理的不确定标注。仅在完成后选择完成。
+<p><select id="tool"><option value="polygon">轮廓顶点</option><option value="start">运笔起点</option><option value="end">运笔终点</option></select>
+<button id="undo">撤销顶点</button></p>
+<button id="add">新增笔画</button><select id="sel"></select><button id="remove">移除当前笔</button>
+<p><button id="earlier">顺序提前</button><button id="later">顺序延后</button></p>
+<p><label><input id="uncertain" type="checkbox">本笔方向或次序不确定</label></p>
+<p>本字状态 <select id="state"><option value="pending">未完成</option><option value="complete">完成</option><option value="uncertain">整字不可判定</option></select></p>
+<label><input id="hide" type="checkbox">仅看原图</label>
+<p>青色为本笔，圆圈为起点，叉号为终点。每字单独保存，定期导出文件。先做 B001–B010 试标。</p></aside></main>
+<script>
+const images=__DATA__,el=id=>document.getElementById(id),keys=Object.keys(images),canvas=el('c'),ctx=canvas.getContext('2d'),im=new Image(),id=el('id'),sel=el('sel'),tool=el('tool');
+let form=__EMPTY__,user=form.annotator,key='paper64-blind-'+user;
+try{form=JSON.parse(localStorage.getItem(key))||form}catch{}
+el('who').textContent=user;id.innerHTML=keys.map(k=>'<option>'+k+'</option>').join('');
+const obj=()=>form.samples[id.value],list=()=>obj().strokes,cur=()=>list()[+sel.value];
+function save(){try{localStorage.setItem(key,JSON.stringify(form))}catch{}}
+function render(){ctx.setTransform(3,0,0,3,0,0);ctx.clearRect(0,0,256,256);ctx.drawImage(im,0,0,256,256);el('info').textContent=id.value+'  ·  '+list().length+' 笔  ·  已处理 '+keys.filter(k=>form.samples[k].status!='pending').length+'/100';el('uncertain').checked=!!cur()?.uncertain;el('state').value=obj().status;if(el('hide').checked)return;
+list().forEach((p,i)=>{ctx.strokeStyle=i==sel.value?'#00d6bb':'#df6218';ctx.lineWidth=1;ctx.fillStyle=i==sel.value?'#00c8ba50':'#ff800036';ctx.beginPath();p.polygon.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();ctx.stroke();ctx.fill();if(p.start){let [x,y]=p.start;ctx.beginPath();ctx.arc(x,y,2,0,7);ctx.stroke();ctx.fillStyle='#087bd8';ctx.fillText(i+1,x+3,y)}if(p.end){let[x,y]=p.end;ctx.beginPath();ctx.moveTo(x-2,y-2);ctx.lineTo(x+2,y+2);ctx.moveTo(x+2,y-2);ctx.lineTo(x-2,y+2);ctx.stroke()}})}
+function update(i){sel.innerHTML=list().map((p,j)=>'<option value="'+j+'">笔 '+(j+1)+'</option>').join('');sel.selectedIndex=Math.min(i,list().length-1);save();render()}
+function change(){im.onload=()=>update(0);im.src='data:image/png;base64,'+images[id.value];tool.value='polygon'}
+function edit(){obj().status='pending';update(+sel.value)}
+id.onchange=change;sel.onchange=render;el('hide').onchange=render;
+el('add').onclick=()=>{list().push({polygon:[],start:null,end:null,uncertain:false});obj().status='pending';tool.value='polygon';update(list().length-1)};
+el('remove').onclick=()=>{if(cur()&&confirm('删除当前笔？')){list().splice(+sel.value,1);edit()}};
+el('undo').onclick=()=>{if(cur()){cur().polygon.pop();edit()}};
+el('uncertain').onchange=()=>{if(cur()){cur().uncertain=el('uncertain').checked;edit()}};
+el('state').onchange=()=>{let v=el('state').value;if(v=='complete'&&(!list().length||list().some(x=>x.polygon.length<3||!x.start||!x.end))){alert('需至少一笔，每笔至少三个顶点和起终点');render();return}obj().status=v;save();render()};
+canvas.onclick=e=>{if(!cur()||el('hide').checked)return;let p=[e.offsetX,e.offsetY].map(x=>Math.max(0,Math.min(255,Math.floor(x*256/canvas.clientWidth))));if(tool.value=='polygon')cur().polygon.push(p);else cur()[tool.value]=p;edit()};
+for(let [k,d] of [['prev',-1],['next',1]])el(k).onclick=()=>{id.selectedIndex=(id.selectedIndex+d+keys.length)%keys.length;change()};
+for(let [k,d] of [['earlier',-1],['later',1]])el(k).onclick=()=>{let i=+sel.value,j=i+d;if(list()[j]){[list()[i],list()[j]]=[list()[j],list()[i]];obj().status='pending';update(j)}};
+el('down').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(form)]));a.download=user+'.json';a.click()};
+el('up').onchange=async e=>{let f=JSON.parse(await e.target.files[0].text());if(f.annotator!==user||keys.some(k=>!f.samples[k]))return alert('编号不匹配');form=f;change()};change()
+</script>

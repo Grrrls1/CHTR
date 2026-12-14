@@ -61,3 +61,37 @@ def cached(dom,sid,code):
         assert np.allclose(u[0],w*c.SCALE,rtol=0,atol=1e-5)
         assert np.isfinite(v).all() and np.isfinite(u).all() and (np.linalg.norm(u[:,:2]-v[:,:2],axis=1)<=3.0001).all()
     return ps,qs,masks,imgref
+splitfile=ROOT/'models/data_splits/full_character_v1.json'
+split=c.read_json(splitfile)
+val=c.read_json(g.RUN/'manifests/BOOK/val100.json')['ids']
+seed=20261214
+CR=ROOT.parent/'CalliRewrite'
+def freeze(file,obj):
+    if file.exists():assert c.read_json(file)==obj,file
+    else:c.write_json(file,obj)
+def metrics(image,gt,gm,paths,states,inst):
+    m=c.score_character(image,gt,gm,paths,states,inst)
+    return dict(**{k:m[k] for k in g.KEYS+['aligned_strokes','predicted_strokes','true_strokes','count_exact','stroke_count_mae','empty_output','truncated','character_truncated']},**r.motion(paths))
+def verify(ps,qs,mode):
+    assert len(ps)==len(qs)
+    for p,q in zip(ps,qs):
+        assert p.shape==q.shape and np.isfinite(q).all()
+        if mode not in ['global','first']:
+            assert np.array_equal(p[[0,-1]],q[[0,-1]])
+            assert (abs(p[:,2]-q[:,2])<=.2*abs(p[:,2])+1e-5).all()
+            assert np.linalg.norm(p[:,:2]-q[:,:2],axis=1).max()<=3.0001
+        if mode in ['W','global','first','A']:assert np.array_equal(p[:,:2],q[:,:2])
+        if mode in ['R2','R3','A']:assert np.array_equal(p[:,2],q[:,2])
+def datahash(ps):
+    return hashlib.sha256(b''.join(len(p).to_bytes(4,'little')+p[:,:2].astype('<f4').tobytes() for p in ps)).hexdigest()
+def gpu():
+    assert os.getenv('SLURM_JOB_ID') and torch.cuda.is_available() and __debug__
+    torch.set_num_threads(1);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+    print('gpu',torch.cuda.get_device_name(),torch.__version__,torch.version.cuda,flush=True)
+def loadpair(mid):
+    w=src.config()['weights'][mid]
+    return old.load_stroke(w['stroke']['path'],'cuda:0')[0].eval(),old.load_point(w['point']['path'],'cuda:0')[0].eval()
+def decode(pm,x,inst):
+    result=old.decode_stroke_instances(pm,x,inst,max_points=400,point_threshold=.5,point_batch_size=16)[0]
+    m=inst[0]
+    return [s['points'].cpu().numpy()*c.SCALE for s in result['strokes']],[dict(terminated=bool(s['terminated']),truncated=bool(s['truncated'])) for s in result['strokes']],dict(masks=(m['masks']>=.5).cpu().numpy(),truncated=bool(m['truncated']),terminated=bool(m['terminated']))

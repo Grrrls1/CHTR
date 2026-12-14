@@ -1,0 +1,19 @@
+{
+  "status": "BLOCKED",
+  "manifest": "ac20c3c70dfe2e55e98a2c3c2bb644eb8828c6143bbf961d6ce77a60174d0872",
+  "primary": "ImageCharIoU",
+  "seed": 20261214,
+  "bootstrap": 2000,
+  "models": [
+    "T/A",
+    "T/R4",
+    "CR",
+    "B/A",
+    "B/R4"
+  ],
+  "pairs": [
+    "T/R4-T/A",
+    "T/R4-CR",
+    "T/R4-B/R4"
+  ]
+}

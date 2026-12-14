@@ -1,0 +1,7 @@
+split,method,points,narrower,wider,same,at_limit
+test,A,347994,0,0,347994,
+test,first,347994,262833,80298,4863,
+test,global,347994,135343,212651,0,
+val,A,70066,0,0,70066,
+val,first,70066,53195,15920,951,
+val,global,70066,25525,44541,0,
